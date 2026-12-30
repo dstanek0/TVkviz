@@ -128,7 +128,7 @@
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-3xl mb-5 shadow-lg group-hover:scale-110 transition-transform">📱</div>
                     <h2 class="text-2xl font-extrabold mb-2 text-white group-hover:text-studio-cyan transition-colors">Mobilní ovladač (Hráč)</h2>
                     <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Ovladač s tlačítky A/B/C/D, živým žebříčkem po každém kole a tlačítkem „Připraven“ pro start další otázky.
+                        Režijní přehled otázky i odpovědí A/B/C/D přímo v mobilu, živý žebříček po každém kole a tlačítko „Připraven“.
                     </p>
                 </div>
                 <span class="inline-flex items-center gap-2 text-studio-cyan font-bold text-sm">Připojit se jako hráč →</span>
@@ -364,17 +364,22 @@
         </div>
     </div>
 
-    <!-- 2. MOBILNÍ OVLADAČ -->
+    <!-- 2. MOBILNÍ OVLADAČ (REŽIJNÍ POHLED) -->
     <div id="view-player" class="hidden min-h-screen flex flex-col max-w-md mx-auto bg-studio-950/40 sm:border-x sm:border-white/10 shadow-2xl">
-        <header class="px-4 py-3 border-b border-white/10 bg-studio-950/85 backdrop-blur-md flex items-center justify-between">
+        <header class="px-4 py-3 border-b border-white/10 bg-studio-950/85 backdrop-blur-md flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
                 <button onclick="goHome()" class="p-1.5 rounded-lg bg-white/10 text-xs">🏠</button>
                 <span class="font-black text-sm tracking-wide text-studio-gold">VELKÝ KVÍZ</span>
             </div>
-            <div id="p-header-info" class="hidden items-center gap-2 bg-white/10 px-3 py-1 rounded-full text-xs font-bold">
-                <span id="p-header-avatar">😎</span>
-                <span id="p-header-name">Hráč</span>
-                <span class="text-studio-gold ml-1"><span id="p-header-score">0</span> b.</span>
+            <div class="flex items-center gap-2">
+                <button id="btn-p-director-toggle" onclick="togglePlayerDirectorMode()" title="Přepnout režijní texty" class="px-2.5 py-1 rounded-full bg-violet-500/25 border border-violet-400/50 text-violet-100 text-[11px] font-bold">
+                    🎬 Režie: ZAP
+                </button>
+                <div id="p-header-info" class="hidden items-center gap-2 bg-white/10 px-3 py-1 rounded-full text-xs font-bold">
+                    <span id="p-header-avatar">😎</span>
+                    <span id="p-header-name">Hráč</span>
+                    <span class="text-studio-gold ml-1"><span id="p-header-score">0</span> b.</span>
+                </div>
             </div>
         </header>
 
@@ -412,35 +417,25 @@
                 <p class="text-slate-300 text-sm mb-6">Sleduj TV obrazovku a čekej na start hry…</p>
             </div>
 
-            <div id="p-phase-question" class="hidden flex-1 flex flex-col justify-between py-2">
-                <div class="flex items-center justify-between mb-3">
+            <div id="p-phase-question" class="hidden flex-1 flex flex-col justify-between py-2 gap-3">
+                <div class="flex items-center justify-between">
                     <span id="p-q-number" class="text-xs font-bold uppercase tracking-wider text-slate-300">Otázka 1</span>
                     <div id="p-timer" class="px-3.5 py-1 rounded-full bg-studio-gold text-studio-950 font-black text-sm">20 s</div>
                 </div>
-                <div class="grid grid-cols-1 gap-3 flex-1">
-                    <button onclick="submitPlayerAnswer(0)" class="ans-btn rounded-3xl bg-gradient-to-br from-rose-500 to-red-700 border-b-4 border-red-900 shadow-lg flex items-center justify-between px-6 py-4 text-left">
-                        <span class="w-14 h-14 rounded-2xl bg-black/20 flex items-center justify-center font-black text-3xl">A</span>
-                        <span class="text-2xl font-black opacity-90">▲</span>
-                    </button>
-                    <button onclick="submitPlayerAnswer(1)" class="ans-btn rounded-3xl bg-gradient-to-br from-blue-500 to-indigo-700 border-b-4 border-indigo-950 shadow-lg flex items-center justify-between px-6 py-4 text-left">
-                        <span class="w-14 h-14 rounded-2xl bg-black/20 flex items-center justify-center font-black text-3xl">B</span>
-                        <span class="text-2xl font-black opacity-90">◆</span>
-                    </button>
-                    <button onclick="submitPlayerAnswer(2)" class="ans-btn rounded-3xl bg-gradient-to-br from-amber-400 to-orange-600 border-b-4 border-orange-900 shadow-lg flex items-center justify-between px-6 py-4 text-left text-studio-950">
-                        <span class="w-14 h-14 rounded-2xl bg-black/15 flex items-center justify-center font-black text-3xl">C</span>
-                        <span class="text-2xl font-black opacity-80">●</span>
-                    </button>
-                    <button onclick="submitPlayerAnswer(3)" class="ans-btn rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-700 border-b-4 border-teal-950 shadow-lg flex items-center justify-between px-6 py-4 text-left">
-                        <span class="w-14 h-14 rounded-2xl bg-black/20 flex items-center justify-center font-black text-3xl">D</span>
-                        <span class="text-2xl font-black opacity-90">■</span>
-                    </button>
+
+                <div id="p-question-card" class="studio-glass rounded-2xl p-4 border border-white/15">
+                    <div id="p-q-category" class="text-[11px] font-bold uppercase tracking-wider text-studio-cyan mb-1">Kategorie</div>
+                    <h3 id="p-q-text" class="text-base sm:text-lg font-extrabold leading-snug text-white">Načítám otázku…</h3>
                 </div>
+
+                <div id="p-options-grid" class="grid grid-cols-1 gap-2.5 flex-1"></div>
             </div>
 
             <div id="p-phase-locked" class="hidden text-center studio-glass rounded-3xl p-8 animate-bounce-in">
                 <div class="text-5xl mb-4">🔒</div>
                 <h2 class="text-2xl font-black mb-2">Odpověď odeslána!</h2>
                 <p class="text-slate-300 text-sm">Zvolil jsi <strong id="p-locked-letter" class="text-studio-gold text-lg">A</strong>.</p>
+                <p id="p-locked-option-text" class="text-slate-200 text-xs mt-1 font-semibold"></p>
                 <p class="text-slate-400 text-xs mt-4">Čekám na vyhodnocení kola…</p>
             </div>
 
@@ -450,13 +445,14 @@
                     <div id="p-fb-icon" class="text-5xl mb-1">🎉</div>
                     <h2 id="p-fb-title" class="text-2xl font-black">SPRÁVNĚ!</h2>
                     <div id="p-fb-points" class="text-lg font-extrabold text-studio-gold">+840 bodů</div>
+                    <div id="p-fb-correct-answer" class="text-xs font-bold text-emerald-200 mt-1"></div>
                     <div class="text-xs text-slate-200 mt-1">
                         Jsi na <strong id="p-fb-rank">1</strong>. místě • celkem <strong id="p-fb-total">0</strong> b.
                     </div>
                 </div>
 
                 <!-- Žebříček na mobilu -->
-                <div class="studio-glass rounded-3xl p-4">
+                <div id="p-fb-leaderboard-wrap" class="studio-glass rounded-3xl p-4">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-bold uppercase tracking-wider text-studio-gold">🏆 Aktuální žebříček</span>
                         <span id="p-ready-status" class="text-[11px] font-bold text-slate-300"></span>
@@ -496,6 +492,7 @@
         const LETTERS = ["A", "B", "C", "D"];
         const SYMBOLS = ["▲", "◆", "●", "■"];
         const OPTION_COLORS = ["from-rose-500 to-red-700", "from-blue-500 to-indigo-700", "from-amber-400 to-orange-600", "from-emerald-400 to-teal-700"];
+        const OPTION_BORDERS = ["border-red-900", "border-indigo-950", "border-orange-900", "border-teal-950"];
         const BAR_COLORS = ["bg-rose-500", "bg-blue-500", "bg-amber-400", "bg-emerald-400"];
         const AVATARS = ["😎", "🚀", "🦊", "🐼", "⚡", "👑", "🔥", "🎯", "🦄", "🤖", "🎸", "🧠"];
         const BOT_NAMES = ["KarelBot", "AničkaAI", "Blesk", "Mozkovna", "Šampion", "Rychlík"];
@@ -888,7 +885,15 @@
             `).join('');
 
             setTvPhase('question');
-            broadcastFromTv({ type: 'QUESTION_START', qIndex: index, total: activeQuestions.length, duration: ROUND_DURATION });
+            broadcastFromTv({
+                type: 'QUESTION_START',
+                qIndex: index,
+                total: activeQuestions.length,
+                duration: ROUND_DURATION,
+                category: q.category || 'Kvíz',
+                text: q.text,
+                options: q.options
+            });
 
             Object.values(tvPlayers).filter(p => p.isBot).forEach(bot => {
                 setTimeout(() => {
@@ -975,10 +980,10 @@
                 results: resultsMap,
                 leaderboard,
                 correctIndex: q.correct,
+                correctLabel: `${LETTERS[q.correct]}: ${q.options[q.correct]}`,
                 isLast
             });
 
-            // Boti se označí jako připravení automaticky po krátké pauze
             if (!isLast) {
                 Object.values(tvPlayers).filter(p => p.isBot).forEach(bot => {
                     setTimeout(() => {
@@ -992,7 +997,6 @@
             setTimeout(sfxCorrect, 250);
             setTvPhase('results');
 
-            // Automatický přechod na žebříček po 5 sekundách
             let sec = AUTO_LB_DELAY_SEC;
             document.getElementById('tv-auto-lb-countdown').textContent = sec;
             tvAutoLbInterval = setInterval(() => {
@@ -1072,7 +1076,6 @@
             const total = Object.keys(tvPlayers).length;
             if (total === 0 || tvReadySet.size < total) return;
 
-            // Všichni jsou připraveni -> automatický 3s odpočet a další otázka
             clearInterval(tvAutoLbInterval);
             if (tvPhase !== 'leaderboard') showLeaderboard();
             clearInterval(tvNextQInterval);
@@ -1156,10 +1159,34 @@
         }
 
         /* ==========================================
-           HRÁČ (MOBIL)
+           HRÁČ (MOBIL • REŽIJNÍ POHLED)
         =========================================== */
         let pId = null, pName = "", pAvatar = AVATARS[0], pAnswered = false, pJoinedAck = false, pReadySent = false;
-        let pLastLeaderboard = [];
+        let pLastLeaderboard = [], pCurrentQuestionData = null, pDirectorMode = true;
+
+        function togglePlayerDirectorMode() {
+            pDirectorMode = !pDirectorMode;
+            const btn = document.getElementById('btn-p-director-toggle');
+            btn.textContent = pDirectorMode ? '🎬 Režie: ZAP' : '🙈 Režie: VYP';
+            btn.className = pDirectorMode
+                ? 'px-2.5 py-1 rounded-full bg-violet-500/25 border border-violet-400/50 text-violet-100 text-[11px] font-bold'
+                : 'px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-slate-300 text-[11px] font-bold';
+
+            document.getElementById('p-question-card').classList.toggle('hidden', !pDirectorMode);
+            document.getElementById('p-fb-leaderboard-wrap').classList.toggle('hidden', !pDirectorMode);
+            if (pCurrentQuestionData) renderPlayerOptionsGrid(pCurrentQuestionData.options || []);
+        }
+
+        function renderPlayerOptionsGrid(options) {
+            const grid = document.getElementById('p-options-grid');
+            grid.innerHTML = options.map((opt, i) => `
+                <button onclick="submitPlayerAnswer(${i})" class="ans-btn rounded-2xl bg-gradient-to-br ${OPTION_COLORS[i]} border-b-4 ${OPTION_BORDERS[i]} shadow-lg flex items-center justify-between gap-3 px-4 py-3.5 text-left ${i === 2 ? 'text-studio-950' : 'text-white'}">
+                    <span class="w-11 h-11 rounded-xl bg-black/20 flex items-center justify-center font-black text-2xl shrink-0">${LETTERS[i]}</span>
+                    <span class="${pDirectorMode ? 'font-extrabold text-sm sm:text-base leading-snug flex-1' : 'hidden'}">${opt}</span>
+                    <span class="text-xl font-black opacity-85 shrink-0">${SYMBOLS[i]}</span>
+                </button>
+            `).join('');
+        }
 
         function setPlayerPhase(phase) {
             ['p-phase-join','p-phase-lobby','p-phase-question','p-phase-locked','p-phase-feedback'].forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -1218,6 +1245,8 @@
             pAnswered = true; vibrate(35);
             sendFromPlayer({ type: 'SUBMIT_ANSWER', playerId: pId, optionIndex });
             document.getElementById('p-locked-letter').textContent = `${LETTERS[optionIndex]} (${SYMBOLS[optionIndex]})`;
+            const optText = pCurrentQuestionData && Array.isArray(pCurrentQuestionData.options) ? pCurrentQuestionData.options[optionIndex] : '';
+            document.getElementById('p-locked-option-text').textContent = pDirectorMode ? optText : '';
             setPlayerPhase('locked');
         }
         function renderPlayerLeaderboard(readyIds = []) {
@@ -1258,9 +1287,16 @@
             if (msg.type === 'QUESTION_START') {
                 pAnswered = false;
                 pReadySent = false;
+                pCurrentQuestionData = msg;
                 vibrate([40, 30, 40]);
+
                 document.getElementById('p-q-number').textContent = `Otázka ${msg.qIndex + 1} / ${msg.total}`;
+                document.getElementById('p-q-category').textContent = msg.category || 'Kvíz';
+                document.getElementById('p-q-text').textContent = msg.text || '';
                 document.getElementById('p-timer').textContent = `${msg.duration} s`;
+                document.getElementById('p-question-card').classList.toggle('hidden', !pDirectorMode);
+
+                renderPlayerOptionsGrid(msg.options || []);
                 setPlayerPhase('question');
             }
             if (msg.type === 'TIMER_TICK') document.getElementById('p-timer').textContent = `${msg.timeLeft} s`;
@@ -1284,9 +1320,12 @@
                     document.getElementById('p-fb-title').textContent = 'ŠPATNĚ';
                     document.getElementById('p-fb-points').textContent = '0 bodů';
                 }
+                document.getElementById('p-fb-correct-answer').textContent =
+                    (pDirectorMode && msg.correctLabel) ? `Správně: ${msg.correctLabel}` : '';
                 document.getElementById('p-fb-rank').textContent = res.rank;
                 document.getElementById('p-fb-total').textContent = res.total;
 
+                document.getElementById('p-fb-leaderboard-wrap').classList.toggle('hidden', !pDirectorMode);
                 renderPlayerLeaderboard([]);
                 document.getElementById('p-ready-status').textContent = '';
                 document.getElementById('p-ready-countdown').classList.add('hidden');
@@ -1311,6 +1350,7 @@
                 cdEl.classList.remove('hidden');
             }
             if (msg.type === 'GAME_RESET') {
+                pCurrentQuestionData = null;
                 document.getElementById('p-header-score').textContent = '0';
                 setPlayerPhase('lobby');
             }
