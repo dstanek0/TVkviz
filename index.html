@@ -117,7 +117,7 @@
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-3xl mb-5 shadow-lg group-hover:scale-110 transition-transform">📺</div>
                     <h2 class="text-2xl font-extrabold mb-2 text-white group-hover:text-studio-gold transition-colors">TV Obrazovka (Režie)</h2>
                     <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Hlavní obrazovka s QR kódem, automatickým přechodem na žebříček a odpočtem další otázky po potvrzení všech hráčů.
+                        Hlavní obrazovka s kódem místnosti, automatickým přechodem na žebříček a odpočtem další otázky po potvrzení všech hráčů.
                     </p>
                 </div>
                 <span class="inline-flex items-center gap-2 text-studio-gold font-bold text-sm">Spustit TV režii →</span>
@@ -138,7 +138,7 @@
 
     <!-- 1. REŽIM: TV OBRAZOVKA -->
     <div id="view-tv" class="hidden min-h-screen flex flex-col">
-        <header class="w-full px-4 sm:px-8 py-4 border-b border-white/10 bg-studio-950/70 backdrop-blur-md flex flex-wrap items-center justify-between gap-3">
+        <header class="w-full px-4 sm:px-6 py-3 border-b border-white/10 bg-studio-950/70 backdrop-blur-md flex items-center justify-between gap-3 overflow-x-auto">
             <div class="flex items-center gap-3">
                 <button onclick="goHome()" title="Zpět na úvod" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 transition">🏠</button>
                 <div>
@@ -147,7 +147,7 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+            <div class="flex items-center gap-2 sm:gap-2.5 flex-nowrap shrink-0">
                 <div id="tv-rtc-status" class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs font-bold flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                     <span>Připojuji WebRTC…</span>
@@ -158,11 +158,11 @@
                     <span id="tv-room-code-header" class="font-black text-studio-gold tracking-widest text-base">----</span>
                 </div>
 
-                <button onclick="reloadQuestionsFromJson(true)" class="px-3 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-100 font-bold text-xs sm:text-sm transition">
+                <button onclick="reloadQuestionsFromJson(true)" class="px-3 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-100 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0">
                     🔄 Znovu načíst JSON
                 </button>
 
-                <button onclick="openQuestionEditor()" class="px-3.5 py-2 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/40 text-violet-100 font-bold text-xs sm:text-sm transition">
+                <button onclick="openQuestionEditor()" class="px-3.5 py-2 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/40 text-violet-100 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0">
                     ✏️ Otázky (<span id="tv-q-count-btn">0</span>)
                 </button>
 
@@ -190,10 +190,10 @@
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-2.5 w-full">
-                        <button onclick="openPlayerWindow()" class="flex-1 py-2.5 px-3 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs sm:text-sm transition shadow-lg">
+                        <button onclick="openPlayerWindow()" class="flex-1 py-2.5 px-3 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs sm:text-sm transition shadow-lg whitespace-nowrap shrink-0">
                             📱 Simulovaný mobil
                         </button>
-                        <button onclick="copyJoinLink()" class="py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition">
+                        <button onclick="copyJoinLink()" class="py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0">
                             📋 Kopírovat odkaz
                         </button>
                     </div>
@@ -216,14 +216,14 @@
                             </button>
                         </div>
 
-                        <div id="tv-players-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-72 overflow-y-auto pr-1"></div>
+                        <div id="tv-players-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 min-h-[16rem] max-h-80 overflow-y-auto content-start pr-1"></div>
                     </div>
 
                     <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div class="text-xs text-slate-400">
                             ⏱️ 20 s na otázku • Auto žebříček + tlačítko „Připraven“
                         </div>
-                        <button id="btn-start-game" onclick="startQuiz()" disabled class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 disabled:opacity-40 disabled:cursor-not-allowed text-studio-950 font-black text-lg tracking-wide shadow-xl glow-gold transition transform hover:scale-105">
+                        <button id="btn-start-game" onclick="startQuiz()" disabled class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 disabled:opacity-40 disabled:cursor-not-allowed text-studio-950 font-black text-lg tracking-wide shadow-xl glow-gold transition transform hover:scale-105 whitespace-nowrap shrink-0">
                             SPUSTIT HRU ▶
                         </button>
                     </div>
@@ -242,7 +242,7 @@
                         <div class="px-4 py-1.5 rounded-full bg-white/10 text-sm font-bold text-slate-200">
                             Odpovědi: <span id="tv-answered-count" class="text-studio-gold">0</span> / <span id="tv-active-total">0</span>
                         </div>
-                        <div id="tv-timer-circle" class="w-16 h-16 rounded-full bg-studio-900 border-4 border-studio-gold flex items-center justify-center font-black text-2xl text-studio-gold shadow-lg">
+                        <div id="tv-timer-circle" class="w-16 h-16 shrink-0 rounded-full bg-studio-900 border-4 border-studio-gold flex items-center justify-center font-black text-2xl tabular-nums text-studio-gold shadow-lg">
                             20
                         </div>
                     </div>
@@ -256,7 +256,7 @@
                     <h2 id="tv-q-text" class="text-2xl sm:text-4xl font-black leading-tight text-white">Načítám otázku…</h2>
                 </div>
 
-                <div id="tv-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"></div>
+                <div id="tv-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 items-stretch"></div>
 
                 <div class="flex justify-end">
                     <button onclick="forceEndQuestion()" class="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-sm transition">
@@ -595,11 +595,34 @@
         }
 
         /* Síť */
+        const PEER_CONFIG = {
+            debug: 0,
+            config: {
+                iceServers: [
+                    { urls: 'stun:stun.l.google.com:19302' },
+                    { urls: 'stun:stun1.l.google.com:19302' },
+                    { urls: 'stun:stun2.l.google.com:19302' },
+                    { urls: 'stun:stun.cloudflare.com:3478' }
+                ],
+                iceTransportPolicy: 'all'
+            }
+        };
+
         let currentRole = null, currentRoom = "", bcChannel = null, peer = null, hostConnections = {}, clientConn = null;
+        let tvReconnectTimer = null, playerJoinTimeout = null, playerRetryTimer = null, playerRetryCount = 0;
 
         function generateRoomCode() {
             const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
             return Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+        }
+        function cleanupPeer() {
+            clearTimeout(tvReconnectTimer);
+            clearTimeout(playerJoinTimeout);
+            clearInterval(playerRetryTimer);
+            if (clientConn) { try { clientConn.close(); } catch (e) {} clientConn = null; }
+            Object.values(hostConnections).forEach(c => { try { c.close(); } catch (e) {} });
+            hostConnections = {};
+            if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
         }
         function initLocalChannel(roomCode) {
             if (bcChannel) { try { bcChannel.close(); } catch (e) {} }
@@ -635,19 +658,51 @@
         }
         function setTvStatus(text, colorClass) {
             const el = document.getElementById('tv-rtc-status');
-            el.className = `px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-2 ${colorClass}`;
+            el.className = `px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 ${colorClass}`;
             el.innerHTML = `<span class="w-2 h-2 rounded-full bg-current"></span><span>${text}</span>`;
         }
         function initTvPeer(roomCode) {
+            cleanupPeer();
+            setTvStatus('Připojuji WebRTC…', 'bg-amber-500/15 border-amber-400/40 text-amber-200');
             try {
-                peer = new Peer(`tvkviz-${roomCode.toLowerCase()}`);
-                peer.on('open', () => setTvStatus('WebRTC Ready', 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'));
+                peer = new Peer(`tvkviz-${roomCode.toLowerCase()}`, PEER_CONFIG);
+                peer.on('open', () => {
+                    setTvStatus('WebRTC Ready', 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300');
+                });
                 peer.on('connection', (conn) => {
-                    conn.on('open', () => { hostConnections[conn.peer] = conn; });
+                    conn.on('open', () => {
+                        hostConnections[conn.peer] = conn;
+                        conn.send({ type: 'ROOM_PING', room: roomCode });
+                    });
                     conn.on('data', (data) => routeIncomingMessage(data, 'webrtc'));
                     conn.on('close', () => { delete hostConnections[conn.peer]; });
+                    conn.on('error', () => { delete hostConnections[conn.peer]; });
                 });
-                peer.on('error', () => setTvStatus('Lokální režim', 'bg-amber-500/15 border-amber-400/40 text-amber-200'));
+                peer.on('disconnected', () => {
+                    setTvStatus('Obnovuji WebRTC…', 'bg-amber-500/15 border-amber-400/40 text-amber-200');
+                    clearTimeout(tvReconnectTimer);
+                    tvReconnectTimer = setTimeout(() => {
+                        if (currentRole === 'tv' && peer && !peer.destroyed) {
+                            try { peer.reconnect(); } catch (e) { initTvPeer(roomCode); }
+                        }
+                    }, 1500);
+                });
+                peer.on('error', (err) => {
+                    if (err && err.type === 'unavailable-id') {
+                        setTvStatus('ID obsazeno, měním kód…', 'bg-amber-500/15 border-amber-400/40 text-amber-200');
+                        tvReconnectTimer = setTimeout(() => {
+                            if (currentRole === 'tv') {
+                                currentRoom = generateRoomCode();
+                                document.getElementById('tv-room-code-header').textContent = currentRoom;
+                                document.getElementById('tv-room-code-big').textContent = currentRoom;
+                                initLocalChannel(currentRoom);
+                                initTvPeer(currentRoom);
+                            }
+                        }, 1500);
+                    } else {
+                        setTvStatus('Lokální režim (WebRTC chyba)', 'bg-amber-500/15 border-amber-400/40 text-amber-200');
+                    }
+                });
             } catch (e) {
                 setTvStatus('Lokální režim', 'bg-amber-500/15 border-amber-400/40 text-amber-200');
             }
@@ -826,9 +881,9 @@
             document.getElementById('tv-timer-bar').style.width = '100%';
 
             document.getElementById('tv-options-grid').innerHTML = q.options.map((opt, i) => `
-                <div class="rounded-2xl bg-gradient-to-br ${OPTION_COLORS[i]} p-5 sm:p-6 flex items-center gap-4 shadow-xl border border-white/15">
+                <div class="h-full rounded-2xl bg-gradient-to-br ${OPTION_COLORS[i]} p-5 sm:p-6 flex items-center gap-4 shadow-xl border border-white/15">
                     <div class="w-12 h-12 rounded-xl bg-black/25 flex items-center justify-center font-black text-2xl shrink-0">${LETTERS[i]}</div>
-                    <div class="font-extrabold text-lg sm:text-xl leading-snug ${i === 2 ? 'text-studio-950' : 'text-white'}">${opt}</div>
+                    <div class="font-extrabold text-lg sm:text-xl leading-snug line-clamp-3 ${i === 2 ? 'text-studio-950' : 'text-white'}">${opt}</div>
                 </div>
             `).join('');
 
