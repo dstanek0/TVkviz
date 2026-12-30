@@ -139,7 +139,10 @@
 
     <!-- 0. ÚVODNÍ OBRAZOVKA -->
     <div id="view-landing" class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-8">
-        <div class="fixed top-4 right-4 z-40">
+        <div class="fixed top-4 right-4 z-40 flex items-center gap-2">
+            <button onclick="toggleFullscreen()" title="Celá obrazovka" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-black text-xs sm:text-sm backdrop-blur-md transition">
+                ⛶
+            </button>
             <button onclick="cycleFontScale()" title="Změnit velikost písma" class="font-scale-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-black text-xs sm:text-sm backdrop-blur-md transition">
                 A
             </button>
@@ -220,6 +223,10 @@
 
                 <button onclick="openQuestionEditor()" class="px-3.5 py-2 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/40 text-violet-100 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0">
                     ✏️ Otázky (<span id="tv-q-count-btn">0</span>)
+                </button>
+
+                <button onclick="toggleFullscreen()" title="Celá obrazovka (TV)" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white font-black text-xs sm:text-sm transition whitespace-nowrap shrink-0">
+                    ⛶
                 </button>
 
                 <button onclick="cycleFontScale()" title="Změnit velikost písma" class="font-scale-btn px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white font-black text-xs sm:text-sm transition whitespace-nowrap shrink-0">
@@ -354,7 +361,6 @@
                     <h2 id="tv-lb-title" class="text-3xl sm:text-5xl font-black">Žebříček hráčů</h2>
                 </div>
 
-                <!-- Vítězné pódium (zobrazí se na konci hry) -->
                 <div id="tv-podium" class="hidden grid-cols-3 gap-3 sm:gap-5 items-end mb-8 max-w-3xl mx-auto"></div>
 
                 <div id="tv-ready-banner" class="hidden mb-6 p-4 rounded-2xl bg-emerald-950/60 border border-emerald-400/40 text-center">
@@ -522,7 +528,6 @@
                     </div>
                 </div>
 
-                <!-- Žebříček + vítězné pódium na mobilu / TV -->
                 <div id="p-fb-leaderboard-wrap" class="studio-glass rounded-3xl p-4">
                     <div class="flex items-center justify-between mb-2">
                         <span id="p-fb-lb-title" class="text-xs font-bold uppercase tracking-wider text-studio-gold">🏆 Aktuální žebříček</span>
@@ -532,7 +537,6 @@
                     <div id="p-fb-leaderboard" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- Tlačítko Připraven -->
                 <div id="p-ready-wrap">
                     <button id="btn-p-ready" onclick="sendPlayerReady()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-studio-950 font-black text-lg shadow-xl transition transform active:scale-95">
                         ✅ Jsem připraven na další otázku
