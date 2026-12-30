@@ -6,7 +6,6 @@
     <title>VELKÝ KVÍZ | Interaktivní TV Show (WebRTC)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
     <script>
@@ -73,7 +72,6 @@
             -webkit-user-select: none;
         }
         .ans-btn:active { transform: scale(0.95); }
-        #qrcode img, #qrcode canvas { margin: 0 auto; border-radius: 10px; }
         .bar-fill { transition: height 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
         ::-webkit-scrollbar { width: 7px; }
         ::-webkit-scrollbar-track { background: #060714; }
@@ -94,14 +92,22 @@
         <div class="text-center max-w-2xl mx-auto mb-10 animate-slide-up">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/20 border border-violet-400/40 text-violet-200 text-xs sm:text-sm font-bold tracking-wider uppercase mb-5">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                WebRTC Real-Time TV Show
+                Rodinné studio • WebRTC Real-Time TV Show
+            </div>
+            <div class="inline-block px-5 py-2 rounded-2xl bg-amber-400/15 border border-amber-300/40 text-amber-200 font-black text-base sm:text-xl tracking-wide mb-4 shadow-lg -rotate-1">
+                🎉 Vítáme vás u kvízu, vy šulini!
             </div>
             <h1 class="text-4xl sm:text-6xl font-black tracking-tight mb-4 bg-gradient-to-r from-white via-amber-200 to-studio-gold bg-clip-text text-transparent">
                 VELKÝ KVÍZ
             </h1>
-            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                Skutečné propojení přes <strong>QR kód a WebRTC</strong>. Po spuštění běží hra sama — všichni vidí průběžný žebříček a další otázka startuje, jakmile jsou hráči připraveni.
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-4">
+                Připravte mobily, zchlaďte pití a ukažte, kdo má dneska navrch — po spuštění běží hra sama, žebříček se točí živě a výmluvy se nepočítají.
             </p>
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-slate-200 mb-3">
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">🏆 Sláva pro vítěze</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">🤡 Posměch pro poslední</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">⚡ Žádné nápovědy</span>
+            </div>
             <div id="landing-q-source" class="mt-3 text-xs text-emerald-300/90 font-semibold">Načítám otázky…</div>
         </div>
 
@@ -174,12 +180,8 @@
                         <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider mb-3">
                             ● Lobby otevřeno
                         </span>
-                        <h2 class="text-2xl sm:text-3xl font-black mb-2">Naskenuj QR kód</h2>
-                        <p class="text-slate-300 text-sm mb-5">Otevři fotoaparát v mobilu a připoj se do hry.</p>
-                    </div>
-
-                    <div class="bg-white p-4 rounded-3xl shadow-2xl glow-gold mb-5 animate-pulse-glow">
-                        <div id="qrcode" class="w-48 h-48 flex items-center justify-center"></div>
+                        <h2 class="text-2xl sm:text-3xl font-black mb-2">Připoj se kódem</h2>
+                        <p class="text-slate-300 text-sm mb-5">Zadej kód místnosti v mobilním ovladači.</p>
                     </div>
 
                     <div class="w-full bg-studio-950/75 rounded-2xl p-3.5 border border-white/10 mb-4">
@@ -750,13 +752,6 @@
             document.getElementById('tv-room-code-header').textContent = currentRoom;
             document.getElementById('tv-room-code-big').textContent = currentRoom;
             syncQuestionCounters();
-            const qrEl = document.getElementById('qrcode');
-            qrEl.innerHTML = '';
-            try {
-                new QRCode(qrEl, { text: getJoinUrl(), width: 184, height: 184, colorDark: "#060714", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
-            } catch (e) {
-                qrEl.innerHTML = `<div class="text-slate-900 font-black p-4">${currentRoom}</div>`;
-            }
             renderTvPlayers();
             setTvPhase('lobby');
         }
@@ -1267,5 +1262,4 @@
         }
     </script>
 </body>
-
 </html>
