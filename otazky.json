@@ -1,0 +1,222 @@
+[
+  {
+    "category": "Sport",
+    "text": "Kolik hráčů tvoří základní sestavu jednoho týmu při klasickém fotbale na hřišti?",
+    "options": ["9", "10", "11", "12"],
+    "correct": 2,
+    "fact": "Na hřišti je 11 hráčů včetně brankáře."
+  },
+  {
+    "category": "Sport",
+    "text": "Který tenisový grandslam se hraje na antuce?",
+    "options": ["Wimbledon", "US Open", "French Open (Roland Garros)", "Australian Open"],
+    "correct": 2,
+    "fact": "Pařížský turnaj Roland Garros je jediným grandslamem na antukovém povrchu."
+  },
+  {
+    "category": "Sport",
+    "text": "Kolik minut trvá standardní hrací doba jednoho poločasu v házené?",
+    "options": ["20 minut", "25 minut", "30 minut", "40 minut"],
+    "correct": 2,
+    "fact": "Házená se hraje na 2 × 30 minut čistého času."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Která planeta Sluneční soustavy má nejvýraznější prstencový systém?",
+    "options": ["Uran", "Neptun", "Saturn", "Jupiter"],
+    "correct": 2,
+    "fact": "Saturnovy prstence jsou tvořeny převážně ledovými částicemi a prachem."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Jak se nazývá galaxie, ve které se nachází Sluneční soustava?",
+    "options": ["Andromeda", "Mléčná dráha", "Triangulum", "Sombrero"],
+    "correct": 1,
+    "fact": "Mléčná dráha je spirální galaxie s příčkou."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Který nebeský objekt je v centru naší galaxie?",
+    "options": ["Neutronová hvězda", "Supermasivní černá díra", "Bílý trpaslík", "Kometa"],
+    "correct": 1,
+    "fact": "Jmenuje se Sagittarius A*."
+  },
+  {
+    "category": "Biologie",
+    "text": "Která organela buňky je známá jako „elektrárna buňky“?",
+    "options": ["Ribozom", "Mitochondrie", "Jádro", "Vakuola"],
+    "correct": 1,
+    "fact": "Mitochondrie vyrábějí většinu buněčného ATP."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který savčí řád zahrnuje netopýry a kaloně?",
+    "options": ["Hlodavci", "Letouni", "Šelmy", "Chobotnatci"],
+    "correct": 1,
+    "fact": "Letouni jsou jediní savci schopní aktivního letu."
+  },
+  {
+    "category": "Biologie",
+    "text": "Kolik párů chromozomů má běžná somatická buňka člověka?",
+    "options": ["21", "22", "23", "46"],
+    "correct": 2,
+    "fact": "Celkem jde o 46 chromozomů (22 párů autozomů a 1 pár pohlavních)."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Který plyn má největší podíl na lidmi zesilovaném skleníkovém efektu?",
+    "options": ["Oxid uhličitý (CO2)", "Argon", "Neon", "Vodík"],
+    "correct": 0,
+    "fact": "CO2 je hlavním dlouhodobým skleníkovým plynem z fosilních paliv."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Co znamená pojem „biodiverzita“?",
+    "options": ["Recyklaci plastů", "Rozmanitost živé přírody", "Spotřebu energie", "Kvalitu ovzduší"],
+    "correct": 1,
+    "fact": "Zahrnuje rozmanitost druhů, genů i ekosystémů."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Který biom se označuje jako „plíce planety“ pro svou vysokou produkci biomasy?",
+    "options": ["Tajga", "Tropický deštný les", "Savana", "Tundra"],
+    "correct": 1,
+    "fact": "Tropické lesy ukrývají velkou část suchozemské biodiverzity."
+  },
+  {
+    "category": "Historie",
+    "text": "Která starověká civilizace postavila Machu Picchu?",
+    "options": ["Mayové", "Aztékové", "Inkové", "Olmékové"],
+    "correct": 2,
+    "fact": "Machu Picchu vzniklo v 15. století v peruánských Andách."
+  },
+  {
+    "category": "Historie",
+    "text": "V jakém roce padla Berlínská zeď?",
+    "options": ["1987", "1989", "1991", "1993"],
+    "correct": 1,
+    "fact": "Pád Berlínské zdi nastal 9. listopadu 1989."
+  },
+  {
+    "category": "Historie",
+    "text": "Kdo vynalezl knihtisk s pohyblivými kovovými typy v Evropě?",
+    "options": ["Leonardo da Vinci", "Johannes Gutenberg", "Galileo Galilei", "Jan Hus"],
+    "correct": 1,
+    "fact": "Gutenbergova dílna v Mohuči fungovala v polovině 15. století."
+  },
+  {
+    "category": "Geografie",
+    "text": "Který stát má nejdelší pobřeží na světě?",
+    "options": ["Austrálie", "Rusko", "Kanada", "Indonésie"],
+    "correct": 2,
+    "fact": "Kanada má extrémně členité pobřeží včetně ostrovů v Arktidě."
+  },
+  {
+    "category": "Geografie",
+    "text": "Které moře je nejslanější na světě (kolem 33–34 % salinity)?",
+    "options": ["Rudé moře", "Mrtvé moře", "Baltské moře", "Černé moře"],
+    "correct": 1,
+    "fact": "Mrtvé moře je bezodtoké slané jezero."
+  },
+  {
+    "category": "Geografie",
+    "text": "Jak se jmenuje hlavní město Kanady?",
+    "options": ["Toronto", "Vancouver", "Ottawa", "Montreal"],
+    "correct": 2,
+    "fact": "Ottawa leží v provincii Ontario na řece Ottawě."
+  },
+  {
+    "category": "Chemie",
+    "text": "Jaký je chemický vzorec kuchyňské soli?",
+    "options": ["KCl", "NaCl", "CaCO3", "NaOH"],
+    "correct": 1,
+    "fact": "Chlorid sodný se skládá z iontů sodíku a chloru."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který plyn tvoří přibližně 78 % zemské atmosféry?",
+    "options": ["Kyslík", "Dusík", "Oxid uhličitý", "Helium"],
+    "correct": 1,
+    "fact": "Dusík je hlavní složkou vzduchu."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který kov je za běžné pokojové teploty kapalný?",
+    "options": ["Gallium", "Rtuť", "Olovo", "Zinek"],
+    "correct": 1,
+    "fact": "Rtuť (Hg) taje při −38,8 °C."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co znamená zkratka HTTP ve webových adresách?",
+    "options": [
+      "HyperText Transfer Protocol",
+      "High Transmission Text Process",
+      "Host Terminal Transfer Path",
+      "Hyperlink Tracking Tool Protocol"
+    ],
+    "correct": 0,
+    "fact": "HTTPS přidává šifrování TLS."
+  },
+  {
+    "category": "Technologie",
+    "text": "Která technologie umožňuje přímé peer-to-peer spojení v prohlížeči?",
+    "options": ["WebRTC", "FTP", "SMTP", "POP3"],
+    "correct": 0,
+    "fact": "WebRTC podporuje přenos audia, videa i dat."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co je to DNS?",
+    "options": [
+      "Systém překladu doménových jmen na IP adresy",
+      "Typ pevného disku",
+      "Grafický formát",
+      "Antivirový protokol"
+    ],
+    "correct": 0,
+    "fact": "DNS funguje jako telefonní seznam internetu."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Kdo namaloval obraz Hvězdná noc?",
+    "options": ["Claude Monet", "Vincent van Gogh", "Pablo Picasso", "Salvador Dalí"],
+    "correct": 1,
+    "fact": "Van Gogh ho namaloval v roce 1889."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který režisér natočil film Pán prstenů: Společenstvo Prstenu?",
+    "options": ["Christopher Nolan", "Peter Jackson", "Ridley Scott", "Steven Spielberg"],
+    "correct": 1,
+    "fact": "Trilogie se natáčela na Novém Zélandu."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Jak se jmenuje slavný hudební skladatel, který napsal Čtvero ročních období?",
+    "options": ["Johann Sebastian Bach", "Antonio Vivaldi", "Wolfgang Amadeus Mozart", "Ludwig van Beethoven"],
+    "correct": 1,
+    "fact": "Cyklus houslových koncertů vyšel v roce 1725."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Z jakého obilí se tradičně vyrábí japonské saké?",
+    "options": ["Ječmen", "Rýže", "Pšenice", "Kukuřice"],
+    "correct": 1,
+    "fact": "Saké vzniká kvašením leštěné rýže."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Které koření se získává z blizny krokusu setého?",
+    "options": ["Kurkuma", "Šafrán", "Kardamom", "Sumah"],
+    "correct": 1,
+    "fact": "Ruční sběr činí šafrán jedním z nejdražších koření."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Jaká je hlavní surovina tradičního italského pesta alla genovese?",
+    "options": ["Sušená rajčata", "Bazalka", "Rozmarýn", "Koriandr"],
+    "correct": 1,
+    "fact": "Dále obsahuje piniové oříšky, česnek, parmazán, pecorino a olivový olej."
+  }
+]
