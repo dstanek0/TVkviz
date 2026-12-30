@@ -2,147 +2,252 @@
   {
     "category": "Sport",
     "text": "Kolik hráčů tvoří základní sestavu jednoho týmu při klasickém fotbale na hřišti?",
-    "options": ["9", "10", "11", "12"],
+    "options": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
     "correct": 2,
     "fact": "Na hřišti je 11 hráčů včetně brankáře."
   },
   {
     "category": "Sport",
     "text": "Který tenisový grandslam se hraje na antuce?",
-    "options": ["Wimbledon", "US Open", "French Open (Roland Garros)", "Australian Open"],
+    "options": [
+      "Wimbledon",
+      "US Open",
+      "French Open (Roland Garros)",
+      "Australian Open"
+    ],
     "correct": 2,
     "fact": "Pařížský turnaj Roland Garros je jediným grandslamem na antukovém povrchu."
   },
   {
     "category": "Sport",
     "text": "Kolik minut trvá standardní hrací doba jednoho poločasu v házené?",
-    "options": ["20 minut", "25 minut", "30 minut", "40 minut"],
+    "options": [
+      "20 minut",
+      "25 minut",
+      "30 minut",
+      "40 minut"
+    ],
     "correct": 2,
     "fact": "Házená se hraje na 2 × 30 minut čistého času."
   },
   {
     "category": "Vesmír",
     "text": "Která planeta Sluneční soustavy má nejvýraznější prstencový systém?",
-    "options": ["Uran", "Neptun", "Saturn", "Jupiter"],
+    "options": [
+      "Uran",
+      "Neptun",
+      "Saturn",
+      "Jupiter"
+    ],
     "correct": 2,
     "fact": "Saturnovy prstence jsou tvořeny převážně ledovými částicemi a prachem."
   },
   {
     "category": "Vesmír",
     "text": "Jak se nazývá galaxie, ve které se nachází Sluneční soustava?",
-    "options": ["Andromeda", "Mléčná dráha", "Triangulum", "Sombrero"],
+    "options": [
+      "Andromeda",
+      "Mléčná dráha",
+      "Triangulum",
+      "Sombrero"
+    ],
     "correct": 1,
     "fact": "Mléčná dráha je spirální galaxie s příčkou."
   },
   {
     "category": "Vesmír",
     "text": "Který nebeský objekt je v centru naší galaxie?",
-    "options": ["Neutronová hvězda", "Supermasivní černá díra", "Bílý trpaslík", "Kometa"],
+    "options": [
+      "Neutronová hvězda",
+      "Supermasivní černá díra",
+      "Bílý trpaslík",
+      "Kometa"
+    ],
     "correct": 1,
     "fact": "Jmenuje se Sagittarius A*."
   },
   {
     "category": "Biologie",
     "text": "Která organela buňky je známá jako „elektrárna buňky“?",
-    "options": ["Ribozom", "Mitochondrie", "Jádro", "Vakuola"],
+    "options": [
+      "Ribozom",
+      "Mitochondrie",
+      "Jádro",
+      "Vakuola"
+    ],
     "correct": 1,
     "fact": "Mitochondrie vyrábějí většinu buněčného ATP."
   },
   {
     "category": "Biologie",
     "text": "Který savčí řád zahrnuje netopýry a kaloně?",
-    "options": ["Hlodavci", "Letouni", "Šelmy", "Chobotnatci"],
+    "options": [
+      "Hlodavci",
+      "Letouni",
+      "Šelmy",
+      "Chobotnatci"
+    ],
     "correct": 1,
     "fact": "Letouni jsou jediní savci schopní aktivního letu."
   },
   {
     "category": "Biologie",
     "text": "Kolik párů chromozomů má běžná somatická buňka člověka?",
-    "options": ["21", "22", "23", "46"],
+    "options": [
+      "21",
+      "22",
+      "23",
+      "46"
+    ],
     "correct": 2,
     "fact": "Celkem jde o 46 chromozomů (22 párů autozomů a 1 pár pohlavních)."
   },
   {
     "category": "Ekologie",
     "text": "Který plyn má největší podíl na lidmi zesilovaném skleníkovém efektu?",
-    "options": ["Oxid uhličitý (CO2)", "Argon", "Neon", "Vodík"],
+    "options": [
+      "Oxid uhličitý (CO2)",
+      "Argon",
+      "Neon",
+      "Vodík"
+    ],
     "correct": 0,
     "fact": "CO2 je hlavním dlouhodobým skleníkovým plynem z fosilních paliv."
   },
   {
     "category": "Ekologie",
     "text": "Co znamená pojem „biodiverzita“?",
-    "options": ["Recyklaci plastů", "Rozmanitost živé přírody", "Spotřebu energie", "Kvalitu ovzduší"],
+    "options": [
+      "Recyklaci plastů",
+      "Rozmanitost živé přírody",
+      "Spotřebu energie",
+      "Kvalitu ovzduší"
+    ],
     "correct": 1,
     "fact": "Zahrnuje rozmanitost druhů, genů i ekosystémů."
   },
   {
     "category": "Ekologie",
     "text": "Který biom se označuje jako „plíce planety“ pro svou vysokou produkci biomasy?",
-    "options": ["Tajga", "Tropický deštný les", "Savana", "Tundra"],
+    "options": [
+      "Tajga",
+      "Tropický deštný les",
+      "Savana",
+      "Tundra"
+    ],
     "correct": 1,
     "fact": "Tropické lesy ukrývají velkou část suchozemské biodiverzity."
   },
   {
     "category": "Historie",
     "text": "Která starověká civilizace postavila Machu Picchu?",
-    "options": ["Mayové", "Aztékové", "Inkové", "Olmékové"],
+    "options": [
+      "Mayové",
+      "Aztékové",
+      "Inkové",
+      "Olmékové"
+    ],
     "correct": 2,
     "fact": "Machu Picchu vzniklo v 15. století v peruánských Andách."
   },
   {
     "category": "Historie",
     "text": "V jakém roce padla Berlínská zeď?",
-    "options": ["1987", "1989", "1991", "1993"],
+    "options": [
+      "1987",
+      "1989",
+      "1991",
+      "1993"
+    ],
     "correct": 1,
     "fact": "Pád Berlínské zdi nastal 9. listopadu 1989."
   },
   {
     "category": "Historie",
     "text": "Kdo vynalezl knihtisk s pohyblivými kovovými typy v Evropě?",
-    "options": ["Leonardo da Vinci", "Johannes Gutenberg", "Galileo Galilei", "Jan Hus"],
+    "options": [
+      "Leonardo da Vinci",
+      "Johannes Gutenberg",
+      "Galileo Galilei",
+      "Jan Hus"
+    ],
     "correct": 1,
     "fact": "Gutenbergova dílna v Mohuči fungovala v polovině 15. století."
   },
   {
     "category": "Geografie",
     "text": "Který stát má nejdelší pobřeží na světě?",
-    "options": ["Austrálie", "Rusko", "Kanada", "Indonésie"],
+    "options": [
+      "Austrálie",
+      "Rusko",
+      "Kanada",
+      "Indonésie"
+    ],
     "correct": 2,
     "fact": "Kanada má extrémně členité pobřeží včetně ostrovů v Arktidě."
   },
   {
     "category": "Geografie",
     "text": "Které moře je nejslanější na světě (kolem 33–34 % salinity)?",
-    "options": ["Rudé moře", "Mrtvé moře", "Baltské moře", "Černé moře"],
+    "options": [
+      "Rudé moře",
+      "Mrtvé moře",
+      "Baltské moře",
+      "Černé moře"
+    ],
     "correct": 1,
     "fact": "Mrtvé moře je bezodtoké slané jezero."
   },
   {
     "category": "Geografie",
     "text": "Jak se jmenuje hlavní město Kanady?",
-    "options": ["Toronto", "Vancouver", "Ottawa", "Montreal"],
+    "options": [
+      "Toronto",
+      "Vancouver",
+      "Ottawa",
+      "Montreal"
+    ],
     "correct": 2,
     "fact": "Ottawa leží v provincii Ontario na řece Ottawě."
   },
   {
     "category": "Chemie",
     "text": "Jaký je chemický vzorec kuchyňské soli?",
-    "options": ["KCl", "NaCl", "CaCO3", "NaOH"],
+    "options": [
+      "KCl",
+      "NaCl",
+      "CaCO3",
+      "NaOH"
+    ],
     "correct": 1,
     "fact": "Chlorid sodný se skládá z iontů sodíku a chloru."
   },
   {
     "category": "Chemie",
     "text": "Který plyn tvoří přibližně 78 % zemské atmosféry?",
-    "options": ["Kyslík", "Dusík", "Oxid uhličitý", "Helium"],
+    "options": [
+      "Kyslík",
+      "Dusík",
+      "Oxid uhličitý",
+      "Helium"
+    ],
     "correct": 1,
     "fact": "Dusík je hlavní složkou vzduchu."
   },
   {
     "category": "Chemie",
     "text": "Který kov je za běžné pokojové teploty kapalný?",
-    "options": ["Gallium", "Rtuť", "Olovo", "Zinek"],
+    "options": [
+      "Gallium",
+      "Rtuť",
+      "Olovo",
+      "Zinek"
+    ],
     "correct": 1,
     "fact": "Rtuť (Hg) taje při −38,8 °C."
   },
@@ -161,7 +266,12 @@
   {
     "category": "Technologie",
     "text": "Která technologie umožňuje přímé peer-to-peer spojení v prohlížeči?",
-    "options": ["WebRTC", "FTP", "SMTP", "POP3"],
+    "options": [
+      "WebRTC",
+      "FTP",
+      "SMTP",
+      "POP3"
+    ],
     "correct": 0,
     "fact": "WebRTC podporuje přenos audia, videa i dat."
   },
@@ -180,43 +290,3314 @@
   {
     "category": "Umění & Film",
     "text": "Kdo namaloval obraz Hvězdná noc?",
-    "options": ["Claude Monet", "Vincent van Gogh", "Pablo Picasso", "Salvador Dalí"],
+    "options": [
+      "Claude Monet",
+      "Vincent van Gogh",
+      "Pablo Picasso",
+      "Salvador Dalí"
+    ],
     "correct": 1,
     "fact": "Van Gogh ho namaloval v roce 1889."
   },
   {
     "category": "Umění & Film",
     "text": "Který režisér natočil film Pán prstenů: Společenstvo Prstenu?",
-    "options": ["Christopher Nolan", "Peter Jackson", "Ridley Scott", "Steven Spielberg"],
+    "options": [
+      "Christopher Nolan",
+      "Peter Jackson",
+      "Ridley Scott",
+      "Steven Spielberg"
+    ],
     "correct": 1,
     "fact": "Trilogie se natáčela na Novém Zélandu."
   },
   {
     "category": "Umění & Film",
     "text": "Jak se jmenuje slavný hudební skladatel, který napsal Čtvero ročních období?",
-    "options": ["Johann Sebastian Bach", "Antonio Vivaldi", "Wolfgang Amadeus Mozart", "Ludwig van Beethoven"],
+    "options": [
+      "Johann Sebastian Bach",
+      "Antonio Vivaldi",
+      "Wolfgang Amadeus Mozart",
+      "Ludwig van Beethoven"
+    ],
     "correct": 1,
     "fact": "Cyklus houslových koncertů vyšel v roce 1725."
   },
   {
     "category": "Gastronomie",
     "text": "Z jakého obilí se tradičně vyrábí japonské saké?",
-    "options": ["Ječmen", "Rýže", "Pšenice", "Kukuřice"],
+    "options": [
+      "Ječmen",
+      "Rýže",
+      "Pšenice",
+      "Kukuřice"
+    ],
     "correct": 1,
     "fact": "Saké vzniká kvašením leštěné rýže."
   },
   {
     "category": "Gastronomie",
     "text": "Které koření se získává z blizny krokusu setého?",
-    "options": ["Kurkuma", "Šafrán", "Kardamom", "Sumah"],
+    "options": [
+      "Kurkuma",
+      "Šafrán",
+      "Kardamom",
+      "Sumah"
+    ],
     "correct": 1,
     "fact": "Ruční sběr činí šafrán jedním z nejdražších koření."
   },
   {
     "category": "Gastronomie",
     "text": "Jaká je hlavní surovina tradičního italského pesta alla genovese?",
-    "options": ["Sušená rajčata", "Bazalka", "Rozmarýn", "Koriandr"],
+    "options": [
+      "Sušená rajčata",
+      "Bazalka",
+      "Rozmarýn",
+      "Koriandr"
+    ],
     "correct": 1,
     "fact": "Dále obsahuje piniové oříšky, česnek, parmazán, pecorino a olivový olej."
+  },
+  {
+    "category": "Sport",
+    "text": "Kolik bodů má standardní koš ze hry uvnitř trojkového oblouku v basketbalu?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correct": 1,
+    "fact": "Střely zpoza oblouku jsou za 3 body, trestné hody za 1."
+  },
+  {
+    "category": "Sport",
+    "text": "Jak dlouhý je olympijský plavecký bazén?",
+    "options": [
+      "25 m",
+      "50 m",
+      "75 m",
+      "100 m"
+    ],
+    "correct": 1,
+    "fact": "Standardní bazén pro OH má délku 50 metrů."
+  },
+  {
+    "category": "Sport",
+    "text": "Kolik jamek má standardní golfové hřiště?",
+    "options": [
+      "9",
+      "12",
+      "18",
+      "24"
+    ],
+    "correct": 2,
+    "fact": "Mistrovská kola se hrají na 18 jamek."
+  },
+  {
+    "category": "Sport",
+    "text": "Ve kterém sportu se používá výraz „hattrick“ (tři góly jednoho hráče v zápase)?",
+    "options": [
+      "V šachu",
+      "V hokeji i fotbale",
+      "Pouze v curlingu",
+      "Pouze v lukostřelbě"
+    ],
+    "correct": 1,
+    "fact": "Termín pochází z kriketu a zdomácněl i v hokeji a fotbale."
+  },
+  {
+    "category": "Sport",
+    "text": "Kolik hráčů je na ledě za jeden tým při klasickém ledním hokeji?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correct": 2,
+    "fact": "Pět bruslařů v poli plus brankář."
+  },
+  {
+    "category": "Sport",
+    "text": "Který stát vyhrál nejvíce mistrovství světa ve fotbale mužů?",
+    "options": [
+      "Německo",
+      "Itálie",
+      "Brazílie",
+      "Argentina"
+    ],
+    "correct": 2,
+    "fact": "Brazílie má 5 titulů mistra světa."
+  },
+  {
+    "category": "Sport",
+    "text": "Jaká je výška standardní basketbalové obroučky od podlahy?",
+    "options": [
+      "2,75 m",
+      "3,05 m",
+      "3,25 m",
+      "3,50 m"
+    ],
+    "correct": 1,
+    "fact": "Přesně 10 stop, tedy 3,05 metru."
+  },
+  {
+    "category": "Sport",
+    "text": "Kolik setů je potřeba k vítězství v grandslamovém zápase mužů ve dvouhře?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correct": 1,
+    "fact": "Hraje se na tři vítězné sety."
+  },
+  {
+    "category": "Sport",
+    "text": "Který běh je nejdelší atletickou disciplínou na olympiádě?",
+    "options": [
+      "10 000 m",
+      "Půlmaraton",
+      "Maraton",
+      "Chůze na 50 km"
+    ],
+    "correct": 2,
+    "fact": "Maraton měří 42,195 km."
+  },
+  {
+    "category": "Sport",
+    "text": "Kolik karet má hráč v kapesním arzenálu fotbalového rozhodčího?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correct": 1,
+    "fact": "Žlutou kartu pro napomenutí a červenou pro vyloučení."
+  },
+  {
+    "category": "Sport",
+    "text": "Jak se jmenuje nejznámější cyklistický závod v Itálii?",
+    "options": [
+      "Tour de France",
+      "Vuelta",
+      "Giro d'Italia",
+      "Paris–Roubaix"
+    ],
+    "correct": 2,
+    "fact": "Giro d'Italia se jezdí každoročně v květnu."
+  },
+  {
+    "category": "Sport",
+    "text": "Kolik hráčů má tým ve volejbale na hřišti?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "correct": 1,
+    "fact": "Šest hráčů včetně libera."
+  },
+  {
+    "category": "Sport",
+    "text": "Který boxer se proslavil přezdívkou „The Greatest“?",
+    "options": [
+      "Mike Tyson",
+      "Muhammad Ali",
+      "Evander Holyfield",
+      "Joe Frazier"
+    ],
+    "correct": 1,
+    "fact": "Muhammad Ali získal olympijské zlato i titul profesionálního šampiona."
+  },
+  {
+    "category": "Sport",
+    "text": "Jak dlouho trvá jeden poločas ve fotbale (bez nastavení)?",
+    "options": [
+      "35 minut",
+      "40 minut",
+      "45 minut",
+      "50 minut"
+    ],
+    "correct": 2,
+    "fact": "Hraje se 2 × 45 minut."
+  },
+  {
+    "category": "Sport",
+    "text": "Který sport využívá stůl se síťkou a pálky z překližky s potahem?",
+    "options": [
+      "Squash",
+      "Stolní tenis",
+      "Badminton",
+      "Padel"
+    ],
+    "correct": 1,
+    "fact": "Stolní tenis je olympijským sportem od roku 1988."
+  },
+  {
+    "category": "Sport",
+    "text": "Kolik kruhů tvoří olympijský symbol?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correct": 1,
+    "fact": "Pět propojených kruhů symbolizuje pět kontinentů."
+  },
+  {
+    "category": "Sport",
+    "text": "Jak se nazývá nejvyšší soutěž v ledním hokeji v Severní Americe?",
+    "options": [
+      "KHL",
+      "NHL",
+      "SHL",
+      "DEL"
+    ],
+    "correct": 1,
+    "fact": "National Hockey League."
+  },
+  {
+    "category": "Sport",
+    "text": "V jakém sportu se uděluje žlutý trikot lídrovi celkového pořadí?",
+    "options": [
+      "Veslování",
+      "Silniční cyklistika",
+      "Biatlon",
+      "Triatlon"
+    ],
+    "correct": 1,
+    "fact": "Maillot jaune na Tour de France."
+  },
+  {
+    "category": "Sport",
+    "text": "Kolik pokusů má atlet v základním kole vrhu koulí?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "correct": 1,
+    "fact": "V kvalifikaci/základní části má každý závodník 3 pokusy."
+  },
+  {
+    "category": "Sport",
+    "text": "Který z těchto sportů se hraje na ledě s kameny a košťaty?",
+    "options": [
+      "Krasobruslení",
+      "Curling",
+      "Short track",
+      "Boby"
+    ],
+    "correct": 1,
+    "fact": "Curling se někdy označuje jako šachy na ledě."
+  },
+  {
+    "category": "Sport",
+    "text": "Kolik minut trvá prodloužení v základní části NHL?",
+    "options": [
+      "3 minuty",
+      "5 minut",
+      "10 minut",
+      "15 minut"
+    ],
+    "correct": 1,
+    "fact": "Hraje se 5 minut ve formátu 3 na 3."
+  },
+  {
+    "category": "Sport",
+    "text": "Která země hostila zimní olympijské hry v roce 2026?",
+    "options": [
+      "Švédsko",
+      "Itálie",
+      "Kanada",
+      "Japonsko"
+    ],
+    "correct": 1,
+    "fact": "ZOH 2026 se konaly v Miláně a Cortině d'Ampezzo."
+  },
+  {
+    "category": "Sport",
+    "text": "Jak se nazývá skok v krasobruslení, při němž se odráží z hrany brusle (ne ze špičky)?",
+    "options": [
+      "Toe-loop",
+      "Axel",
+      "Flip",
+      "Lutz"
+    ],
+    "correct": 1,
+    "fact": "Axel je jediný skok s lichým počtem půlotáček."
+  },
+  {
+    "category": "Sport",
+    "text": "Kolik bodů má pokus (try) v ragby union?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "7"
+    ],
+    "correct": 2,
+    "fact": "Položení míče do brankoviště má hodnotu 5 bodů."
+  },
+  {
+    "category": "Sport",
+    "text": "Který český oštěpař získal tři olympijská zlata?",
+    "options": [
+      "Vítězslav Veselý",
+      "Jan Železný",
+      "Barbora Špotáková",
+      "Jakub Vadlejch"
+    ],
+    "correct": 1,
+    "fact": "Jan Železný je držitelem světového rekordu v hodu oštěpem."
+  },
+  {
+    "category": "Sport",
+    "text": "Jak se jmenuje nejznámější vytrvalostní automobilový závod v Le Mans?",
+    "options": [
+      "24 hodin Le Mans",
+      "Mille Miglia",
+      "Spa 24h",
+      "Bathurst 1000"
+    ],
+    "correct": 0,
+    "fact": "Závod trvá nepřetržitě 24 hodin."
+  },
+  {
+    "category": "Sport",
+    "text": "Kolik hráčů je v jednom družstvu při plážovém volejbale?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "correct": 0,
+    "fact": "Plážový volejbal hrají dvojice."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Která planeta je nejblíže Slunci?",
+    "options": [
+      "Venuše",
+      "Merkur",
+      "Mars",
+      "Země"
+    ],
+    "correct": 1,
+    "fact": "Merkur oběhne Slunce přibližně za 88 pozemských dnů."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Jak se nazývá největší měsíc planety Saturn?",
+    "options": [
+      "Europa",
+      "Titan",
+      "Io",
+      "Ganymed"
+    ],
+    "correct": 1,
+    "fact": "Titan má hustou atmosféru bohatou na dusík."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Která planeta má nejdelší den (dobu otočení kolem vlastní osy)?",
+    "options": [
+      "Merkur",
+      "Venuše",
+      "Mars",
+      "Uran"
+    ],
+    "correct": 1,
+    "fact": "Venuše se otočí kolem osy pomaleji, než kolik jí trvá oběh kolem Slunce."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Jak se jmenuje první umělá družice Země vypuštěná v roce 1957?",
+    "options": [
+      "Apollo 1",
+      "Sputnik 1",
+      "Voyager 1",
+      "Hubble"
+    ],
+    "correct": 1,
+    "fact": "Sputnik 1 vypustil Sovětský svaz 4. října 1957."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Který teleskop pořídil slavné „hluboké pole“ a od roku 2021 má nástupce JWST?",
+    "options": [
+      "Kepler",
+      "Hubbleův vesmírný dalekohled",
+      "Spitzer",
+      "Chandra"
+    ],
+    "correct": 1,
+    "fact": "Hubble obíhá Zemi od roku 1990."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Která planeta je známá jako Rudá planeta?",
+    "options": [
+      "Jupiter",
+      "Mars",
+      "Merkur",
+      "Neptun"
+    ],
+    "correct": 1,
+    "fact": "Červené zbarvení způsobuje oxid železitý na povrchu."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Jak se nazývá největší měsíc celé Sluneční soustavy?",
+    "options": [
+      "Titan",
+      "Ganymed",
+      "Triton",
+      "Callisto"
+    ],
+    "correct": 1,
+    "fact": "Ganymed obíhá Jupiter a je větší než planeta Merkur."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Co je to astronomická jednotka (AU)?",
+    "options": [
+      "Rychlost světla",
+      "Střední vzdálenost Země od Slunce",
+      "Hmotnost Jupitera",
+      "Délka světelného roku"
+    ],
+    "correct": 1,
+    "fact": "1 AU je zhruba 149,6 milionu kilometrů."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Která sonda je nejvzdálenějším lidským objektem od Země?",
+    "options": [
+      "Pioneer 10",
+      "Voyager 1",
+      "New Horizons",
+      "Cassini"
+    ],
+    "correct": 1,
+    "fact": "Voyager 1 opustil heliosféru a letí mezihvězdným prostorem."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Jak se nazývá hranice, ze které už nemůže uniknout ani světlo z černé díry?",
+    "options": [
+      "Fotonsféra",
+      "Horizont událostí",
+      "Koróna",
+      "Akreční disk"
+    ],
+    "correct": 1,
+    "fact": "Za horizontem událostí je úniková rychlost vyšší než rychlost světla."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Která planeta má osu rotace skloněnou téměř rovnoběžně s rovinou oběhu?",
+    "options": [
+      "Saturn",
+      "Uran",
+      "Neptun",
+      "Mars"
+    ],
+    "correct": 1,
+    "fact": "Uran se jakoby „válí“ po své dráze."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Co je to supernova?",
+    "options": [
+      "Malá kometa",
+      "Mohutný výbuch umírající hvězdy",
+      "Typ mlhoviny",
+      "Měsíc Neptunu"
+    ],
+    "correct": 1,
+    "fact": "Při supernově vznikají i těžké prvky."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Jak se jmenuje nejbližší velká spirální galaxie k Mléčné dráze?",
+    "options": [
+      "Mlhovina v Orionu",
+      "Galaxie v Andromedě",
+      "Velké Magellanovo mračno",
+      "Whirlpool"
+    ],
+    "correct": 1,
+    "fact": "Andromeda je od nás vzdálená asi 2,5 milionu světelných let."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Který jev nastává, když Měsíc vstoupí mezi Slunce a Zemi?",
+    "options": [
+      "Zatmění Měsíce",
+      "Zatmění Slunce",
+      "Polární záře",
+      "Librace"
+    ],
+    "correct": 1,
+    "fact": "Měsíc vrhá stín na povrch Země."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Která planeta má nejvyšší povrchovou teplotu v průměru?",
+    "options": [
+      "Merkur",
+      "Venuše",
+      "Mars",
+      "Jupiter"
+    ],
+    "correct": 1,
+    "fact": "Extrémní skleníkový efekt na Venuši udržuje kolem 460 °C."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Co je to exoplaneta?",
+    "options": [
+      "Trpasličí planeta",
+      "Planeta mimo Sluneční soustavu",
+      "Měsíc planety",
+      "Planetka v hlavním pásu"
+    ],
+    "correct": 1,
+    "fact": "Exoplanety obíhají kolem jiných hvězd."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Který plyn tvoří většinu hmoty Slunce?",
+    "options": [
+      "Kyslík",
+      "Vodík",
+      "Uhlík",
+      "Dusík"
+    ],
+    "correct": 1,
+    "fact": "Slunce tvoří zhruba 73 % vodíku a 25 % helia."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Jak se jmenuje vozítko NASA, které přistálo na Marsu v roce 2021?",
+    "options": [
+      "Curiosity",
+      "Perseverance",
+      "Spirit",
+      "Sojourner"
+    ],
+    "correct": 1,
+    "fact": "Doprovází ho vrtulníček Ingenuity."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Co je to světelný rok?",
+    "options": [
+      "Jednotka času",
+      "Jednotka vzdálenosti",
+      "Doba oběhu Pluta",
+      "Sluneční cyklus"
+    ],
+    "correct": 1,
+    "fact": "Vzdálenost, kterou světlo urazí za jeden rok."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Který objekt byl v roce 2006 překlasifikován na trpasličí planetu?",
+    "options": [
+      "Ceres",
+      "Pluto",
+      "Eris",
+      "Sedna"
+    ],
+    "correct": 1,
+    "fact": "Mezinárodní astronomická unie zpřesnila definici planety."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Jak se nazývá pás planetek mezi Marsem a Jupiterem?",
+    "options": [
+      "Kuiperův pás",
+      "Hlavní pás planetek",
+      "Oortův oblak",
+      "Van Allenův pás"
+    ],
+    "correct": 1,
+    "fact": "Nachází se zde i trpasličí planeta Ceres."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Co způsobuje polární záři (aurora)?",
+    "options": [
+      "Odraz měsíčního světla",
+      "Interakce slunečního větru s magnetosférou",
+      "Hoření meteoritů v troposféře",
+      "Sopečný prach"
+    ],
+    "correct": 1,
+    "fact": "Nabité částice budí atomy v horní atmosféře."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Která planeta má nejvíce potvrzených měsíců (v rámci velkých plynných obrů)?",
+    "options": [
+      "Merkur",
+      "Saturn",
+      "Venuše",
+      "Mars"
+    ],
+    "correct": 1,
+    "fact": "Saturn má přes sto potvrzených měsíců."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Jak se jmenuje první člověk, který vstoupil na Měsíc?",
+    "options": [
+      "Jurij Gagarin",
+      "Neil Armstrong",
+      "Buzz Aldrin",
+      "Michael Collins"
+    ],
+    "correct": 1,
+    "fact": "Stalo se tak 20. července 1969 v misi Apollo 11."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Co je to pulsar?",
+    "options": [
+      "Typ exoplanety",
+      "Rychle rotující neutronová hvězda",
+      "Pás komet",
+      "Červený obr"
+    ],
+    "correct": 1,
+    "fact": "Vysílá pravidelné svazky záření."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Jaká je přibližná doba oběhu Měsíce kolem Země?",
+    "options": [
+      "7 dní",
+      "27,3 dne",
+      "365 dní",
+      "12 hodin"
+    ],
+    "correct": 1,
+    "fact": "Hvězdný měsíc trvá zhruba 27,3 dne."
+  },
+  {
+    "category": "Vesmír",
+    "text": "Která mlhovina je viditelná pouhým okem v souhvězdí Orionu?",
+    "options": [
+      "Kraby",
+      "Velká mlhovina v Orionu (M42)",
+      "Koňská hlava",
+      "Prstencová"
+    ],
+    "correct": 1,
+    "fact": "Je to blízká hvězdotvorná oblast."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který pigment dodává rostlinám zelenou barvu?",
+    "options": [
+      "Karoten",
+      "Chlorofyl",
+      "Melanin",
+      "Hemoglobin"
+    ],
+    "correct": 1,
+    "fact": "Chlorofyl je klíčový pro fotosyntézu."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který orgán lidského těla filtruje krev a vytváří moč?",
+    "options": [
+      "Játra",
+      "Ledviny",
+      "Slezina",
+      "Slinivka"
+    ],
+    "correct": 1,
+    "fact": "Ledviny zároveň udržují vodní a minerální rovnováhu."
+  },
+  {
+    "category": "Biologie",
+    "text": "Jak se nazývá proces dělení tělních buněk na dvě geneticky totožné dceřiné buňky?",
+    "options": [
+      "Meióza",
+      "Mitóza",
+      "Osmóza",
+      "Fagocytóza"
+    ],
+    "correct": 1,
+    "fact": "Meióza vede k tvorbě pohlavních buněk."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který krevní element přenáší kyslík?",
+    "options": [
+      "Leukocyty",
+      "Erytrocyty",
+      "Trombocyty",
+      "Plazma"
+    ],
+    "correct": 1,
+    "fact": "Červené krvinky obsahují hemoglobin."
+  },
+  {
+    "category": "Biologie",
+    "text": "Která část rostliny přijímá většinu vody a minerálních látek?",
+    "options": [
+      "List",
+      "Kořen",
+      "Květ",
+      "Stonek"
+    ],
+    "correct": 1,
+    "fact": "Kořenové vlášení zvětšuje absorpční plochu."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který typ tkáně tvoří kostru žraloků?",
+    "options": [
+      "Kostní",
+      "Chrupavčitá",
+      "Svalová",
+      "Epitelová"
+    ],
+    "correct": 1,
+    "fact": "Paryby mají chrupavčitou kostru."
+  },
+  {
+    "category": "Biologie",
+    "text": "Jak se nazývá nejmenší kost v lidském těle?",
+    "options": [
+      "Češka",
+      "Třmínek",
+      "Klíční kost",
+      "Loketní kost"
+    ],
+    "correct": 1,
+    "fact": "Třmínek se nachází ve středním uchu."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který hormon snižuje hladinu glukózy v krvi?",
+    "options": [
+      "Adrenalin",
+      "Inzulin",
+      "Kortizol",
+      "Melatonin"
+    ],
+    "correct": 1,
+    "fact": "Inzulin produkují beta buňky pankreatu."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který organismus je řazen mezi houby, nikoliv rostliny?",
+    "options": [
+      "Mechy",
+      "Kvasinky",
+      "Kapradiny",
+      "Řasy"
+    ],
+    "correct": 1,
+    "fact": "Houby mají buněčnou stěnu z chitinu."
+  },
+  {
+    "category": "Biologie",
+    "text": "Kde v buňce probíhá translace (syntéza bílkovin podle mRNA)?",
+    "options": [
+      "Na ribosomech",
+      "V lysozomech",
+      "Ve vakuole",
+      "V centrosomu"
+    ],
+    "correct": 1,
+    "fact": "Ribozomy čtou genetickou informaci z mRNA."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který živočich je schopen regenerovat celé tělo z malého fragmentu?",
+    "options": [
+      "Ještěrka",
+      "Nezmar",
+      "Vráně",
+      "Delfín"
+    ],
+    "correct": 1,
+    "fact": "Žahavci a ploštěnci mají vysokou regenerační schopnost."
+  },
+  {
+    "category": "Biologie",
+    "text": "Jaký je hlavní stavební polysacharid buněčné stěny rostlin?",
+    "options": [
+      "Glykogen",
+      "Celulóza",
+      "Škrob",
+      "Chitin"
+    ],
+    "correct": 1,
+    "fact": "Celulóza dává rostlinným buňkám pevnost."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který smyslový orgán obsahuje tyčinky a čípky?",
+    "options": [
+      "Ucho",
+      "Oko",
+      "Nos",
+      "Jazyk"
+    ],
+    "correct": 1,
+    "fact": "Nacházejí se na sítnici oka."
+  },
+  {
+    "category": "Biologie",
+    "text": "Jak se nazývá symbióza houby a řasy nebo sinice?",
+    "options": [
+      "Mykorhiza",
+      "Lišejník",
+      "Parazitismus",
+      "Komensalismus"
+    ],
+    "correct": 1,
+    "fact": "Lišejníky jsou často bioindikátory čistoty ovzduší."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který vitamin si lidská kůže syntetizuje působením UVB záření?",
+    "options": [
+      "Vitamin A",
+      "Vitamin D",
+      "Vitamin C",
+      "Vitamin K"
+    ],
+    "correct": 1,
+    "fact": "Vitamin D je důležitý pro metabolismus vápníku."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který mořský savec používá echolokaci?",
+    "options": [
+      "Kapustňák",
+      "Delfín",
+      "Tulení mládě",
+      "Mrož"
+    ],
+    "correct": 1,
+    "fact": "Ozubené kytovce orientuje zvukový signál."
+  },
+  {
+    "category": "Biologie",
+    "text": "Co je to DNA?",
+    "options": [
+      "Kyselina ribonukleová",
+      "Deoxyribonukleová kyselina",
+      "Typ enzymu",
+      "Mastná kyselina"
+    ],
+    "correct": 1,
+    "fact": "Nese genetickou informaci většiny organismů."
+  },
+  {
+    "category": "Biologie",
+    "text": "Která krevní skupina je označována jako univerzální dárce erytrocytů?",
+    "options": [
+      "AB+",
+      "0-",
+      "A+",
+      "B-"
+    ],
+    "correct": 1,
+    "fact": "Erytrocyty skupiny 0- nemají na povrchu antigeny A, B ani Rh."
+  },
+  {
+    "category": "Biologie",
+    "text": "Jak se nazývá přenos pylu na bliznu pestíku?",
+    "options": [
+      "Oplození",
+      "Opylení",
+      "Klíčení",
+      "Transpirace"
+    ],
+    "correct": 1,
+    "fact": "Po opylení může následovat oplození."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který pták neumí létat, ale výborně plave?",
+    "options": [
+      "Albatros",
+      "Tučňák",
+      "Kormorán",
+      "Racek"
+    ],
+    "correct": 1,
+    "fact": "Tučňáci mají křídla přeměněná v ploutve."
+  },
+  {
+    "category": "Biologie",
+    "text": "Kolik komor má srdce savců?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correct": 2,
+    "fact": "Dvě předsíně a dvě komory."
+  },
+  {
+    "category": "Biologie",
+    "text": "Jak se nazývá věda zabývající se hmyzem?",
+    "options": [
+      "Ornitologie",
+      "Entomologie",
+      "Ichtyologie",
+      "Mykologie"
+    ],
+    "correct": 1,
+    "fact": "Ornitologie zkoumá ptáky."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který plyn vzniká při fotosyntéze jako vedlejší produkt?",
+    "options": [
+      "Oxid uhličitý",
+      "Kyslík",
+      "Methan",
+      "Síra"
+    ],
+    "correct": 1,
+    "fact": "Rostliny uvolňují kyslík do atmosféry."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který sval odděluje hrudní a břišní dutinu?",
+    "options": [
+      "Dvojhlavý sval",
+      "Bránice",
+      "Krejcův sval",
+      "Hýžďový sval"
+    ],
+    "correct": 1,
+    "fact": "Bránice je klíčovým dýchacím svalem."
+  },
+  {
+    "category": "Biologie",
+    "text": "Jak se nazývají živočichové s proměnlivou tělesnou teplotou?",
+    "options": [
+      "Homoiotermní",
+      "Poikilotermní",
+      "Endotermní",
+      "Autotrofní"
+    ],
+    "correct": 1,
+    "fact": "Patří sem například obojživelníci a plazi."
+  },
+  {
+    "category": "Biologie",
+    "text": "Který enzym štěpí škrob už v ústní dutině?",
+    "options": [
+      "Pepsin",
+      "Amyláza",
+      "Lipáza",
+      "Trypsin"
+    ],
+    "correct": 1,
+    "fact": "Slina obsahuje slinnou amylázu."
+  },
+  {
+    "category": "Biologie",
+    "text": "Co je to ribozomální RNA?",
+    "options": [
+      "RNA tvořící součást ribozomů",
+      "Transportní molekula tuků",
+      "Hormon štítné žlázy",
+      "Typ protilátky"
+    ],
+    "correct": 0,
+    "fact": "rRNA je zásadní pro proteosyntézu."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Co znamená zkratka OZE v energetice?",
+    "options": [
+      "Obnovitelné zdroje energie",
+      "Ochrana životního prostředí",
+      "Odkalovací zóny Evropy",
+      "Odpady ze zemí EU"
+    ],
+    "correct": 0,
+    "fact": "Patří sem např. solární, větrná či vodní energie."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Který ekosystém je známý jako „mořský deštný les“?",
+    "options": [
+      "Mangrovník",
+      "Korálový útes",
+      "Slanisko",
+      "Fjord"
+    ],
+    "correct": 1,
+    "fact": "Korálové útesy hostí mimořádné množství mořských druhů."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Co je to uhlíková stopa?",
+    "options": [
+      "Značka pneumatik",
+      "Celkové emise skleníkových plynů spojené s činností",
+      "Množství sazí v komíně",
+      "Kvalita půdy"
+    ],
+    "correct": 1,
+    "fact": "Vyjadřuje se obvykle v ekvivalentu CO2."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Který proces vrací živiny z odumřelé hmoty zpět do půdy?",
+    "options": [
+      "Fotosyntéza",
+      "Rozklad (dekompozice)",
+      "Sublimace",
+      "Kondenzace"
+    ],
+    "correct": 1,
+    "fact": "Zajišťují ho hlavně saprofytické houby a bakterie."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Co je to eutrofizace vod?",
+    "options": [
+      "Zamrznutí jezera",
+      "Nadměrné obohacení živinami vedoucí k přemnožení řas",
+      "Odsolení mořské vody",
+      "Pokles hladiny"
+    ],
+    "correct": 1,
+    "fact": "Často vede ke zhoršení kyslíkových poměrů."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Který mezinárodní protokol řešil ochranu ozonové vrstvy?",
+    "options": [
+      "Kjótský protokol",
+      "Montrealský protokol",
+      "Basilejská úmluva",
+      "Ramsarská úmluva"
+    ],
+    "correct": 1,
+    "fact": "Omezil látky poškozující stratosférický ozon."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Co znamená třídění „kompostovatelný“?",
+    "options": [
+      "Lze spálit v kotli",
+      "Rozložitelný mikroorganismy na humus",
+      "Vhodné do směsného odpadu",
+      "Obsahuje těžké kovy"
+    ],
+    "correct": 1,
+    "fact": "Vyžaduje vhodné podmínky, někdy průmyslovou kompostárnu."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Který invazní druh je typickým příkladem v evropské přírodě?",
+    "options": [
+      "Srnec obecný",
+      "Bolševník velkolepý",
+      "Veverka obecná",
+      "Buk lesní"
+    ],
+    "correct": 1,
+    "fact": "Rychle se šíří a vytlačuje původní vegetaci."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Co je to cirkulární ekonomika?",
+    "options": [
+      "Lineární těžba a skládkování",
+      "Model minimalizující odpad a maximalizující znovuvyužití",
+      "Pouze obchod s elektřinou",
+      "Dotace na uhlí"
+    ],
+    "correct": 1,
+    "fact": "Opírá se o opravy, sdílení, repasi a recyklaci."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Který jev způsobuje okyselování oceánů?",
+    "options": [
+      "Únik ropy",
+      "Pohlcování CO2 mořskou vodou",
+      "Tání ledovců",
+      "Slapové síly"
+    ],
+    "correct": 1,
+    "fact": "Vyšší koncentrace CO2 snižuje pH oceánů."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Co chrání Ramsarská úmluva?",
+    "options": [
+      "Horské ledovce",
+      "Mokřady mezinárodního významu",
+      "Pouště",
+      "Hlinité půdy"
+    ],
+    "correct": 1,
+    "fact": "Mokřady zadržují vodu a podporují biodiverzitu."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Jak se nazývá schopnost ekosystému obnovit rovnováhu po narušení?",
+    "options": [
+      "Eroze",
+      "Rezistence a resilience",
+      "Fragmentace",
+      "Salinizace"
+    ],
+    "correct": 1,
+    "fact": "Resilience vyjadřuje rychlost návratu do původního stavu."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Který odpad patří do žlutého kontejneru v ČR (standardně)?",
+    "options": [
+      "Sklo",
+      "Plasty",
+      "Bioodpad",
+      "Kovy do spalovny"
+    ],
+    "correct": 1,
+    "fact": "V řadě obcí se do něj sbírají i nápojové kartony a hliník."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Co je to půdní eroze?",
+    "options": [
+      "Zavlažování",
+      "Odnos ornice vodou nebo větrem",
+      "Hnojení kompostem",
+      "Orba do hloubky"
+    ],
+    "correct": 1,
+    "fact": "Snižuje úrodnost a zanášení vodních toků."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Který typ lesa je v ČR přirozeně nejrozšířenější v nížinách a pahorkatinách?",
+    "options": [
+      "Smrková monokultura",
+      "Listnaté a smíšené lesy",
+      "Kosodřevina",
+      "Mangrovy"
+    ],
+    "correct": 1,
+    "fact": "Typicky dubohabřiny a bučiny."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Co je to „greenwashing“?",
+    "options": [
+      "Mytí aut ekologicky",
+      "Klamavý ekologický marketing bez reálného dopadu",
+      "Certifikace biopotravin",
+      "Výsadba stromů"
+    ],
+    "correct": 1,
+    "fact": "Snaha působit zeleněji, než jaká je skutečnost."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Který skleníkový plyn se uvolňuje i při chovu přežvýavců?",
+    "options": [
+      "Argon",
+      "Methan (CH4)",
+      "Ozón",
+      "Xenon"
+    ],
+    "correct": 1,
+    "fact": "Methan má kratší životnost než CO2, ale vyšší skleníkový potenciál."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Co znamená pojem „endemit“?",
+    "options": [
+      "Druh žijící po celém světě",
+      "Druh omezený na jediné geografické území",
+      "Stěhovavý pták",
+      "Druh chovaný v zajetí"
+    ],
+    "correct": 1,
+    "fact": "Například některé druhy na Galapágách."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Který prostředek pomáhá propojovat rozdělená území pro zvěř?",
+    "options": [
+      "Hluková stěna",
+      "Biokoridor / ekodukt",
+      "Asfaltová obchvatka",
+      "Oplocení"
+    ],
+    "correct": 1,
+    "fact": "Ekodukty snižují střety zvěře s dopravou."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Jak se nazývá dlouhodobé snižování hladiny podzemní vody?",
+    "options": [
+      "Infiltrace",
+      "Sucho / hydrologické sucho",
+      "Kondenzace",
+      "Transpirace"
+    ],
+    "correct": 1,
+    "fact": "Ohrožuje zásoby pitné vody i vegetaci."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Který z těchto zdrojů má nejnižší přímé emise CO2 při výrobě elektřiny?",
+    "options": [
+      "Hnědé uhlí",
+      "Jaderná elektrárna",
+      "Ropný blok",
+      "Zemní plyn"
+    ],
+    "correct": 1,
+    "fact": "Jaderné elektrárny nevyrábějí elektřinu spalováním."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Co je to mikroplast?",
+    "options": [
+      "Částice plastu menší než 5 mm",
+      "Biologicky odbouratelný film",
+      "Obal ze skla",
+      "Typ syntetické gumy"
+    ],
+    "correct": 0,
+    "fact": "Šíří se vodou, půdou i potravním řetězcem."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Který lesní porost je nejvíce ohrožen kůrovcem v ČR?",
+    "options": [
+      "Bukový",
+      "Smrkový",
+      "Dubový",
+      "Březový"
+    ],
+    "correct": 1,
+    "fact": "Zejména smrkové monokultury oslabené suchem."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Co je to „zero waste“?",
+    "options": [
+      "Spalování všeho odpadu",
+      "Cíl minimalizovat vznik odpadů a opakovaně využívat zdroje",
+      "Vývoz odpadu do zahraničí",
+      "Pouze kompostování"
+    ],
+    "correct": 1,
+    "fact": "Klade důraz na prevenci vzniku odpadu."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Která vrstva atmosféry nás chrání před většinou UV záření?",
+    "options": [
+      "Troposféra",
+      "Stratosférická ozonová vrstva",
+      "Mezosféra",
+      "Termosféra"
+    ],
+    "correct": 1,
+    "fact": "Nachází se převážně ve stratosféře."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Co znamená zkratka EIA?",
+    "options": [
+      "Posuzování vlivů na životní prostředí",
+      "Evropský index ovzduší",
+      "Ekologická daň z aut",
+      "Institut pro lesnictví"
+    ],
+    "correct": 0,
+    "fact": "Environmental Impact Assessment."
+  },
+  {
+    "category": "Ekologie",
+    "text": "Jaký efekt má zpevňování povrchů ve městech?",
+    "options": [
+      "Zvyšuje vsakování",
+      "Zvyšuje přehřívání a riziko přívalových povodní",
+      "Snižuje hlučnost",
+      "Zlepšuje kvalitu půdy"
+    ],
+    "correct": 1,
+    "fact": "Pomáhá zeleň, propustná dlažba a retence vody."
+  },
+  {
+    "category": "Historie",
+    "text": "Kdo byl prvním československým prezidentem?",
+    "options": [
+      "Edvard Beneš",
+      "Tomáš Garrigue Masaryk",
+      "Klement Gottwald",
+      "Ludvík Svoboda"
+    ],
+    "correct": 1,
+    "fact": "Byl zvolen v listopadu 1918."
+  },
+  {
+    "category": "Historie",
+    "text": "Ve kterém roce přistál člověk poprvé na Měsíci?",
+    "options": [
+      "1965",
+      "1969",
+      "1972",
+      "1975"
+    ],
+    "correct": 1,
+    "fact": "Mise Apollo 11 proběhla v červenci 1969."
+  },
+  {
+    "category": "Historie",
+    "text": "Která antická stavba byla jedním ze sedmi divů světa a stála v Egyptě?",
+    "options": [
+      "Koloseum",
+      "Velká pyramida v Gíze",
+      "Parthenon",
+      "Akropolis"
+    ],
+    "correct": 1,
+    "fact": "Jediný dodnes stojící div starověkého světa."
+  },
+  {
+    "category": "Historie",
+    "text": "Jak se nazývala měna v Československu před měnovou reformou v roce 1953?",
+    "options": [
+      "Euro",
+      "Koruna československá",
+      "Zlatý",
+      "Marka"
+    ],
+    "correct": 1,
+    "fact": "Po reformě vznikla nová koruna československá."
+  },
+  {
+    "category": "Historie",
+    "text": "Kdo vedl výpravu, která jako první obeplula Zemi (zemřel však na Filipínách)?",
+    "options": [
+      "Vasco da Gama",
+      "Fernão de Magalhães",
+      "James Cook",
+      "Amerigo Vespucci"
+    ],
+    "correct": 1,
+    "fact": "Plavbu dokončila loď Victoria pod vedením Juana Sebastiána Elcana."
+  },
+  {
+    "category": "Historie",
+    "text": "Ve kterém roce začala druhá světová válka v Evropě?",
+    "options": [
+      "1938",
+      "1939",
+      "1940",
+      "1941"
+    ],
+    "correct": 1,
+    "fact": "Začala napadením Polska 1. září 1939."
+  },
+  {
+    "category": "Historie",
+    "text": "Jak se jmenoval slavný egyptský faraon, jehož hrobku objevil Howard Carter?",
+    "options": [
+      "Ramesse II.",
+      "Tutanchamon",
+      "Achnaton",
+      "Cheops"
+    ],
+    "correct": 1,
+    "fact": "Hrobka byla objevena v roce 1922."
+  },
+  {
+    "category": "Historie",
+    "text": "Který římský císař nechal postavit Hadriánův val?",
+    "options": [
+      "Julius Caesar",
+      "Hadrianus",
+      "Traianus",
+      "Augustus"
+    ],
+    "correct": 1,
+    "fact": "Val měl chránit severní hranici římské Británie."
+  },
+  {
+    "category": "Historie",
+    "text": "Kdy proběhla sametová revoluce v Československu?",
+    "options": [
+      "1968",
+      "1989",
+      "1990",
+      "1993"
+    ],
+    "correct": 1,
+    "fact": "Začala 17. listopadu 1989."
+  },
+  {
+    "category": "Historie",
+    "text": "Která smlouva ukončila třicetiletou válku?",
+    "options": [
+      "Versailleská",
+      "Vestfálský mír",
+      "Mnichovská dohoda",
+      "Utrechtská"
+    ],
+    "correct": 1,
+    "fact": "Podepsána v roce 1648."
+  },
+  {
+    "category": "Historie",
+    "text": "Kdo byl posledním českým králem z rodu Přemyslovců?",
+    "options": [
+      "Václav II.",
+      "Václav III.",
+      "Přemysl Otakar II.",
+      "Jan Lucemburský"
+    ],
+    "correct": 1,
+    "fact": "Byl zavražděn v roce 1306 v Olomouci."
+  },
+  {
+    "category": "Historie",
+    "text": "Který starověký filozof byl učitelem Alexandra Velikého?",
+    "options": [
+      "Sokrates",
+      "Aristoteles",
+      "Platon",
+      "Epikuros"
+    ],
+    "correct": 1,
+    "fact": "Aristoteles vychovával mladého Alexandra."
+  },
+  {
+    "category": "Historie",
+    "text": "Jak se nazývala lodní trasa otevřená v roce 1869, která spojila Středozemní a Rudé moře?",
+    "options": [
+      "Panamský průplav",
+      "Suezský průplav",
+      "Kilský průplav",
+      "Korintský průplav"
+    ],
+    "correct": 1,
+    "fact": "Výrazně zkrátila plavbu mezi Evropou a Asií."
+  },
+  {
+    "category": "Historie",
+    "text": "Který stát vyhlásil nezávislost 4. července 1776?",
+    "options": [
+      "Kanada",
+      "Spojené státy americké",
+      "Mexiko",
+      "Brazílie"
+    ],
+    "correct": 1,
+    "fact": "Deklarace nezávislosti třinácti kolonií."
+  },
+  {
+    "category": "Historie",
+    "text": "Kdo byl autorem husitských kancionálů a reformátorem v Praze?",
+    "options": [
+      "Jan Žižka",
+      "Jan Hus",
+      "Prokop Holý",
+      "Jiří z Poděbrad"
+    ],
+    "correct": 1,
+    "fact": "Upálen v Kostnici v roce 1415."
+  },
+  {
+    "category": "Historie",
+    "text": "Jak se jmenovala první žena v kosmu?",
+    "options": [
+      "Sally Rideová",
+      "Valentina Těreškovová",
+      "Světlana Savická",
+      "Eileen Collinsová"
+    ],
+    "correct": 1,
+    "fact": "Letěla v roce 1963 na lodi Vostok 6."
+  },
+  {
+    "category": "Historie",
+    "text": "Která říše měla hlavní město Konstantinopol?",
+    "options": [
+      "Franská říše",
+      "Byzantská říše",
+      "Osmanská říše",
+      "Perská říše"
+    ],
+    "correct": 1,
+    "fact": "Po roce 1453 se stala sídlem Osmanské říše."
+  },
+  {
+    "category": "Historie",
+    "text": "V jakém století žil Leonardo da Vinci?",
+    "options": [
+      "13.–14.",
+      "15.–16.",
+      "17.–18.",
+      "18.–19."
+    ],
+    "correct": 1,
+    "fact": "Narodil se roku 1452 a zemřel 1519."
+  },
+  {
+    "category": "Historie",
+    "text": "Který český panovník získal přídomek „otec vlasti“?",
+    "options": [
+      "Karel I.",
+      "Karel IV.",
+      "Václav IV.",
+      "Rudolf II."
+    ],
+    "correct": 1,
+    "fact": "Karel IV. byl českým králem i římským císařem."
+  },
+  {
+    "category": "Historie",
+    "text": "Co bylo hlavním předmětem „studené války“?",
+    "options": [
+      "Přímý jaderný střet",
+      "Geopolitické napětí mezi USA a SSSR",
+      "Námořní válka v Pacifiku",
+      "Křižácká tažení"
+    ],
+    "correct": 1,
+    "fact": "Trvala zhruba od konce 40. let do rozpadu SSSR."
+  },
+  {
+    "category": "Historie",
+    "text": "Který mořeplavec připlul roku 1492 k břehům Ameriky?",
+    "options": [
+      "Vasco da Gama",
+      "Kryštof Kolumbus",
+      "Bartolomeo Dias",
+      "Hernán Cortés"
+    ],
+    "correct": 1,
+    "fact": "Plul ve službách španělské koruny."
+  },
+  {
+    "category": "Historie",
+    "text": "Jak se nazývala slavná bitva roku 1805 u Slavkova?",
+    "options": [
+      "Bitva u Lipska",
+      "Bitva tří císařů",
+      "Bitva u Waterloo",
+      "Bitva u Borodina"
+    ],
+    "correct": 1,
+    "fact": "Střetli se Napoleon, František I. a Alexandr I."
+  },
+  {
+    "category": "Historie",
+    "text": "Který vynález odstartoval průmyslovou revoluci v 18. století?",
+    "options": [
+      "Tranzistor",
+      "Parní stroj",
+      "Tiskárna",
+      "Telegraf"
+    ],
+    "correct": 1,
+    "fact": "Zásadní roli sehrálo zdokonalení Jamese Watta."
+  },
+  {
+    "category": "Historie",
+    "text": "Jak se jmenoval antický přístav zničený výbuchem sopky Vesuv roku 79 n. l.?",
+    "options": [
+      "Athény",
+      "Pompeje",
+      "Kartágo",
+      "Efes"
+    ],
+    "correct": 1,
+    "fact": "Popel zachoval město i mnohé detaily každodenního života."
+  },
+  {
+    "category": "Historie",
+    "text": "Který československý běžec získal čtyři zlaté olympijské medaile?",
+    "options": [
+      "Jan Kodeš",
+      "Emil Zátopek",
+      "Imrich Bugár",
+      "Věra Čáslavská"
+    ],
+    "correct": 1,
+    "fact": "Proslul tréninkovými metodami i vítězstvími v Londýně a Helsinkách."
+  },
+  {
+    "category": "Historie",
+    "text": "Ve kterém roce vstoupila Česká republika do Evropské unie?",
+    "options": [
+      "2001",
+      "2004",
+      "2007",
+      "2010"
+    ],
+    "correct": 1,
+    "fact": "Přistoupení proběhlo 1. května 2004."
+  },
+  {
+    "category": "Historie",
+    "text": "Jak se jmenoval starověký zákoník z Mezopotámie?",
+    "options": [
+      "Magna Carta",
+      "Chammurapiho zákoník",
+      "Justiniánův kodex",
+      "Solónovy zákony"
+    ],
+    "correct": 1,
+    "fact": "Známý principem „oko za oko, zub za zub“."
+  },
+  {
+    "category": "Geografie",
+    "text": "Která poušť je největší horkou pouští světa?",
+    "options": [
+      "Gobi",
+      "Sahara",
+      "Kalahari",
+      "Atacama"
+    ],
+    "correct": 1,
+    "fact": "Sahara se rozkládá v severní Africe."
+  },
+  {
+    "category": "Geografie",
+    "text": "Jak se jmenuje nejvyšší hora světa?",
+    "options": [
+      "K2",
+      "Mount Everest",
+      "Mont Blanc",
+      "Kilimandžáro"
+    ],
+    "correct": 1,
+    "fact": "Leží v Himalájích na hranici Nepálu a Číny."
+  },
+  {
+    "category": "Geografie",
+    "text": "Který průliv odděluje Evropu od Afriky?",
+    "options": [
+      "Beringův",
+      "Gibraltarský",
+      "Bosporský",
+      "Magalhãesův"
+    ],
+    "correct": 1,
+    "fact": "Nejužší část má šířku kolem 14 km."
+  },
+  {
+    "category": "Geografie",
+    "text": "Který stát je rozlohou největší na světě?",
+    "options": [
+      "Kanada",
+      "Rusko",
+      "Čína",
+      "USA"
+    ],
+    "correct": 1,
+    "fact": "Rozkládá se na dvou kontinentech."
+  },
+  {
+    "category": "Geografie",
+    "text": "Které jezero je nejhlubší na světě?",
+    "options": [
+      "Viktorino",
+      "Bajkal",
+      "Tanganika",
+      "Hořejší"
+    ],
+    "correct": 1,
+    "fact": "Bajkal na Sibiři dosahuje hloubky přes 1 600 metrů."
+  },
+  {
+    "category": "Geografie",
+    "text": "Který ostrov je největší na světě (nepočítáme-li kontinentální Austrálii)?",
+    "options": [
+      "Madagaskar",
+      "Grónsko",
+      "Borneo",
+      "Island"
+    ],
+    "correct": 1,
+    "fact": "Grónsko je autonomním územím Dánska."
+  },
+  {
+    "category": "Geografie",
+    "text": "Kterým státem protéká nejdelší část Amazonky?",
+    "options": [
+      "Kolumbie",
+      "Brazílie",
+      "Peru",
+      "Bolívie"
+    ],
+    "correct": 1,
+    "fact": "Amazonka má největší povodí na světě."
+  },
+  {
+    "category": "Geografie",
+    "text": "Jak se jmenuje hlavní město Norska?",
+    "options": [
+      "Stockholm",
+      "Oslo",
+      "Helsinky",
+      "Kodaň"
+    ],
+    "correct": 1,
+    "fact": "Leží na konci Oslofjordu."
+  },
+  {
+    "category": "Geografie",
+    "text": "Které pohoří tvoří tradiční hranici mezi Evropou a Asií?",
+    "options": [
+      "Alpy",
+      "Ural",
+      "Karpaty",
+      "Pyreneje"
+    ],
+    "correct": 1,
+    "fact": "Ural se táhne ze severu na jih v Rusku."
+  },
+  {
+    "category": "Geografie",
+    "text": "Který oceán je největší a nejhlubší?",
+    "options": [
+      "Atlantský",
+      "Tichý (Pacifický)",
+      "Indický",
+      "Severní ledový"
+    ],
+    "correct": 1,
+    "fact": "Pokrývá zhruba třetinu zemského povrchu."
+  },
+  {
+    "category": "Geografie",
+    "text": "Které město leží na dvou kontinentech (Evropě a Asii)?",
+    "options": [
+      "Káhira",
+      "Istanbul",
+      "Atény",
+      "Bukurešť"
+    ],
+    "correct": 1,
+    "fact": "Bosporská úžina rozděluje město na evropskou a asijskou část."
+  },
+  {
+    "category": "Geografie",
+    "text": "Který stát je známý jako „země vycházejícího slunce“?",
+    "options": [
+      "Jižní Korea",
+      "Japonsko",
+      "Thajsko",
+      "Vietnam"
+    ],
+    "correct": 1,
+    "fact": "Název souvisí s polohou na východě Asie."
+  },
+  {
+    "category": "Geografie",
+    "text": "Jak se jmenuje nejdelší řeka Afriky?",
+    "options": [
+      "Kongo",
+      "Nil",
+      "Niger",
+      "Zambezi"
+    ],
+    "correct": 1,
+    "fact": "Nil teče k severu do Středozemního moře."
+  },
+  {
+    "category": "Geografie",
+    "text": "Který evropský stát nemá žádné přírodní jezero?",
+    "options": [
+      "Rakousko",
+      "Vatikán",
+      "Švýcarsko",
+      "Finsko"
+    ],
+    "correct": 1,
+    "fact": "Vatikán je městský stát uprostřed Říma."
+  },
+  {
+    "category": "Geografie",
+    "text": "Který mys je nejjižnějším bodem afrického kontinentu?",
+    "options": [
+      "Mys Dobré naděje",
+      "Střelkový mys",
+      "Mys Guardafui",
+      "Mys Verde"
+    ],
+    "correct": 1,
+    "fact": "Střelkový mys (Cape Agulhas) odděluje Atlantik a Indický oceán."
+  },
+  {
+    "category": "Geografie",
+    "text": "Jak se jmenuje nejvyšší hora České republiky?",
+    "options": [
+      "Praděd",
+      "Sněžka",
+      "Lysá hora",
+      "Klínovec"
+    ],
+    "correct": 1,
+    "fact": "Sněžka v Krkonoších měří přibližně 1 603 m n. m."
+  },
+  {
+    "category": "Geografie",
+    "text": "Který stát má hlavní město Canberra?",
+    "options": [
+      "Nový Zéland",
+      "Austrálie",
+      "Jihoafrická republika",
+      "Irsko"
+    ],
+    "correct": 1,
+    "fact": "Canberra byla vybudována jako kompromis mezi Sydney a Melbourne."
+  },
+  {
+    "category": "Geografie",
+    "text": "Která řeka tvoří část hranice mezi ČR a Německem na severozápadě?",
+    "options": [
+      "Morava",
+      "Labe",
+      "Dyje",
+      "Bečva"
+    ],
+    "correct": 1,
+    "fact": "Labe opouští Česko v Hřensku."
+  },
+  {
+    "category": "Geografie",
+    "text": "Jak se nazývá suchá oblast v Jižní Americe známá extrémním suchem?",
+    "options": [
+      "Patagonie",
+      "Atacama",
+      "Pampa",
+      "Gran Chaco"
+    ],
+    "correct": 1,
+    "fact": "Poušť Atacama leží v Chile."
+  },
+  {
+    "category": "Geografie",
+    "text": "Který stát je tvořen více než 17 000 ostrovy?",
+    "options": [
+      "Filipíny",
+      "Indonésie",
+      "Japonsko",
+      "Řecko"
+    ],
+    "correct": 1,
+    "fact": "Indonésie je největším souostrovním státem."
+  },
+  {
+    "category": "Geografie",
+    "text": "Jak se jmenuje hlavní město Islandu?",
+    "options": [
+      "Bergen",
+      "Reykjavík",
+      "Akureyri",
+      "Tórshavn"
+    ],
+    "correct": 1,
+    "fact": "Nejseverněji položené hlavní město suverénního státu."
+  },
+  {
+    "category": "Geografie",
+    "text": "Který kontinent nemá žádné stálé obyvatele?",
+    "options": [
+      "Austrálie",
+      "Antarktida",
+      "Jižní Amerika",
+      "Evropa"
+    ],
+    "correct": 1,
+    "fact": "Pobývají tam jen výzkumné posádky."
+  },
+  {
+    "category": "Geografie",
+    "text": "Jak se nazývá moře mezi Itálií a Balkánem?",
+    "options": [
+      "Tyrhénské",
+      "Jaderské",
+      "Egejské",
+      "Jónské"
+    ],
+    "correct": 1,
+    "fact": "Na jeho východním pobřeží leží Chorvatsko."
+  },
+  {
+    "category": "Geografie",
+    "text": "Který stát sousedí s Českou republikou na jihu?",
+    "options": [
+      "Polsko",
+      "Rakousko",
+      "Německo",
+      "Ukrajina"
+    ],
+    "correct": 1,
+    "fact": "ČR sousedí se čtyřmi státy: Německem, Polskem, Rakouskem a Slovenskem."
+  },
+  {
+    "category": "Geografie",
+    "text": "Jak se jmenuje nejdelší řeka Evropy?",
+    "options": [
+      "Dunaj",
+      "Volha",
+      "Dněpr",
+      "Don"
+    ],
+    "correct": 1,
+    "fact": "Volha ústí do Kaspického moře."
+  },
+  {
+    "category": "Geografie",
+    "text": "Který průliv odděluje Aljašku od Ruska?",
+    "options": [
+      "Dánský",
+      "Beringův",
+      "Kattegat",
+      "Hormuzský"
+    ],
+    "correct": 1,
+    "fact": "Šířka je v nejužším místě kolem 82 km."
+  },
+  {
+    "category": "Geografie",
+    "text": "Které město je hlavním městem Portugalska?",
+    "options": [
+      "Porto",
+      "Lisabon",
+      "Madrid",
+      "Sevilla"
+    ],
+    "correct": 1,
+    "fact": "Leží u ústí řeky Tejo."
+  },
+  {
+    "category": "Chemie",
+    "text": "Jakou chemickou značku má kyslík?",
+    "options": [
+      "Ox",
+      "O",
+      "K",
+      "Os"
+    ],
+    "correct": 1,
+    "fact": "Oxygento je prvek s protonovým číslem 8."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který prvek má protonové číslo 1?",
+    "options": [
+      "Helium",
+      "Vodík",
+      "Lithium",
+      "Uhlík"
+    ],
+    "correct": 1,
+    "fact": "Nejlehčí a nejrozšířenější prvek ve vesmíru."
+  },
+  {
+    "category": "Chemie",
+    "text": "Jaká hodnota pH odpovídá neutrálnímu roztoku (při 25 °C)?",
+    "options": [
+      "0",
+      "7",
+      "14",
+      "1"
+    ],
+    "correct": 1,
+    "fact": "Nižší hodnoty jsou kyselé, vyšší zásadité."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který plyn se používá k plnění meteorologických balónů pro svou nehořlavost?",
+    "options": [
+      "Vodík",
+      "Helium",
+      "Methan",
+      "Propan"
+    ],
+    "correct": 1,
+    "fact": "Helium je vzácný plyn."
+  },
+  {
+    "category": "Chemie",
+    "text": "Jak se nazývá přechod pevné látky přímo v plyn?",
+    "options": [
+      "Kondenzace",
+      "Sublimace",
+      "Tání",
+      "Krystalizace"
+    ],
+    "correct": 1,
+    "fact": "Příkladem je suchý led (pevný CO2)."
+  },
+  {
+    "category": "Chemie",
+    "text": "Jaký chemický vzorec má voda?",
+    "options": [
+      "H2O2",
+      "H2O",
+      "HO",
+      "H3O"
+    ],
+    "correct": 1,
+    "fact": "Molekula vody se skládá ze dvou atomů vodíku a jednoho kyslíku."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který prvek je hlavní složkou diamantů?",
+    "options": [
+      "Křemík",
+      "Uhlík",
+      "Síra",
+      "Hliník"
+    ],
+    "correct": 1,
+    "fact": "Diamant je alotropickou modifikací uhlíku."
+  },
+  {
+    "category": "Chemie",
+    "text": "Jakou značku má železo?",
+    "options": [
+      "Ir",
+      "Fe",
+      "Au",
+      "Pb"
+    ],
+    "correct": 1,
+    "fact": "Latinsky ferrum."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který kov se přidává do mědi za vzniku mosazi?",
+    "options": [
+      "Cín",
+      "Zinek",
+      "Nikl",
+      "Chrom"
+    ],
+    "correct": 1,
+    "fact": "Bronz je naproti tomu slitinou mědi a cínu."
+  },
+  {
+    "category": "Chemie",
+    "text": "Co je to katalyzátor?",
+    "options": [
+      "Látka snižující aktivační energii reakce",
+      "Rozpouštědlo",
+      "Indikátor pH",
+      "Typ soli"
+    ],
+    "correct": 0,
+    "fact": "Sám se při reakci trvale nespotřebovává."
+  },
+  {
+    "category": "Chemie",
+    "text": "Jak se nazývá proces, při němž se uvolňuje teplo?",
+    "options": [
+      "Endotermický děj",
+      "Exotermický děj",
+      "Destilace",
+      "Filtrace"
+    ],
+    "correct": 1,
+    "fact": "Příkladem je hoření."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který prvek má značku Na?",
+    "options": [
+      "Dusík",
+      "Sodík",
+      "Neon",
+      "Nikl"
+    ],
+    "correct": 1,
+    "fact": "Latinsky natrium."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který plyn způsobuje charakteristický zápach zkažených vajec?",
+    "options": [
+      "Chlór",
+      "Sulfan (sirouhlík / H2S)",
+      "Amoniak",
+      "Oxid uhelnatý"
+    ],
+    "correct": 1,
+    "fact": "Sirovodík (sulfan) je toxický a snadno rozpoznatelný."
+  },
+  {
+    "category": "Chemie",
+    "text": "Jak se nazývá vazba, při níž atomy sdílejí elektronové páry?",
+    "options": [
+      "Iontová",
+      "Kovalentní",
+      "Vodíková",
+      "Kovová"
+    ],
+    "correct": 1,
+    "fact": "Typická pro většinu organických sloučenin."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který prvek je nezbytný pro tvorbu hormonů štítné žlázy?",
+    "options": [
+      "Železo",
+      "Jód",
+      "Zinek",
+      "Hořčík"
+    ],
+    "correct": 1,
+    "fact": "Nedostatek jódu vede k poruchám štítné žlázy."
+  },
+  {
+    "category": "Chemie",
+    "text": "Jaký je chemický název jedlé sody?",
+    "options": [
+      "Uhličitan vápenatý",
+      "Hydrogenuhličitan sodný",
+      "Chlorid draselný",
+      "Síran měďnatý"
+    ],
+    "correct": 1,
+    "fact": "Vzorec je NaHCO3."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který vzácný plyn se používá v reklamních neonových trubicích?",
+    "options": [
+      "Argon",
+      "Neon",
+      "Krypton",
+      "Radon"
+    ],
+    "correct": 1,
+    "fact": "Při elektrickém výboji svítí červenooranžově."
+  },
+  {
+    "category": "Chemie",
+    "text": "Co měří periodická soustava prvků v základním řazení?",
+    "options": [
+      "Hustotu",
+      "Protonové číslo",
+      "Teplotu varu",
+      "Elektronegativitu"
+    ],
+    "correct": 1,
+    "fact": "Prvky jsou seřazeny podle rostoucího protonového čísla."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který prvek má značku Ag?",
+    "options": [
+      "Zlato",
+      "Stříbro",
+      "Argon",
+      "Hliník"
+    ],
+    "correct": 1,
+    "fact": "Latinsky argentum."
+  },
+  {
+    "category": "Chemie",
+    "text": "Jak se nazývá směs dvou nebo více kovů?",
+    "options": [
+      "Sloučenina",
+      "Slitina",
+      "Suspenze",
+      "Emulze"
+    ],
+    "correct": 1,
+    "fact": "Například ocel je slitina železa s uhlíkem."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který plyn je bezbarvý, bez zápachu a silně toxický (váže se na hemoglobin)?",
+    "options": [
+      "CO2",
+      "CO (oxid uhelnatý)",
+      "N2",
+      "He"
+    ],
+    "correct": 1,
+    "fact": "Vzniká při nedokonalém spalování."
+  },
+  {
+    "category": "Chemie",
+    "text": "Jaká je hlavní složka zemního plynu?",
+    "options": [
+      "Ethan",
+      "Methan",
+      "Butan",
+      "Ethylen"
+    ],
+    "correct": 1,
+    "fact": "Methan (CH4) tvoří obvykle přes 80–90 %."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který prvek je nejhojnějším kovem v zemské kůře?",
+    "options": [
+      "Železo",
+      "Hliník",
+      "Vápník",
+      "Hořčík"
+    ],
+    "correct": 1,
+    "fact": "Hliník má v zemské kůře nejvyšší zastoupení mezi kovy."
+  },
+  {
+    "category": "Chemie",
+    "text": "Co je to roztok?",
+    "options": [
+      "Heterogenní směs",
+      "Homogenní směs",
+      "Chemická sloučenina",
+      "Čistý prvek"
+    ],
+    "correct": 1,
+    "fact": "Složky jsou rovnoměrně promíchány na molekulární/iontové úrovni."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který prvek se používá v polovodičových čipech?",
+    "options": [
+      "Uhlík",
+      "Křemík",
+      "Síra",
+      "Fosfor"
+    ],
+    "correct": 1,
+    "fact": "Křemík (Si) je základem moderní elektroniky."
+  },
+  {
+    "category": "Chemie",
+    "text": "Jak se nazývá kyselina obsažená v žaludeční šťávě?",
+    "options": [
+      "Sírová",
+      "Chlorovodíková",
+      "Dusičná",
+      "Octová"
+    ],
+    "correct": 1,
+    "fact": "Kyselina chlorovodíková (HCl) pomáhá trávení."
+  },
+  {
+    "category": "Chemie",
+    "text": "Který alkohol je běžnou součástí alkoholických nápojů?",
+    "options": [
+      "Methanol",
+      "Ethanol",
+      "Isopropanol",
+      "Glycerol"
+    ],
+    "correct": 1,
+    "fact": "Methanol je silně jedovatý."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co znamená zkratka CPU?",
+    "options": [
+      "Central Processing Unit",
+      "Computer Power Utility",
+      "Core Program Unit",
+      "Cache Protocol User"
+    ],
+    "correct": 0,
+    "fact": "Procesor vykonává základní instrukce programu."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co je to open source software?",
+    "options": [
+      "Software s veřejně dostupným zdrojovým kódem",
+      "Placený antivirový program",
+      "Pouze mobilní hra",
+      "Operační systém bez sítě"
+    ],
+    "correct": 0,
+    "fact": "Umožňuje kontrolu, úpravy i sdílení dle licence."
+  },
+  {
+    "category": "Technologie",
+    "text": "Jak se nazývá paměť počítače, která se po vypnutí napájení vymaže?",
+    "options": [
+      "SSD",
+      "RAM",
+      "ROM",
+      "EEPROM"
+    ],
+    "correct": 1,
+    "fact": "Operační paměť RAM je volatilní."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co znamená zkratka QR v QR kódu?",
+    "options": [
+      "Quick Response",
+      "Quality Ratio",
+      "Query Route",
+      "Quantum Reader"
+    ],
+    "correct": 0,
+    "fact": "Navržen pro rychlé čtení kamerou."
+  },
+  {
+    "category": "Technologie",
+    "text": "Který protokol zabezpečuje webovou komunikaci (HTTPS)?",
+    "options": [
+      "FTP",
+      "TLS / SSL",
+      "Telnet",
+      "SNMP"
+    ],
+    "correct": 1,
+    "fact": "Šifruje přenos mezi prohlížečem a serverem."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co je to API?",
+    "options": [
+      "Typ grafické karty",
+      "Rozhraní pro komunikaci mezi programy",
+      "Formát obrázku",
+      "Antivirový filtr"
+    ],
+    "correct": 1,
+    "fact": "Definuje, jak spolu aplikace vyměňují data."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co znamená zkratka SQL?",
+    "options": [
+      "Structured Query Language",
+      "System Queue Link",
+      "Simple Quote Logic",
+      "Secure Quad Layer"
+    ],
+    "correct": 0,
+    "fact": "Jazyk pro práci s relačními databázemi."
+  },
+  {
+    "category": "Technologie",
+    "text": "Který formát je otevřeným textovým formátem pro výměnu dat?",
+    "options": [
+      "JSON",
+      "EXE",
+      "BMP",
+      "WAV"
+    ],
+    "correct": 0,
+    "fact": "JSON je snadno čitelný pro lidi i stroje."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co je to Git?",
+    "options": [
+      "Databáze uživatelů",
+      "Distribuovaný verzovací systém",
+      "Webový prohlížeč",
+      "Grafický editor"
+    ],
+    "correct": 1,
+    "fact": "Umožňuje sledovat historii změn v kódu."
+  },
+  {
+    "category": "Technologie",
+    "text": "Jak se nazývá útok, při němž útočník předstírá důvěryhodný zdroj?",
+    "options": [
+      "DDoS",
+      "Phishing",
+      "Defragmentace",
+      "Overclocking"
+    ],
+    "correct": 1,
+    "fact": "Často probíhá přes e-maily, SMS nebo falešné weby."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co znamená zkratka 2FA?",
+    "options": [
+      "Dvoufaktorové ověření",
+      "Dvojitý formát archivu",
+      "Rychlé načítání",
+      "Záloha v cloudu"
+    ],
+    "correct": 0,
+    "fact": "Kombinuje například heslo a jednorázový kód."
+  },
+  {
+    "category": "Technologie",
+    "text": "Která značka vyvinula operační systém Linux (jádro)?",
+    "options": [
+      "Bill Gates",
+      "Linus Torvalds",
+      "Dennis Ritchie",
+      "Ken Thompson"
+    ],
+    "correct": 1,
+    "fact": "První verzi vydal v roce 1991."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co je to SSD?",
+    "options": [
+      "Magnetický pásek",
+      "Polovodičové úložiště bez pohyblivých částí",
+      "Typ síťového kabelu",
+      "Grafický ovladač"
+    ],
+    "correct": 1,
+    "fact": "Nabízí výrazně vyšší rychlosti než klasické HDD."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co znamená zkratka IP v IP adrese?",
+    "options": [
+      "Internet Protocol",
+      "Internal Port",
+      "Image Processor",
+      "Input Path"
+    ],
+    "correct": 0,
+    "fact": "Identifikuje zařízení v síti."
+  },
+  {
+    "category": "Technologie",
+    "text": "Jak se nazývá malý textový soubor ukládaný prohlížečem pro web?",
+    "options": [
+      "Cache",
+      "Cookie",
+      "Plugin",
+      "Driver"
+    ],
+    "correct": 1,
+    "fact": "Slouží např. k udržení přihlášení nebo předvoleb."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co je to cloud computing?",
+    "options": [
+      "Lokální záloha na CD",
+      "Poskytování výpočetních zdrojů přes internet",
+      "Typ kabelové televize",
+      "Komprese ZIP"
+    ],
+    "correct": 1,
+    "fact": "Umožňuje škálování serverů, úložišť i služeb."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co znamená zkratka CSS?",
+    "options": [
+      "Cascading Style Sheets",
+      "Computer Security System",
+      "Code Syntax Server",
+      "Central Storage Service"
+    ],
+    "correct": 0,
+    "fact": "Řídí vzhled a rozvržení webových stránek."
+  },
+  {
+    "category": "Technologie",
+    "text": "Který port je standardně používán pro nešifrovaný HTTP provoz?",
+    "options": [
+      "21",
+      "80",
+      "443",
+      "3306"
+    ],
+    "correct": 1,
+    "fact": "Port 443 je standardem pro HTTPS."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co je to VPN?",
+    "options": [
+      "Typ monitoru",
+      "Virtuální privátní síť",
+      "Formát videa",
+      "Antivirový sken"
+    ],
+    "correct": 1,
+    "fact": "Vytváří šifrovaný tunel v síti."
+  },
+  {
+    "category": "Technologie",
+    "text": "Jak se nazývá počítačový program, který se šíří a maskuje jako užitečný?",
+    "options": [
+      "Firewall",
+      "Trojský kůň",
+      "Compiler",
+      "Hypervisor"
+    ],
+    "correct": 1,
+    "fact": "Název odkazuje na antický mýtus."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co znamená zkratka URL?",
+    "options": [
+      "Uniform Resource Locator",
+      "Universal Routing Link",
+      "User Registry List",
+      "Unified Render Layer"
+    ],
+    "correct": 0,
+    "fact": "Kompletní webová adresa zdroje."
+  },
+  {
+    "category": "Technologie",
+    "text": "Který typ databáze ukládá data v tabulkách s vazbami?",
+    "options": [
+      "Relační databáze",
+      "Grafická karta",
+      "Textový editor",
+      "DNS zóna"
+    ],
+    "correct": 0,
+    "fact": "Příkladem je PostgreSQL nebo MySQL."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co je to kontejnerizace (např. Docker)?",
+    "options": [
+      "Fyzické chlazení serveru",
+      "Balení aplikace se závislostmi do izolovaného prostředí",
+      "Šifrování disku",
+      "Záloha e-mailů"
+    ],
+    "correct": 1,
+    "fact": "Zajišťuje konzistentní běh napříč prostředími."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co znamená zkratka AI?",
+    "options": [
+      "Artificial Intelligence",
+      "Automated Interface",
+      "Active Index",
+      "Analog Input"
+    ],
+    "correct": 0,
+    "fact": "Umělá inteligence."
+  },
+  {
+    "category": "Technologie",
+    "text": "Který protokol slouží k odesílání e-mailů?",
+    "options": [
+      "SMTP",
+      "DHCP",
+      "ARP",
+      "SSH"
+    ],
+    "correct": 0,
+    "fact": "Simple Mail Transfer Protocol."
+  },
+  {
+    "category": "Technologie",
+    "text": "Co je to latency (latence) v síti?",
+    "options": [
+      "Kapacita disku",
+      "Zpoždění přenosu dat",
+      "Rozlišení obrazu",
+      "Počet jader CPU"
+    ],
+    "correct": 1,
+    "fact": "Udává se typicky v milisekundách."
+  },
+  {
+    "category": "Technologie",
+    "text": "Jak se nazývá proces zmenšení velikosti souboru?",
+    "options": [
+      "Komprese",
+      "Indexace",
+      "Kompilace",
+      "Virtualizace"
+    ],
+    "correct": 0,
+    "fact": "Může být bezztrátová nebo ztrátová."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Kdo složil operu Prodaná nevěsta?",
+    "options": [
+      "Antonín Dvořák",
+      "Bedřich Smetana",
+      "Leoš Janáček",
+      "Bohuslav Martinů"
+    ],
+    "correct": 1,
+    "fact": "Premiéra se konala v roce 1866."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který film získal Oscara za nejlepší film roku 1994?",
+    "options": [
+      "Pulp Fiction",
+      "Forrest Gump",
+      "Vykoupení z věznice Shawshank",
+      "Schindlerův seznam"
+    ],
+    "correct": 1,
+    "fact": "Režíroval ho Robert Zemeckis."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který umělecký směr je typický pro Salvadora Dalího?",
+    "options": [
+      "Kubismus",
+      "Surrealismus",
+      "Realismus",
+      "Baroko"
+    ],
+    "correct": 1,
+    "fact": "Proslul snovými a absurdními motivy."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Kdo napsal román 1984?",
+    "options": [
+      "Aldous Huxley",
+      "George Orwell",
+      "Ray Bradbury",
+      "H. G. Wells"
+    ],
+    "correct": 1,
+    "fact": "Dystopický román vyšel v roce 1949."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který český animátor vytvořil Krtečka?",
+    "options": [
+      "Jiří Trnka",
+      "Zdeněk Miler",
+      "Karel Zeman",
+      "Jan Švankmajer"
+    ],
+    "correct": 1,
+    "fact": "První díl vznikl v roce 1957."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který hudební nástroj má obvykle 88 kláves?",
+    "options": [
+      "Harfa",
+      "Klavír",
+      "Akordeon",
+      "Varhany"
+    ],
+    "correct": 1,
+    "fact": "Moderní koncertní křídla mají 88 kláves."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Kdo je autorem sochy David ve Florencii?",
+    "options": [
+      "Donatello",
+      "Michelangelo",
+      "Bernini",
+      "Rodin"
+    ],
+    "correct": 1,
+    "fact": "Mramorová socha vznikla na počátku 16. století."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který film režíroval Christopher Nolan (2010) s tématem snů?",
+    "options": [
+      "Interstellar",
+      "Počátek (Inception)",
+      "Dunkerk",
+      "Tenet"
+    ],
+    "correct": 1,
+    "fact": "Hlavní roli hrál Leonardo DiCaprio."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Jak se nazývá divadelní hra Williama Shakespeara o dánském princi?",
+    "options": [
+      "Macbeth",
+      "Hamlet",
+      "Othello",
+      "Král Lear"
+    ],
+    "correct": 1,
+    "fact": "Slavný monolog „Být, či nebýt“."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který český skladatel napsal Novosvětskou symfonii?",
+    "options": [
+      "Bedřich Smetana",
+      "Antonín Dvořák",
+      "Josef Suk",
+      "Zdeněk Fibich"
+    ],
+    "correct": 1,
+    "fact": "Symfonie č. 9 e moll vznikla v USA."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Co je to freska?",
+    "options": [
+      "Socha z bronzu",
+      "Malba do čerstvé vápenné omítky",
+      "Grafika na dřevě",
+      "Keramická glazura"
+    ],
+    "correct": 1,
+    "fact": "Tradiční technika nástěnné malby."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který filmový žánr je typický pro westerny?",
+    "options": [
+      "Vesmírné bitvy",
+      "Americký pohraniční západ",
+      "Středověké turnaje",
+      "Detektivní kancelář"
+    ],
+    "correct": 1,
+    "fact": "Často se odehrává v 19. století."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Kdo namaloval slavný portrét Mona Lisa?",
+    "options": [
+      "Rafael",
+      "Leonardo da Vinci",
+      "Tizian",
+      "Rembrandt"
+    ],
+    "correct": 1,
+    "fact": "Obraz je vystaven v pařížském Louvru."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Jak se nazývá japonské tradiční divadlo s maskami?",
+    "options": [
+      "Kabuki",
+      "Nó",
+      "Bunraku",
+      "Manga"
+    ],
+    "correct": 1,
+    "fact": "Nó spojuje hudbu, tanec a stylizovaný projev."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který režisér natočil film Spirited Away (Cesta do fantazie)?",
+    "options": [
+      "Makoto Šinkai",
+      "Hayao Miyazaki",
+      "Isao Takahata",
+      "Mamoru Hosoda"
+    ],
+    "correct": 1,
+    "fact": "Snímek studia Ghibli získal Oscara za animovaný film."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Co znamená slovo „a cappella“ v hudbě?",
+    "options": [
+      "Hra na varhany",
+      "Zpěv bez doprovodu nástrojů",
+      "Rychlé tempo",
+      "Sólový koncert"
+    ],
+    "correct": 1,
+    "fact": "Původně označovalo chrámový zpěv."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který český spisovatel napsal román Žert?",
+    "options": [
+      "Bohumil Hrabal",
+      "Milan Kundera",
+      "Karel Čapek",
+      "Josef Škvorecký"
+    ],
+    "correct": 1,
+    "fact": "Kniha vyšla v roce 1967."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který malíř je spoluzakladatelem kubismu?",
+    "options": [
+      "Claude Monet",
+      "Pablo Picasso",
+      "Gustav Klimt",
+      "Edvard Munch"
+    ],
+    "correct": 1,
+    "fact": "Spolu s Georgesem Braquem."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Jak se nazývá slavný obraz Edvarda Muncha?",
+    "options": [
+      "Polibek",
+      "Výkřik",
+      "Noc",
+      "Guernica"
+    ],
+    "correct": 1,
+    "fact": "Vzniklo několik verzí na konci 19. století."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který filmový festival se každoročně koná v Karlových Varech?",
+    "options": [
+      "Berlinale",
+      "MFF Karlovy Vary",
+      "Benátky",
+      "Locarno"
+    ],
+    "correct": 1,
+    "fact": "Jeden z nejstarších festivalů kategorie A."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Co je to litografie?",
+    "options": [
+      "Sochařská technika",
+      "Tisk z plochy (kámen/kov)",
+      "Fotografický filtr",
+      "Hudební forma"
+    ],
+    "correct": 1,
+    "fact": "Vynalezl ji Alois Senefelder."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Kdo složil hudbu k baletu Labutí jezero?",
+    "options": [
+      "Igor Stravinskij",
+      "Petr Iljič Čajkovskij",
+      "Sergej Prokofjev",
+      "Modest Musorgskij"
+    ],
+    "correct": 1,
+    "fact": "Premiéra se konala v roce 1877."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který americký režisér natočil Čelisti a Jurský park?",
+    "options": [
+      "Martin Scorsese",
+      "Steven Spielberg",
+      "Francis Ford Coppola",
+      "George Lucas"
+    ],
+    "correct": 1,
+    "fact": "Patří k nejúspěšnějším režisérům filmové historie."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Co je to diptych?",
+    "options": [
+      "Obraz ze dvou spojených částí",
+      "Třídílný román",
+      "Hudební duet",
+      "Divadelní monolog"
+    ],
+    "correct": 0,
+    "fact": "Třídílné dílo se nazývá triptych."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který český spisovatel zavedl do světového jazyka slovo „robot“?",
+    "options": [
+      "Jaroslav Hašek",
+      "Karel Čapek",
+      "Vladislav Vančura",
+      "Franz Kafka"
+    ],
+    "correct": 1,
+    "fact": "Slovo použil v dramatu R.U.R. (1920)."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Jak se nazývá nejvyšší ocenění na filmovém festivalu v Cannes?",
+    "options": [
+      "Zlatý medvěd",
+      "Zlatá palma",
+      "Zlatý lev",
+      "Křišťálový glóbus"
+    ],
+    "correct": 1,
+    "fact": "Palme d'Or."
+  },
+  {
+    "category": "Umění & Film",
+    "text": "Který hudební styl vznikl na přelomu 19. a 20. století v New Orleansu?",
+    "options": [
+      "Reggae",
+      "Jazz",
+      "Techno",
+      "Bluegrass"
+    ],
+    "correct": 1,
+    "fact": "Spojuje prvky blues, ragtimu a dechové hudby."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Který sýr je hlavní součástí tradičního řeckého salátu?",
+    "options": [
+      "Mozzarella",
+      "Feta",
+      "Gouda",
+      "Čedar"
+    ],
+    "correct": 1,
+    "fact": "Feta se tradičně vyrábí z ovčího (nebo směsného) mléka."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Odkud pochází koření zvané kari (v širším slova smyslu)?",
+    "options": [
+      "Mexiko",
+      "Indie / jižní Asie",
+      "Norsko",
+      "Maroko"
+    ],
+    "correct": 1,
+    "fact": "Směsi koření se liší podle regionu i rodiny."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Jak se nazývá italský dezert z mascarpone, kávy a piškotů?",
+    "options": [
+      "Panna cotta",
+      "Tiramisu",
+      "Cannoli",
+      "Gelato"
+    ],
+    "correct": 1,
+    "fact": "Doslova znamená „vytáhni mě nahoru“."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Který druh čaje neprochází oxidací (fermentací) jako černý čaj?",
+    "options": [
+      "Oolong",
+      "Zelený čaj",
+      "Pu-erh",
+      "Červený čaj"
+    ],
+    "correct": 1,
+    "fact": "Listy se rychle zahřejí, aby se oxidace zastavila."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Jaká je hlavní surovina tradičního blízkovýchodního hummusu?",
+    "options": [
+      "Čočka",
+      "Cizrna",
+      "Fazole",
+      "Hrách"
+    ],
+    "correct": 1,
+    "fact": "Kombinuje se s tahinou, citronem, česnekem a olivovým olejem."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Který sýr má uvnitř modrozelenou plíseň?",
+    "options": [
+      "Eidam",
+      "Roquefort",
+      "Parmazán",
+      "Halloumi"
+    ],
+    "correct": 1,
+    "fact": "Francouzský sýr z ovčího mléka."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Co je to „umami“?",
+    "options": [
+      "Druh těstovin",
+      "Pátá základní chuť",
+      "Způsob uzení masa",
+      "Odrůda vína"
+    ],
+    "correct": 1,
+    "fact": "Často se spojuje s glutamáty, zralými sýry či houbami."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Který pokrm je typický pro španělskou Valencii?",
+    "options": [
+      "Paella",
+      "Gazpacho",
+      "Tapas",
+      "Churros"
+    ],
+    "correct": 0,
+    "fact": "Tradičně se připravuje na široké pánvi s rýží."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Z jakého ovoce se vyrábí tradiční guacamole?",
+    "options": [
+      "Mango",
+      "Avokádo",
+      "Papája",
+      "Limetka"
+    ],
+    "correct": 1,
+    "fact": "Základem je rozmačkané avokádo."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Který český moučník se plní tvarohem, povidly nebo mákem a sype drobenkou?",
+    "options": [
+      "Vánočka",
+      "Koláč",
+      "Bábovka",
+      "Mazanec"
+    ],
+    "correct": 1,
+    "fact": "Typický pro slavnostní příležitosti."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Co znamená označení „al dente“ u těstovin?",
+    "options": [
+      "Rozvařené",
+      "Na skus (pevné uprostřed)",
+      "Zapečené se sýrem",
+      "Podávané za studena"
+    ],
+    "correct": 1,
+    "fact": "Těstoviny si drží tvar i strukturu."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Který destilát je základem koktejlu Mojito?",
+    "options": [
+      "Te多种",
+      "Bílý rum",
+      "Gin",
+      "Whisky"
+    ],
+    "correct": 1,
+    "fact": "Doplňuje se mátou, limetkou, cukrem a sodou."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Jak se nazývá japonská polévka s pastou z fermentovaných sójových bobů?",
+    "options": [
+      "Pho",
+      "Miso",
+      "Ramyeon",
+      "Tom yum"
+    ],
+    "correct": 1,
+    "fact": "Miso pasta dodává charakteristickou slanou chuť."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Který olej je základem středomořské kuchyně?",
+    "options": [
+      "Řepkový",
+      "Olivový",
+      "Palmový",
+      "Arašídový"
+    ],
+    "correct": 1,
+    "fact": "Extra panenský olivový olej se hodí i do studené kuchyně."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Jak se nazývá tradiční maďarský pokrm z mletého masa a papriky?",
+    "options": [
+      "Segedín",
+      "Guláš",
+      "Halusky",
+      "Langoš"
+    ],
+    "correct": 1,
+    "fact": "Často se podává s chlebem nebo pečivem."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Které koření se získává ze sušených neotevřených poupat hřebíčkovce?",
+    "options": [
+      "Muškátový oříšek",
+      "Hřebíček",
+      "Badiján",
+      "Skořice"
+    ],
+    "correct": 1,
+    "fact": "Má výrazné aroma a používá se i ve svařeném víně."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Co je to kvásek při pečení chleba?",
+    "options": [
+      "Chemický kypřicí prášek",
+      "Směs mouky, vody a mikroorganismů",
+      "Šlehaný bílek",
+      "Tuková emulze"
+    ],
+    "correct": 1,
+    "fact": "Divoké kvasinky a mléčné bakterie kypří těsto."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Který sýr je typický pro neapolskou pizzu?",
+    "options": [
+      "Niva",
+      "Mozzarella",
+      "Ementál",
+      "Camembert"
+    ],
+    "correct": 1,
+    "fact": "Tradičně fior di latte nebo mozzarella di bufala."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Jak se nazývá francouzský způsob pomalého vaření v tuku?",
+    "options": [
+      "Grilování",
+      "Konfitování",
+      "Blanšírování",
+      "Flambování"
+    ],
+    "correct": 1,
+    "fact": "Známé například u kachních stehen."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Který nápoj pochází z Argentiny a Paraguaye a pije se z kalabasy?",
+    "options": [
+      "Matcha",
+      "Yerba maté",
+      "Chai",
+      "Rooibos"
+    ],
+    "correct": 1,
+    "fact": "Tradičně se pije kovovým brčkem zvaným bombilla."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Jak se nazývá krátké ponoření zeleniny do vroucí vody a následné zchlazení?",
+    "options": [
+      "Karamelizace",
+      "Blanšírování",
+      "Marinování",
+      "Redukce"
+    ],
+    "correct": 1,
+    "fact": "Zachová barvu, texturu a usnadní loupání."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Který druh mouky se používá na tradiční chléb nejčastěji v ČR?",
+    "options": [
+      "Kokosová",
+      "Žitná a pšeničná",
+      "Mandlová",
+      "Rýžová"
+    ],
+    "correct": 1,
+    "fact": "Klasický šumavský chléb je směsí žitné a pšeničné mouky."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Co je to kakaové máslo?",
+    "options": [
+      "Mléčný tuk",
+      "Přírodní tuk ze semen kakaovníku",
+      "Rostlinný margarín",
+      "Sirup z kakaa"
+    ],
+    "correct": 1,
+    "fact": "Dodává čokoládě hladké tání."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Který pokrm je typický pro vietnamskou kuchyni?",
+    "options": [
+      "Pad thai",
+      "Phở",
+      "Bibimbap",
+      "Satay"
+    ],
+    "correct": 1,
+    "fact": "Vývarová polévka s rýžovými nudlemi a bylinkami."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Jak se nazývá tvrdý italský sýr zrající často déle než 12 měsíců?",
+    "options": [
+      "Ricotta",
+      "Parmigiano Reggiano",
+      "Gorgonzola",
+      "Mascarpone"
+    ],
+    "correct": 1,
+    "fact": "Má chráněné označení původu."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Co je to „glazura“ na mase nebo pečivu?",
+    "options": [
+      "Kořenící směs",
+      "Lesklý ochranný povlak (např. cukrový nebo vývarový)",
+      "Typ nože",
+      "Teplotní sonda"
+    ],
+    "correct": 1,
+    "fact": "Zlepšuje vzhled i chuť pokrmu."
+  },
+  {
+    "category": "Gastronomie",
+    "text": "Který druh cukru se získává z cukrové řepy nebo třtiny?",
+    "options": [
+      "Laktóza",
+      "Sacharóza",
+      "Galaktóza",
+      "Maltoza"
+    ],
+    "correct": 1,
+    "fact": "Běžný stolní cukr je sacharóza."
   }
+
 ]
