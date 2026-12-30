@@ -100,7 +100,7 @@
                 VELKÝ KVÍZ
             </h1>
             <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                Skutečné propojení přes <strong>QR kód a WebRTC</strong> bez nutnosti vlastního serveru. Otázky se načítají z <strong>otazky.json</strong>.
+                Skutečné propojení přes <strong>QR kód a WebRTC</strong>. Po spuštění běží hra sama — všichni vidí průběžný žebříček a další otázka startuje, jakmile jsou hráči připraveni.
             </p>
             <div id="landing-q-source" class="mt-3 text-xs text-emerald-300/90 font-semibold">Načítám otázky…</div>
         </div>
@@ -111,7 +111,7 @@
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-3xl mb-5 shadow-lg group-hover:scale-110 transition-transform">📺</div>
                     <h2 class="text-2xl font-extrabold mb-2 text-white group-hover:text-studio-gold transition-colors">TV Obrazovka (Režie)</h2>
                     <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Hlavní obrazovka s QR kódem, editor vlastních otázek, export do JSON, odpočet 20 s, zvukové efekty a graf odpovědí.
+                        Hlavní obrazovka s QR kódem, automatickým přechodem na žebříček a odpočtem další otázky po potvrzení všech hráčů.
                     </p>
                 </div>
                 <span class="inline-flex items-center gap-2 text-studio-gold font-bold text-sm">Spustit TV režii →</span>
@@ -122,7 +122,7 @@
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-3xl mb-5 shadow-lg group-hover:scale-110 transition-transform">📱</div>
                     <h2 class="text-2xl font-extrabold mb-2 text-white group-hover:text-studio-cyan transition-colors">Mobilní ovladač (Hráč)</h2>
                     <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Připoj se kódem z TV obrazovky nebo naskenováním QR kódu. Velká tlačítka A/B/C/D pro ovládání jednou rukou.
+                        Ovladač s tlačítky A/B/C/D, živým žebříčkem po každém kole a tlačítkem „Připraven“ pro start další otázky.
                     </p>
                 </div>
                 <span class="inline-flex items-center gap-2 text-studio-cyan font-bold text-sm">Připojit se jako hráč →</span>
@@ -136,7 +136,7 @@
             <div class="flex items-center gap-3">
                 <button onclick="goHome()" title="Zpět na úvod" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 transition">🏠</button>
                 <div>
-                    <div class="text-[11px] font-bold tracking-widest text-studio-gold uppercase">TV Režie • Host</div>
+                    <div class="text-[11px] font-bold tracking-widest text-studio-gold uppercase">TV Režie • Auto Mode</div>
                     <div class="font-black text-lg leading-none">VELKÝ KVÍZ</div>
                 </div>
             </div>
@@ -167,6 +167,7 @@
         </header>
 
         <main class="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 w-full max-w-6xl mx-auto">
+            <!-- LOBBY -->
             <div id="tv-phase-lobby" class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch animate-slide-up">
                 <div class="lg:col-span-5 studio-glass rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center justify-between">
                     <div>
@@ -205,7 +206,7 @@
                                     <span id="tv-player-count" class="px-3 py-0.5 rounded-full bg-studio-gold text-studio-950 text-base font-black">0</span>
                                 </h3>
                                 <p class="text-slate-400 text-sm">
-                                    Připraveno <span id="tv-total-questions">0</span> soutěžních otázek • <span id="tv-q-source-label" class="text-emerald-300">otazky.json</span>
+                                    Připraveno <span id="tv-total-questions">0</span> otázek • <span id="tv-q-source-label" class="text-emerald-300">otazky.json</span>
                                 </p>
                             </div>
                             <button onclick="addTestBot()" class="px-4 py-2.5 rounded-2xl bg-indigo-600/80 hover:bg-indigo-500 border border-indigo-400/40 text-white font-bold text-sm transition shadow-lg">
@@ -218,7 +219,7 @@
 
                     <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div class="text-xs text-slate-400">
-                            ⏱️ 20 s na otázku • 500 b. základ + až 500 b. za rychlost
+                            ⏱️ 20 s na otázku • Auto žebříček + tlačítko „Připraven“
                         </div>
                         <button id="btn-start-game" onclick="startQuiz()" disabled class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 disabled:opacity-40 disabled:cursor-not-allowed text-studio-950 font-black text-lg tracking-wide shadow-xl glow-gold transition transform hover:scale-105">
                             SPUSTIT HRU ▶
@@ -227,6 +228,7 @@
                 </div>
             </div>
 
+            <!-- OTÁZKA -->
             <div id="tv-phase-question" class="hidden w-full animate-slide-up">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
                     <div class="flex items-center gap-3">
@@ -256,11 +258,12 @@
 
                 <div class="flex justify-end">
                     <button onclick="forceEndQuestion()" class="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-sm transition">
-                        Ukončit odpočet a vyhodnotit ⏭
+                        Ukončit odpočet ⏭
                     </button>
                 </div>
             </div>
 
+            <!-- VÝSLEDKY OTÁZKY (AUTOMATICKÝ PŘECHOD NA ŽEBŘÍČEK) -->
             <div id="tv-phase-results" class="hidden w-full animate-bounce-in">
                 <div class="text-center mb-6">
                     <div class="text-sm font-bold text-emerald-400 uppercase tracking-widest mb-1">Správná odpověď</div>
@@ -269,27 +272,40 @@
                 </div>
 
                 <div class="studio-glass rounded-3xl p-6 sm:p-8 mb-6">
-                    <div class="h-56 sm:h-64 flex items-end justify-around gap-3 sm:gap-6 px-2" id="tv-results-chart"></div>
+                    <div class="h-52 sm:h-60 flex items-end justify-around gap-3 sm:gap-6 px-2" id="tv-results-chart"></div>
                 </div>
 
-                <div class="flex justify-center">
-                    <button onclick="showLeaderboard()" class="px-10 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-white font-black text-lg shadow-xl glow-cyan transition transform hover:scale-105">
-                        Zobrazit žebříček 🏆
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <div class="px-5 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-sm font-bold text-slate-200">
+                        Žebříček se zobrazí za <span id="tv-auto-lb-countdown" class="text-studio-gold font-black">5</span> s…
+                    </div>
+                    <button onclick="showLeaderboard()" class="px-8 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-white font-black text-base shadow-xl glow-cyan transition">
+                        Zobrazit žebříček hned 🏆
                     </button>
                 </div>
             </div>
 
+            <!-- ŽEBŘÍČEK + PŘIPRAVENOST HRÁČŮ -->
             <div id="tv-phase-leaderboard" class="hidden w-full max-w-3xl animate-slide-up">
-                <div class="text-center mb-8">
+                <div class="text-center mb-6">
                     <div id="tv-lb-subtitle" class="text-studio-gold font-bold uppercase tracking-widest text-sm mb-2">Průběžné pořadí</div>
                     <h2 id="tv-lb-title" class="text-3xl sm:text-5xl font-black">Žebříček hráčů</h2>
+                </div>
+
+                <div id="tv-ready-banner" class="hidden mb-6 p-4 rounded-2xl bg-emerald-950/60 border border-emerald-400/40 text-center">
+                    <div class="text-sm font-bold text-emerald-300 uppercase tracking-wider">
+                        Připraveni na další otázku: <span id="tv-ready-count" class="text-white text-lg font-black">0</span> / <span id="tv-ready-total" class="text-white text-lg font-black">0</span>
+                    </div>
+                    <div id="tv-next-countdown" class="hidden mt-2 text-2xl font-black text-studio-gold animate-pulse">
+                        Další otázka startuje za 3…
+                    </div>
                 </div>
 
                 <div id="tv-lb-list" class="space-y-3 mb-8"></div>
 
                 <div class="flex flex-wrap justify-center gap-4">
-                    <button id="btn-next-question" onclick="nextQuestion()" class="px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-studio-950 font-black text-lg shadow-xl glow-gold transition transform hover:scale-105">
-                        Další otázka →
+                    <button id="btn-next-question" onclick="nextQuestion()" class="px-8 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-base transition">
+                        Přeskočit čekání → Další otázka
                     </button>
                     <button id="btn-restart-game" onclick="resetGame()" class="hidden px-10 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-studio-950 font-black text-lg shadow-xl transition transform hover:scale-105">
                         Nová hra 🔄
@@ -423,16 +439,35 @@
                 <div class="text-5xl mb-4">🔒</div>
                 <h2 class="text-2xl font-black mb-2">Odpověď odeslána!</h2>
                 <p class="text-slate-300 text-sm">Zvolil jsi <strong id="p-locked-letter" class="text-studio-gold text-lg">A</strong>.</p>
+                <p class="text-slate-400 text-xs mt-4">Čekám na vyhodnocení kola…</p>
             </div>
 
-            <div id="p-phase-feedback" class="hidden text-center rounded-3xl p-8 shadow-2xl animate-bounce-in border">
-                <div id="p-fb-icon" class="text-6xl mb-3">🎉</div>
-                <h2 id="p-fb-title" class="text-3xl font-black mb-2">SPRÁVNĚ!</h2>
-                <div id="p-fb-points" class="text-xl font-extrabold text-studio-gold mb-4">+840 bodů</div>
-                <div class="bg-black/25 rounded-2xl p-4">
-                    <div class="text-xs text-slate-300 uppercase font-bold">Aktuální pořadí</div>
-                    <div class="text-2xl font-black mt-1"><span id="p-fb-rank">1</span>. místo</div>
-                    <div class="text-xs text-slate-300 mt-1">Celkem <strong id="p-fb-total">0</strong> bodů</div>
+            <!-- VÝSLEDEK + AKTUÁLNÍ ŽEBŘÍČEK + TLAČÍTKO PŘIPRAVEN -->
+            <div id="p-phase-feedback" class="hidden flex flex-col gap-4 animate-bounce-in">
+                <div id="p-fb-card" class="text-center rounded-3xl p-5 shadow-2xl border">
+                    <div id="p-fb-icon" class="text-5xl mb-1">🎉</div>
+                    <h2 id="p-fb-title" class="text-2xl font-black">SPRÁVNĚ!</h2>
+                    <div id="p-fb-points" class="text-lg font-extrabold text-studio-gold">+840 bodů</div>
+                    <div class="text-xs text-slate-200 mt-1">
+                        Jsi na <strong id="p-fb-rank">1</strong>. místě • celkem <strong id="p-fb-total">0</strong> b.
+                    </div>
+                </div>
+
+                <!-- Žebříček na mobilu -->
+                <div class="studio-glass rounded-3xl p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-studio-gold">🏆 Aktuální žebříček</span>
+                        <span id="p-ready-status" class="text-[11px] font-bold text-slate-300"></span>
+                    </div>
+                    <div id="p-fb-leaderboard" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Tlačítko Připraven -->
+                <div id="p-ready-wrap">
+                    <button id="btn-p-ready" onclick="sendPlayerReady()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-studio-950 font-black text-lg shadow-xl transition transform active:scale-95">
+                        ✅ Jsem připraven na další otázku
+                    </button>
+                    <div id="p-ready-countdown" class="hidden text-center text-sm font-black text-studio-gold mt-2 animate-pulse"></div>
                 </div>
             </div>
         </main>
@@ -440,6 +475,9 @@
 
     <script>
         const ROUND_DURATION = 20;
+        const AUTO_LB_DELAY_SEC = 5;
+        const NEXT_Q_COUNTDOWN_SEC = 3;
+
         const FALLBACK_QUESTIONS = [
             {
                 category: "Geografie",
@@ -639,8 +677,18 @@
             if (roomParam) startRole('player', roomParam.toUpperCase());
         });
 
-        /* TV logika */
+        /* ==========================================
+           TV LOGIKA + AUTO ŽEBŘÍČEK + PŘIPRAVENOST
+        =========================================== */
         let tvPlayers = {}, tvCurrentQ = 0, tvTimer = ROUND_DURATION, tvTimerInterval = null, tvPhase = 'lobby', tvQuestionStart = 0;
+        let tvAutoLbInterval = null;
+        let tvReadySet = new Set();
+        let tvNextQInterval = null;
+
+        function clearAutoTimers() {
+            clearInterval(tvAutoLbInterval);
+            clearInterval(tvNextQInterval);
+        }
 
         function setTvPhase(phase) {
             tvPhase = phase;
@@ -650,6 +698,7 @@
         function getJoinUrl() { return `${window.location.origin}${window.location.pathname}?room=${currentRoom}`; }
 
         function setupTvLobby() {
+            clearAutoTimers();
             document.getElementById('tv-room-code-header').textContent = currentRoom;
             document.getElementById('tv-room-code-big').textContent = currentRoom;
             syncQuestionCounters();
@@ -706,14 +755,20 @@
                 const p = tvPlayers[msg.playerId];
                 if (p && p.lastAnswer === null) recordAnswer(p, msg.optionIndex);
             }
+            if (msg.type === 'PLAYER_READY' && (tvPhase === 'results' || tvPhase === 'leaderboard')) {
+                if (tvPlayers[msg.playerId]) markPlayerReady(msg.playerId);
+            }
         }
         function startQuiz() {
             if (!questions.length) return;
+            clearAutoTimers();
             sfxStart(); tvCurrentQ = 0;
             Object.values(tvPlayers).forEach(p => { p.score = 0; });
             startQuestion(0);
         }
         function startQuestion(index) {
+            clearAutoTimers();
+            tvReadySet.clear();
             const q = questions[index];
             tvTimer = ROUND_DURATION; tvQuestionStart = Date.now();
             Object.values(tvPlayers).forEach(p => { p.lastAnswer = null; p.lastPoints = 0; p.lastCorrect = false; });
@@ -741,7 +796,7 @@
                     if (tvPhase === 'question' && bot.lastAnswer === null) {
                         recordAnswer(bot, Math.random() < 0.65 ? q.correct : Math.floor(Math.random() * 4));
                     }
-                }, 1800 + Math.random() * 11000);
+                }, 1800 + Math.random() * 9000);
             });
 
             clearInterval(tvTimerInterval);
@@ -770,8 +825,28 @@
             if (answered >= total && total > 0) { clearInterval(tvTimerInterval); setTimeout(endQuestion, 550); }
         }
         function forceEndQuestion() { clearInterval(tvTimerInterval); endQuestion(); }
+
+        function buildLeaderboardData() {
+            return Object.values(tvPlayers)
+                .sort((a, b) => b.score - a.score)
+                .map((p, idx) => ({
+                    id: p.id,
+                    name: p.name,
+                    avatar: p.avatar,
+                    score: p.score,
+                    lastPoints: p.lastPoints,
+                    lastCorrect: p.lastCorrect,
+                    rank: idx + 1,
+                    isBot: p.isBot,
+                    ready: tvReadySet.has(p.id)
+                }));
+        }
+
         function endQuestion() {
             sfxGong();
+            clearAutoTimers();
+            tvReadySet.clear();
+
             const q = questions[tvCurrentQ];
             const counts = [0, 0, 0, 0];
             Object.values(tvPlayers).forEach(p => { if (p.lastAnswer !== null) counts[p.lastAnswer]++; });
@@ -789,35 +864,152 @@
                 </div>`;
             }).join('');
 
-            const sorted = Object.values(tvPlayers).sort((a, b) => b.score - a.score);
+            const leaderboard = buildLeaderboardData();
             const resultsMap = {};
-            sorted.forEach((p, idx) => { resultsMap[p.id] = { correct: p.lastCorrect, points: p.lastPoints, total: p.score, rank: idx + 1 }; });
-            broadcastFromTv({ type: 'QUESTION_END', results: resultsMap, correctIndex: q.correct });
+            leaderboard.forEach(item => {
+                resultsMap[item.id] = { correct: item.lastCorrect, points: item.lastPoints, total: item.score, rank: item.rank };
+            });
+            const isLast = tvCurrentQ >= questions.length - 1;
+
+            broadcastFromTv({
+                type: 'QUESTION_END',
+                results: resultsMap,
+                leaderboard,
+                correctIndex: q.correct,
+                isLast
+            });
+
+            // Boti se označí jako připravení automaticky po krátké pauze
+            if (!isLast) {
+                Object.values(tvPlayers).filter(p => p.isBot).forEach(bot => {
+                    setTimeout(() => {
+                        if ((tvPhase === 'results' || tvPhase === 'leaderboard') && !isLast) {
+                            markPlayerReady(bot.id);
+                        }
+                    }, 1500 + Math.random() * 2000);
+                });
+            }
+
             setTimeout(sfxCorrect, 250);
             setTvPhase('results');
+
+            // Automatický přechod na žebříček po 5 sekundách
+            let sec = AUTO_LB_DELAY_SEC;
+            document.getElementById('tv-auto-lb-countdown').textContent = sec;
+            tvAutoLbInterval = setInterval(() => {
+                sec--;
+                document.getElementById('tv-auto-lb-countdown').textContent = sec;
+                if (sec <= 0) {
+                    clearInterval(tvAutoLbInterval);
+                    showLeaderboard();
+                }
+            }, 1000);
         }
-        function showLeaderboard() {
-            const sorted = Object.values(tvPlayers).sort((a, b) => b.score - a.score);
+
+        function renderTvLeaderboardList() {
+            const leaderboard = buildLeaderboardData();
             const isLast = tvCurrentQ >= questions.length - 1;
-            document.getElementById('tv-lb-subtitle').textContent = isLast ? 'Konečné výsledky' : `Po ${tvCurrentQ + 1}. otázce`;
-            document.getElementById('tv-lb-title').textContent = isLast ? '🏆 Finálový žebříček' : 'Průběžné pořadí';
-            document.getElementById('btn-next-question').classList.toggle('hidden', isLast);
-            document.getElementById('btn-restart-game').classList.toggle('hidden', !isLast);
             const medals = ['🥇', '🥈', '🥉'];
-            document.getElementById('tv-lb-list').innerHTML = sorted.map((p, idx) => `
+
+            document.getElementById('tv-lb-list').innerHTML = leaderboard.map((p, idx) => `
                 <div class="studio-glass rounded-2xl p-4 flex items-center justify-between border ${idx === 0 ? 'border-studio-gold glow-gold' : 'border-white/10'}">
                     <div class="flex items-center gap-4">
                         <div class="w-10 text-center font-black text-2xl">${medals[idx] || (idx + 1) + '.'}</div>
                         <span class="text-3xl">${p.avatar}</span>
-                        <div><div class="font-extrabold text-lg">${p.name}</div><div class="text-xs ${p.lastCorrect ? 'text-emerald-400' : 'text-slate-400'}">${p.lastCorrect ? `+${p.lastPoints} bodů` : '0 bodů'}</div></div>
+                        <div>
+                            <div class="font-extrabold text-lg flex items-center gap-2">
+                                ${p.name}
+                                ${!isLast ? (p.ready
+                                    ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-[10px] font-black uppercase">✅ Připraven</span>'
+                                    : '<span class="px-2 py-0.5 rounded-full bg-white/10 text-slate-400 text-[10px] font-bold uppercase">⏳ Čeká…</span>')
+                                : ''}
+                            </div>
+                            <div class="text-xs ${p.lastCorrect ? 'text-emerald-400' : 'text-slate-400'}">
+                                ${p.lastCorrect ? `+${p.lastPoints} bodů` : '0 bodů'}
+                            </div>
+                        </div>
                     </div>
                     <div class="text-3xl font-black text-studio-gold">${p.score}</div>
                 </div>
             `).join('');
-            setTvPhase('leaderboard');
+
+            const total = leaderboard.length;
+            const readyCount = leaderboard.filter(p => p.ready).length;
+            document.getElementById('tv-ready-count').textContent = readyCount;
+            document.getElementById('tv-ready-total').textContent = total;
         }
-        function nextQuestion() { tvCurrentQ++; startQuestion(tvCurrentQ); }
-        function resetGame() { Object.values(tvPlayers).forEach(p => { p.score = 0; p.lastAnswer = null; }); setupTvLobby(); broadcastFromTv({ type: 'GAME_RESET' }); }
+
+        function showLeaderboard() {
+            clearInterval(tvAutoLbInterval);
+            const isLast = tvCurrentQ >= questions.length - 1;
+            document.getElementById('tv-lb-subtitle').textContent = isLast ? 'Konečné výsledky' : `Po ${tvCurrentQ + 1}. otázce`;
+            document.getElementById('tv-lb-title').textContent = isLast ? '🏆 Finálový žebříček' : 'Průběžné pořadí';
+            document.getElementById('tv-ready-banner').classList.toggle('hidden', isLast);
+            document.getElementById('btn-next-question').classList.toggle('hidden', isLast);
+            document.getElementById('btn-restart-game').classList.toggle('hidden', !isLast);
+            document.getElementById('tv-next-countdown').classList.add('hidden');
+
+            renderTvLeaderboardList();
+            setTvPhase('leaderboard');
+            checkAllPlayersReady();
+        }
+
+        function markPlayerReady(playerId) {
+            if (tvReadySet.has(playerId)) return;
+            tvReadySet.add(playerId);
+            playTone(620, 0.08, 'sine', 0.1);
+
+            const readyCount = tvReadySet.size;
+            const total = Object.keys(tvPlayers).length;
+            broadcastFromTv({ type: 'READY_UPDATE', readyCount, total, readyIds: Array.from(tvReadySet) });
+
+            if (tvPhase === 'leaderboard') renderTvLeaderboardList();
+            checkAllPlayersReady();
+        }
+
+        function checkAllPlayersReady() {
+            const isLast = tvCurrentQ >= questions.length - 1;
+            if (isLast) return;
+            const total = Object.keys(tvPlayers).length;
+            if (total === 0 || tvReadySet.size < total) return;
+
+            // Všichni jsou připraveni -> automatický 3s odpočet a další otázka
+            clearInterval(tvAutoLbInterval);
+            if (tvPhase !== 'leaderboard') showLeaderboard();
+            clearInterval(tvNextQInterval);
+
+            let sec = NEXT_Q_COUNTDOWN_SEC;
+            const cdEl = document.getElementById('tv-next-countdown');
+            cdEl.textContent = `Všichni připraveni! Další otázka za ${sec}…`;
+            cdEl.classList.remove('hidden');
+            broadcastFromTv({ type: 'NEXT_COUNTDOWN', sec });
+            sfxTick();
+
+            tvNextQInterval = setInterval(() => {
+                sec--;
+                if (sec > 0) {
+                    cdEl.textContent = `Všichni připraveni! Další otázka za ${sec}…`;
+                    broadcastFromTv({ type: 'NEXT_COUNTDOWN', sec });
+                    sfxTick();
+                } else {
+                    clearInterval(tvNextQInterval);
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function nextQuestion() {
+            clearAutoTimers();
+            tvCurrentQ++;
+            startQuestion(tvCurrentQ);
+        }
+        function resetGame() {
+            clearAutoTimers();
+            tvReadySet.clear();
+            Object.values(tvPlayers).forEach(p => { p.score = 0; p.lastAnswer = null; });
+            setupTvLobby();
+            broadcastFromTv({ type: 'GAME_RESET' });
+        }
 
         /* Editor + export JSON */
         function openQuestionEditor() { renderEditorList(); document.getElementById('modal-editor').classList.remove('hidden'); }
@@ -863,8 +1055,12 @@
             URL.revokeObjectURL(url);
         }
 
-        /* Hráč */
-        let pId = null, pName = "", pAvatar = AVATARS[0], pAnswered = false, pJoinedAck = false;
+        /* ==========================================
+           HRÁČ (MOBIL)
+        =========================================== */
+        let pId = null, pName = "", pAvatar = AVATARS[0], pAnswered = false, pJoinedAck = false, pReadySent = false;
+        let pLastLeaderboard = [];
+
         function setPlayerPhase(phase) {
             ['p-phase-join','p-phase-lobby','p-phase-question','p-phase-locked','p-phase-feedback'].forEach(id => document.getElementById(id).classList.add('hidden'));
             document.getElementById(`p-phase-${phase}`).classList.remove('hidden');
@@ -924,12 +1120,45 @@
             document.getElementById('p-locked-letter').textContent = `${LETTERS[optionIndex]} (${SYMBOLS[optionIndex]})`;
             setPlayerPhase('locked');
         }
+        function renderPlayerLeaderboard(readyIds = []) {
+            const listEl = document.getElementById('p-fb-leaderboard');
+            const medals = ['🥇', '🥈', '🥉'];
+            listEl.innerHTML = pLastLeaderboard.map((p, idx) => {
+                const isMe = p.id === pId;
+                const isReady = readyIds.includes(p.id);
+                return `
+                    <div class="flex items-center justify-between px-3 py-2 rounded-xl border ${isMe ? 'bg-studio-cyan/20 border-studio-cyan' : 'bg-studio-950/60 border-white/10'} text-sm">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-6 text-center font-black">${medals[idx] || (idx + 1) + '.'}</span>
+                            <span>${p.avatar}</span>
+                            <span class="font-bold truncate ${isMe ? 'text-white' : 'text-slate-200'}">${p.name}</span>
+                            ${isReady ? '<span class="text-emerald-400 text-xs">✅</span>' : ''}
+                        </div>
+                        <span class="font-black text-studio-gold ml-2">${p.score}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+        function sendPlayerReady() {
+            if (pReadySent) return;
+            pReadySent = true;
+            vibrate(40);
+            playTone(580, 0.08, 'sine', 0.1);
+            sendFromPlayer({ type: 'PLAYER_READY', playerId: pId });
+
+            const btn = document.getElementById('btn-p-ready');
+            btn.disabled = true;
+            btn.textContent = '⏳ Čekám na ostatní hráče…';
+            btn.className = 'w-full py-4 rounded-2xl bg-emerald-900/60 border border-emerald-400/50 text-emerald-200 font-black text-base cursor-default';
+        }
         function handlePlayerMessage(msg, transport) {
             if (msg.type === 'JOIN_ACK' && msg.playerId === pId && !pJoinedAck) {
                 pJoinedAck = true; enterPlayerLobby(transport === 'webrtc' ? 'WebRTC' : 'Lokální test');
             }
             if (msg.type === 'QUESTION_START') {
-                pAnswered = false; vibrate([40, 30, 40]);
+                pAnswered = false;
+                pReadySent = false;
+                vibrate([40, 30, 40]);
                 document.getElementById('p-q-number').textContent = `Otázka ${msg.qIndex + 1} / ${msg.total}`;
                 document.getElementById('p-timer').textContent = `${msg.duration} s`;
                 setPlayerPhase('question');
@@ -939,23 +1168,47 @@
                 const res = msg.results && msg.results[pId];
                 if (!res) return;
                 document.getElementById('p-header-score').textContent = res.total;
-                const box = document.getElementById('p-phase-feedback');
+                pLastLeaderboard = Array.isArray(msg.leaderboard) ? msg.leaderboard : [];
+
+                const card = document.getElementById('p-fb-card');
                 if (res.correct) {
                     sfxCorrect(); vibrate([60, 40, 80]);
-                    box.className = 'text-center rounded-3xl p-8 shadow-2xl animate-bounce-in border bg-emerald-900/75 border-emerald-400';
+                    card.className = 'text-center rounded-3xl p-5 shadow-2xl border bg-emerald-900/75 border-emerald-400';
                     document.getElementById('p-fb-icon').textContent = '🎉';
                     document.getElementById('p-fb-title').textContent = 'SPRÁVNĚ!';
                     document.getElementById('p-fb-points').textContent = `+${res.points} bodů`;
                 } else {
                     sfxWrong(); vibrate(150);
-                    box.className = 'text-center rounded-3xl p-8 shadow-2xl animate-bounce-in border bg-rose-900/75 border-rose-400';
+                    card.className = 'text-center rounded-3xl p-5 shadow-2xl border bg-rose-900/75 border-rose-400';
                     document.getElementById('p-fb-icon').textContent = '😅';
                     document.getElementById('p-fb-title').textContent = 'ŠPATNĚ';
                     document.getElementById('p-fb-points').textContent = '0 bodů';
                 }
                 document.getElementById('p-fb-rank').textContent = res.rank;
                 document.getElementById('p-fb-total').textContent = res.total;
+
+                renderPlayerLeaderboard([]);
+                document.getElementById('p-ready-status').textContent = '';
+                document.getElementById('p-ready-countdown').classList.add('hidden');
+
+                const readyWrap = document.getElementById('p-ready-wrap');
+                readyWrap.classList.toggle('hidden', !!msg.isLast);
+
+                const btn = document.getElementById('btn-p-ready');
+                btn.disabled = false;
+                btn.textContent = '✅ Jsem připraven na další otázku';
+                btn.className = 'w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-studio-950 font-black text-lg shadow-xl transition transform active:scale-95';
+
                 setPlayerPhase('feedback');
+            }
+            if (msg.type === 'READY_UPDATE') {
+                document.getElementById('p-ready-status').textContent = `Připraveno: ${msg.readyCount}/${msg.total}`;
+                renderPlayerLeaderboard(msg.readyIds || []);
+            }
+            if (msg.type === 'NEXT_COUNTDOWN') {
+                const cdEl = document.getElementById('p-ready-countdown');
+                cdEl.textContent = `Další otázka startuje za ${msg.sec}…`;
+                cdEl.classList.remove('hidden');
             }
             if (msg.type === 'GAME_RESET') {
                 document.getElementById('p-header-score').textContent = '0';
