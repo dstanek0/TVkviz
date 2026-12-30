@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VELKÝ KVÍZ | Interaktivní TV Show (WebRTC)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -80,6 +80,7 @@
         }
         .ans-btn:active { transform: scale(0.95); }
         .bar-fill { transition: height 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+        .fog-blur { filter: blur(8px); user-select: none; }
 
         @media (orientation: landscape) {
             #view-player.director-wide {
@@ -165,7 +166,7 @@
             <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-slate-200 mb-3">
                 <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">🏆 Sláva pro vítěze</span>
                 <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">🤡 Posměch pro poslední</span>
-                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">⚡ Žádné nápovědy</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">⚡ Volitelné sabotáže</span>
             </div>
             <div id="landing-q-source" class="mt-3 text-xs text-emerald-300/90 font-semibold">Načítám otázky…</div>
         </div>
@@ -217,6 +218,10 @@
                     <span id="tv-room-code-header" class="font-black text-studio-gold tracking-widest text-base">----</span>
                 </div>
 
+                <button id="btn-tv-sabotage-toggle" onclick="toggleSabotageMode()" title="Přepnout hru se sabotážemi / bez sabotáží" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-100 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0">
+                    💣 Sabotáže: ZAP
+                </button>
+
                 <button onclick="reloadQuestionsFromJson(true)" class="px-3 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-100 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0">
                     🔄 Znovu načíst JSON
                 </button>
@@ -254,6 +259,16 @@
                     <div class="w-full bg-studio-950/75 rounded-2xl p-3.5 border border-white/10 mb-4">
                         <div class="text-[11px] text-slate-400 uppercase font-semibold">Kód místnosti</div>
                         <div id="tv-room-code-big" class="text-4xl font-black tracking-[0.25em] text-studio-gold">----</div>
+                    </div>
+
+                    <div class="w-full bg-studio-950/55 rounded-2xl p-3 border border-white/10 mb-4 flex items-center justify-between gap-3">
+                        <div class="text-left">
+                            <div class="text-xs font-black text-white">Režim škození (Sabotáže)</div>
+                            <div id="tv-sabotage-desc" class="text-[11px] text-slate-400">Každý má 2 žetony (mlha, pres, mínus)</div>
+                        </div>
+                        <button onclick="toggleSabotageMode()" id="tv-lobby-sabotage-btn" class="px-3.5 py-2 rounded-xl bg-rose-500/25 border border-rose-400/50 text-rose-100 font-black text-xs whitespace-nowrap">
+                            ZAP
+                        </button>
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-2.5 w-full">
@@ -303,6 +318,7 @@
                     <div class="flex items-center gap-3">
                         <span id="tv-q-badge" class="px-4 py-1.5 rounded-full bg-violet-600/40 border border-violet-400/50 text-violet-100 font-extrabold text-sm">Otázka 1 / 30</span>
                         <span id="tv-q-category" class="px-4 py-1.5 rounded-full bg-white/10 text-slate-200 font-semibold text-sm">Kategorie</span>
+                        <span id="tv-sabotage-badge" class="hidden px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 font-bold text-xs">💣 Sabotáže ZAP</span>
                     </div>
 
                     <div class="flex items-center gap-4">
@@ -315,9 +331,11 @@
                     </div>
                 </div>
 
-                <div class="w-full h-3 bg-studio-950 rounded-full overflow-hidden mb-6 border border-white/10">
+                <div class="w-full h-3 bg-studio-950 rounded-full overflow-hidden mb-4 border border-white/10">
                     <div id="tv-timer-bar" class="h-full bg-gradient-to-r from-emerald-400 via-studio-gold to-rose-500 transition-all duration-1000 linear" style="width: 100%;"></div>
                 </div>
+
+                <div id="tv-sabotage-ticker" class="hidden mb-4 px-4 py-2.5 rounded-2xl bg-rose-950/60 border border-rose-400/35 text-rose-100 text-sm font-bold flex flex-wrap gap-2"></div>
 
                 <div class="studio-glass rounded-3xl p-6 sm:p-10 text-center mb-6">
                     <h2 id="tv-q-text" class="text-2xl sm:text-4xl font-black leading-tight text-white">Načítám otázku…</h2>
@@ -454,6 +472,7 @@
                     <span id="p-header-avatar">😎</span>
                     <span id="p-header-name">Hráč</span>
                     <span class="text-studio-gold ml-1"><span id="p-header-score">0</span> b.</span>
+                    <span id="p-header-tokens" class="hidden text-rose-300 ml-1">💣 2</span>
                 </div>
             </div>
         </header>
@@ -489,14 +508,16 @@
                     ● Připojeno k TV (<span id="p-conn-mode">WebRTC</span>)
                 </div>
                 <h2 id="p-lobby-name" class="text-2xl font-black mb-1">Hráč</h2>
+                <p id="p-lobby-sabotage-note" class="text-xs text-rose-300 font-bold mb-2">💣 Sabotáže zapnuty (2 žetony)</p>
                 <p class="text-slate-300 text-sm mb-6">Sleduj TV obrazovku a čekej na start hry…</p>
             </div>
 
             <div id="p-phase-question" class="hidden flex-1 flex flex-col justify-between py-1 gap-3 w-full">
-                <div class="flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-2">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                    <div class="flex items-center gap-2 flex-wrap">
                         <span id="p-q-number" class="px-3 py-1 rounded-full bg-violet-600/40 border border-violet-400/50 text-xs font-extrabold uppercase tracking-wider text-violet-100">Otázka 1</span>
                         <span id="p-q-category" class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-studio-cyan uppercase tracking-wider">Kategorie</span>
+                        <span id="p-debuff-badge" class="hidden px-3 py-1 rounded-full bg-rose-500/30 border border-rose-400/60 text-xs font-black text-rose-100"></span>
                     </div>
                     <div id="p-timer" class="px-4 py-1.5 rounded-full bg-studio-gold text-studio-950 font-black text-base tabular-nums shadow-lg">20 s</div>
                 </div>
@@ -516,7 +537,7 @@
                 <p class="text-slate-400 text-xs mt-4">Čekám na vyhodnocení kola…</p>
             </div>
 
-            <!-- VÝSLEDEK + VÍTĚZNÉ PÓDIUM + ŽEBŘÍČEK + TLAČÍTKO PŘIPRAVEN -->
+            <!-- VÝSLEDEK + VÍTĚZNÉ PÓDIUM + ŽEBŘÍČEK + SABOTÁŽE + TLAČÍTKO PŘIPRAVEN -->
             <div id="p-phase-feedback" class="hidden flex flex-col gap-4 animate-bounce-in w-full">
                 <div id="p-fb-card" class="text-center rounded-3xl p-5 shadow-2xl border">
                     <div id="p-fb-icon" class="text-5xl mb-1">🎉</div>
@@ -535,6 +556,20 @@
                     </div>
                     <div id="p-fb-podium" class="hidden grid-cols-3 gap-2 items-end mb-3"></div>
                     <div id="p-fb-leaderboard" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
+
+                    <div id="p-sabotage-panel" class="hidden mt-3 pt-3 border-t border-white/10 space-y-2">
+                        <div class="flex items-center justify-between text-xs font-bold">
+                            <span class="text-rose-300">💣 Pošli sabotáž na další otázku</span>
+                            <span class="text-white">Žetony: <span id="p-sabotage-tokens">2</span></span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button type="button" onclick="selectSabotageKind('fog', this)" class="sab-kind-btn px-2 py-1.5 rounded-xl bg-rose-500/30 border border-rose-400 text-[11px] font-bold">🌫️ Mlha</button>
+                            <button type="button" onclick="selectSabotageKind('rush', this)" class="sab-kind-btn px-2 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold">⏱️ 10 s</button>
+                            <button type="button" onclick="selectSabotageKind('minus', this)" class="sab-kind-btn px-2 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold">💀 -250</button>
+                        </div>
+                        <div id="p-sabotage-targets" class="flex flex-wrap gap-1.5"></div>
+                        <div id="p-sabotage-msg" class="text-[11px] text-rose-200 font-semibold"></div>
+                    </div>
                 </div>
 
                 <div id="p-ready-wrap">
@@ -549,8 +584,10 @@
 
     <script>
         const ROUND_DURATION = 20;
+        const SABOTAGE_DURATION = 10;
         const AUTO_LB_DELAY_SEC = 5;
         const NEXT_Q_COUNTDOWN_SEC = 3;
+        const INITIAL_SABOTAGE_TOKENS = 2;
 
         function toggleFullscreen() {
             const el = document.documentElement;
@@ -699,7 +736,7 @@
             toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
         }
 
-        /* Síť */
+        /* Síť + deduplikace */
         const PEER_CONFIG = {
             debug: 0,
             config: {
@@ -714,7 +751,21 @@
         };
 
         let currentRole = null, currentRoom = "", bcChannel = null, peer = null, hostConnections = {}, clientConn = null;
-        let tvReconnectTimer = null, playerJoinTimeout = null, playerRetryTimer = null, playerRetryCount = 0;
+        let tvReconnectTimer = null, playerJoinTimeout = null;
+        const seenMsgIds = new Set();
+        const seenMsgQueue = [];
+
+        function markSeenMsg(msgId) {
+            if (!msgId) return false;
+            if (seenMsgIds.has(msgId)) return true;
+            seenMsgIds.add(msgId);
+            seenMsgQueue.push(msgId);
+            if (seenMsgQueue.length > 500) {
+                const old = seenMsgQueue.shift();
+                seenMsgIds.delete(old);
+            }
+            return false;
+        }
 
         function generateRoomCode() {
             const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -723,7 +774,6 @@
         function cleanupPeer() {
             clearTimeout(tvReconnectTimer);
             clearTimeout(playerJoinTimeout);
-            clearInterval(playerRetryTimer);
             if (clientConn) { try { clientConn.close(); } catch (e) {} clientConn = null; }
             Object.values(hostConnections).forEach(c => { try { c.close(); } catch (e) {} });
             hostConnections = {};
@@ -742,22 +792,29 @@
                 }
             };
         }
+        function wrapPacket(payload) {
+            return { ...payload, _msgId: payload._msgId || `${Date.now()}_${Math.random().toString(36).slice(2, 8)}` };
+        }
         function sendLocal(payload) {
             const name = `tvkviz_local_${currentRoom}`;
-            const packet = { ...payload, _ts: Date.now() + Math.random() };
+            const packet = wrapPacket(payload);
+            markSeenMsg(packet._msgId);
             if (bcChannel) bcChannel.postMessage(packet);
             try { localStorage.setItem(name, JSON.stringify(packet)); } catch (e) {}
         }
         function broadcastFromTv(payload) {
-            sendLocal(payload);
-            Object.values(hostConnections).forEach(conn => { if (conn && conn.open) { try { conn.send(payload); } catch (e) {} } });
+            const packet = wrapPacket(payload);
+            sendLocal(packet);
+            Object.values(hostConnections).forEach(conn => { if (conn && conn.open) { try { conn.send(packet); } catch (e) {} } });
         }
         function sendFromPlayer(payload) {
-            sendLocal(payload);
-            if (clientConn && clientConn.open) { try { clientConn.send(payload); } catch (e) {} }
+            const packet = wrapPacket(payload);
+            sendLocal(packet);
+            if (clientConn && clientConn.open) { try { clientConn.send(packet); } catch (e) {} }
         }
         function routeIncomingMessage(data, transport) {
             if (!data || !data.type) return;
+            if (markSeenMsg(data._msgId)) return;
             if (currentRole === 'tv') handleTvMessage(data, transport);
             if (currentRole === 'player') handlePlayerMessage(data, transport);
         }
@@ -777,7 +834,7 @@
                 peer.on('connection', (conn) => {
                     conn.on('open', () => {
                         hostConnections[conn.peer] = conn;
-                        conn.send({ type: 'ROOM_PING', room: roomCode });
+                        conn.send(wrapPacket({ type: 'ROOM_PING', room: roomCode, sabotageEnabled: tvSabotageEnabled }));
                     });
                     conn.on('data', (data) => routeIncomingMessage(data, 'webrtc'));
                     conn.on('close', () => { delete hostConnections[conn.peer]; });
@@ -813,7 +870,11 @@
             }
         }
 
-        function goHome() { window.location.href = window.location.pathname; }
+        function goHome() {
+            clearAllGameTimers();
+            cleanupPeer();
+            window.location.href = window.location.pathname;
+        }
         function showView(id) {
             ['view-landing', 'view-tv', 'view-player'].forEach(v => document.getElementById(v).classList.add('hidden'));
             document.getElementById(id).classList.remove('hidden');
@@ -844,9 +905,10 @@
         });
 
         /* ==========================================
-           TV LOGIKA + AUTO ŽEBŘÍČEK + PÓDIUM
+           TV LOGIKA + SABOTÁŽE + RECONNECT
         =========================================== */
         let activeQuestions = [];
+        let tvSabotageEnabled = true;
 
         function shuffleArray(arr) {
             const copy = [...arr];
@@ -898,10 +960,56 @@
         let tvAutoLbInterval = null;
         let tvReadySet = new Set();
         let tvNextQInterval = null;
+        let botTimeouts = [];
+        let queuedSabotagesForNextQ = [];
+        let activeSabotagesThisQ = [];
 
+        function clearBotTimeouts() {
+            botTimeouts.forEach(id => clearTimeout(id));
+            botTimeouts = [];
+        }
         function clearAutoTimers() {
+            clearInterval(tvTimerInterval);
             clearInterval(tvAutoLbInterval);
             clearInterval(tvNextQInterval);
+        }
+        function clearAllGameTimers() {
+            clearAutoTimers();
+            clearBotTimeouts();
+        }
+
+        function syncSabotageUi() {
+            const hdrBtn = document.getElementById('btn-tv-sabotage-toggle');
+            const lobbyBtn = document.getElementById('tv-lobby-sabotage-btn');
+            const desc = document.getElementById('tv-sabotage-desc');
+            const badge = document.getElementById('tv-sabotage-badge');
+
+            if (hdrBtn) {
+                hdrBtn.textContent = tvSabotageEnabled ? '💣 Sabotáže: ZAP' : '🛡️ Sabotáže: VYP';
+                hdrBtn.className = tvSabotageEnabled
+                    ? 'px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-100 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0'
+                    : 'px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-300 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0';
+            }
+            if (lobbyBtn) {
+                lobbyBtn.textContent = tvSabotageEnabled ? 'ZAP' : 'VYP';
+                lobbyBtn.className = tvSabotageEnabled
+                    ? 'px-3.5 py-2 rounded-xl bg-rose-500/25 border border-rose-400/50 text-rose-100 font-black text-xs whitespace-nowrap'
+                    : 'px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-slate-300 font-black text-xs whitespace-nowrap';
+            }
+            if (desc) {
+                desc.textContent = tvSabotageEnabled
+                    ? 'Každý má 2 žetony (mlha, 10 s, -250 b.)'
+                    : 'Čistý kvíz bez škození mezi hráči';
+            }
+            if (badge) badge.classList.toggle('hidden', !tvSabotageEnabled);
+        }
+
+        function toggleSabotageMode() {
+            tvSabotageEnabled = !tvSabotageEnabled;
+            if (!tvSabotageEnabled) queuedSabotagesForNextQ = [];
+            syncSabotageUi();
+            broadcastFromTv({ type: 'SABOTAGE_MODE', enabled: tvSabotageEnabled });
+            showToast(tvSabotageEnabled ? 'Sabotáže ZAPNUTY' : 'Sabotáže VYPNUTY', tvSabotageEnabled ? '💣' : '🛡️');
         }
 
         function setTvPhase(phase) {
@@ -912,9 +1020,12 @@
         function getJoinUrl() { return `${window.location.origin}${window.location.pathname}?room=${currentRoom}`; }
 
         function setupTvLobby() {
-            clearAutoTimers();
+            clearAllGameTimers();
+            queuedSabotagesForNextQ = [];
+            activeSabotagesThisQ = [];
             document.getElementById('tv-room-code-header').textContent = currentRoom;
             document.getElementById('tv-room-code-big').textContent = currentRoom;
+            syncSabotageUi();
             syncQuestionCounters();
             renderTvPlayers();
             setTvPhase('lobby');
@@ -928,7 +1039,12 @@
             const bots = Object.values(tvPlayers).filter(p => p.isBot).length;
             const name = BOT_NAMES[bots % BOT_NAMES.length] + (bots >= BOT_NAMES.length ? bots : '');
             const id = 'bot_' + Date.now() + '_' + Math.floor(Math.random() * 999);
-            tvPlayers[id] = { id, name, avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)], score: 0, isBot: true, transport: 'bot', lastAnswer: null, lastPoints: 0, lastCorrect: false };
+            tvPlayers[id] = {
+                id, name, avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)],
+                score: 0, isBot: true, transport: 'bot',
+                lastAnswer: null, lastPoints: 0, lastCorrect: false,
+                sabotageTokens: INITIAL_SABOTAGE_TOKENS
+            };
             sfxJoin(); renderTvPlayers();
         }
         function renderTvPlayers() {
@@ -945,38 +1061,132 @@
                     <span class="text-3xl">${p.avatar}</span>
                     <div class="min-w-0">
                         <div class="font-bold text-sm truncate">${p.name}</div>
-                        <div class="text-[10px] uppercase font-semibold ${p.isBot ? 'text-indigo-300' : 'text-emerald-400'}">${p.isBot ? 'Bot' : p.transport}</div>
+                        <div class="text-[10px] uppercase font-semibold ${p.isBot ? 'text-indigo-300' : 'text-emerald-400'}">${p.isBot ? 'Bot' : p.transport}${tvSabotageEnabled ? ` • 💣 ${p.sabotageTokens ?? INITIAL_SABOTAGE_TOKENS}` : ''}</div>
                     </div>
                 </div>
             `).join('');
         }
+
+        function buildSyncStateForPlayer(playerId) {
+            const p = tvPlayers[playerId];
+            if (!p) return null;
+            const leaderboard = buildLeaderboardData();
+            const isLast = tvCurrentQ >= activeQuestions.length - 1;
+            const q = activeQuestions[tvCurrentQ];
+            return {
+                type: 'SYNC_STATE',
+                playerId,
+                phase: tvPhase,
+                sabotageEnabled: tvSabotageEnabled,
+                tokens: p.sabotageTokens ?? INITIAL_SABOTAGE_TOKENS,
+                score: p.score,
+                qIndex: tvCurrentQ,
+                total: activeQuestions.length,
+                timeLeft: tvTimer,
+                question: q ? { category: q.category || 'Kvíz', text: q.text, options: q.options } : null,
+                debuffs: getDebuffsForPlayer(playerId),
+                answered: p.lastAnswer !== null,
+                lastAnswer: p.lastAnswer,
+                leaderboard,
+                isLast,
+                correctLabel: q ? `${LETTERS[q.correct]}: ${q.options[q.correct]}` : '',
+                readyIds: Array.from(tvReadySet)
+            };
+        }
+
         function handleTvMessage(msg, transport) {
             if (msg.type === 'PLAYER_JOIN') {
-                if (!tvPlayers[msg.playerId]) {
-                    tvPlayers[msg.playerId] = { id: msg.playerId, name: msg.name, avatar: msg.avatar, score: 0, isBot: false, transport, lastAnswer: null, lastPoints: 0, lastCorrect: false };
+                const existing = tvPlayers[msg.playerId];
+                if (!existing) {
+                    tvPlayers[msg.playerId] = {
+                        id: msg.playerId, name: msg.name, avatar: msg.avatar,
+                        score: 0, isBot: false, transport,
+                        lastAnswer: null, lastPoints: 0, lastCorrect: false,
+                        sabotageTokens: INITIAL_SABOTAGE_TOKENS
+                    };
                     sfxJoin(); renderTvPlayers();
+                } else {
+                    existing.name = msg.name || existing.name;
+                    existing.avatar = msg.avatar || existing.avatar;
+                    existing.transport = transport;
+                    renderTvPlayers();
                 }
-                broadcastFromTv({ type: 'JOIN_ACK', playerId: msg.playerId, transport });
+                broadcastFromTv({ type: 'JOIN_ACK', playerId: msg.playerId, transport, sabotageEnabled: tvSabotageEnabled });
+                const sync = buildSyncStateForPlayer(msg.playerId);
+                if (sync) broadcastFromTv(sync);
             }
             if (msg.type === 'SUBMIT_ANSWER' && tvPhase === 'question') {
                 const p = tvPlayers[msg.playerId];
-                if (p && p.lastAnswer === null) recordAnswer(p, msg.optionIndex);
+                if (p && p.lastAnswer === null && Number.isInteger(msg.optionIndex) && msg.optionIndex >= 0 && msg.optionIndex <= 3) {
+                    recordAnswer(p, msg.optionIndex);
+                }
             }
             if (msg.type === 'PLAYER_READY' && (tvPhase === 'results' || tvPhase === 'leaderboard')) {
                 if (tvPlayers[msg.playerId]) markPlayerReady(msg.playerId);
             }
+            if (msg.type === 'SABOTAGE_USE' && tvSabotageEnabled) {
+                handleSabotageUse(msg);
+            }
         }
+
+        function handleSabotageUse(msg) {
+            const from = tvPlayers[msg.fromId];
+            const target = tvPlayers[msg.targetId];
+            if (!from || !target || from.id === target.id) return;
+            if ((from.sabotageTokens ?? 0) <= 0) return;
+            if (!['fog', 'rush', 'minus'].includes(msg.kind)) return;
+
+            const isFinalStretch = activeQuestions.length > 0 && tvCurrentQ >= activeQuestions.length - 3;
+            if (isFinalStretch) return;
+
+            const alreadyTargeted = queuedSabotagesForNextQ.some(s => s.targetId === target.id);
+            if (alreadyTargeted) return;
+
+            from.sabotageTokens -= 1;
+            queuedSabotagesForNextQ.push({ fromId: from.id, fromName: from.name, targetId: target.id, targetName: target.name, kind: msg.kind });
+            renderTvPlayers();
+
+            broadcastFromTv({
+                type: 'SABOTAGE_ACK',
+                fromId: from.id,
+                tokens: from.sabotageTokens,
+                targetName: target.name,
+                kind: msg.kind
+            });
+            showToast(`💣 ${from.name} poslal sabotáž na ${target.name}!`, '💣');
+        }
+
+        function getDebuffsForPlayer(playerId) {
+            const list = activeSabotagesThisQ.filter(s => s.targetId === playerId).map(s => s.kind);
+            return {
+                fog: list.includes('fog'),
+                rush: list.includes('rush'),
+                minus: list.includes('minus')
+            };
+        }
+
         function startQuiz() {
             if (!questions.length) return;
-            clearAutoTimers();
+            clearAllGameTimers();
+            queuedSabotagesForNextQ = [];
+            activeSabotagesThisQ = [];
             sfxStart(); tvCurrentQ = 0;
             activeQuestions = buildRandomGameQuestions(questions, Math.min(20, questions.length));
-            Object.values(tvPlayers).forEach(p => { p.score = 0; });
+            Object.values(tvPlayers).forEach(p => {
+                p.score = 0;
+                p.sabotageTokens = INITIAL_SABOTAGE_TOKENS;
+            });
             startQuestion(0);
         }
+
         function startQuestion(index) {
             clearAutoTimers();
+            clearBotTimeouts();
             tvReadySet.clear();
+
+            activeSabotagesThisQ = tvSabotageEnabled ? [...queuedSabotagesForNextQ] : [];
+            queuedSabotagesForNextQ = [];
+
             const q = activeQuestions[index];
             tvTimer = ROUND_DURATION; tvQuestionStart = Date.now();
             Object.values(tvPlayers).forEach(p => { p.lastAnswer = null; p.lastPoints = 0; p.lastCorrect = false; });
@@ -988,6 +1198,18 @@
             document.getElementById('tv-active-total').textContent = Object.keys(tvPlayers).length;
             document.getElementById('tv-timer-circle').textContent = tvTimer;
             document.getElementById('tv-timer-bar').style.width = '100%';
+            syncSabotageUi();
+
+            const ticker = document.getElementById('tv-sabotage-ticker');
+            if (tvSabotageEnabled && activeSabotagesThisQ.length > 0) {
+                const labels = { fog: '🌫️ Mlha', rush: '⏱️ 10 s', minus: '💀 -250 b.' };
+                ticker.innerHTML = activeSabotagesThisQ.map(s =>
+                    `<span class="px-2.5 py-1 rounded-full bg-rose-500/25 border border-rose-400/40">${s.fromName} → ${s.targetName} (${labels[s.kind]})</span>`
+                ).join('');
+                ticker.classList.remove('hidden');
+            } else {
+                ticker.classList.add('hidden');
+            }
 
             document.getElementById('tv-options-grid').innerHTML = q.options.map((opt, i) => `
                 <div class="h-full rounded-2xl bg-gradient-to-br ${OPTION_COLORS[i]} p-5 sm:p-6 flex items-center gap-4 shadow-xl border border-white/15">
@@ -997,22 +1219,33 @@
             `).join('');
 
             setTvPhase('question');
-            broadcastFromTv({
-                type: 'QUESTION_START',
-                qIndex: index,
-                total: activeQuestions.length,
-                duration: ROUND_DURATION,
-                category: q.category || 'Kvíz',
-                text: q.text,
-                options: q.options
+
+            Object.values(tvPlayers).forEach(p => {
+                if (p.isBot) return;
+                const debuffs = getDebuffsForPlayer(p.id);
+                const duration = debuffs.rush ? SABOTAGE_DURATION : ROUND_DURATION;
+                broadcastFromTv({
+                    type: 'QUESTION_START',
+                    targetPlayerId: p.id,
+                    qIndex: index,
+                    total: activeQuestions.length,
+                    duration,
+                    sabotageEnabled: tvSabotageEnabled,
+                    tokens: p.sabotageTokens ?? INITIAL_SABOTAGE_TOKENS,
+                    debuffs,
+                    category: q.category || 'Kvíz',
+                    text: q.text,
+                    options: q.options
+                });
             });
 
             Object.values(tvPlayers).filter(p => p.isBot).forEach(bot => {
-                setTimeout(() => {
+                const tId = setTimeout(() => {
                     if (tvPhase === 'question' && bot.lastAnswer === null) {
                         recordAnswer(bot, Math.random() < 0.65 ? q.correct : Math.floor(Math.random() * 4));
                     }
                 }, 1800 + Math.random() * 9000);
+                botTimeouts.push(tId);
             });
 
             clearInterval(tvTimerInterval);
@@ -1025,15 +1258,22 @@
                 if (tvTimer <= 0) { clearInterval(tvTimerInterval); endQuestion(); }
             }, 1000);
         }
+
         function recordAnswer(player, optIndex) {
             const q = activeQuestions[tvCurrentQ];
-            const elapsed = (Date.now() - tvQuestionStart) / 1000;
-            const bonus = Math.max(0, Math.round(((ROUND_DURATION - elapsed) / ROUND_DURATION) * 500));
+            const debuffs = getDebuffsForPlayer(player.id);
+            const roundSec = debuffs.rush ? SABOTAGE_DURATION : ROUND_DURATION;
+            const elapsed = Math.min(roundSec, (Date.now() - tvQuestionStart) / 1000);
+            const bonus = Math.max(0, Math.round(((roundSec - elapsed) / roundSec) * 500));
             player.lastAnswer = optIndex;
             if (optIndex === q.correct) {
-                player.lastCorrect = true; player.lastPoints = 500 + bonus; player.score += player.lastPoints;
+                player.lastCorrect = true;
+                player.lastPoints = 500 + bonus;
+                player.score += player.lastPoints;
             } else {
-                player.lastCorrect = false; player.lastPoints = 0;
+                player.lastCorrect = false;
+                player.lastPoints = debuffs.minus ? -250 : 0;
+                player.score = Math.max(0, player.score + player.lastPoints);
             }
             const answered = Object.values(tvPlayers).filter(p => p.lastAnswer !== null).length;
             const total = Object.keys(tvPlayers).length;
@@ -1054,7 +1294,8 @@
                     lastCorrect: p.lastCorrect,
                     rank: idx + 1,
                     isBot: p.isBot,
-                    ready: tvReadySet.has(p.id)
+                    ready: tvReadySet.has(p.id),
+                    sabotageTokens: p.sabotageTokens ?? INITIAL_SABOTAGE_TOKENS
                 }));
         }
 
@@ -1090,6 +1331,7 @@
         function endQuestion() {
             sfxGong();
             clearAutoTimers();
+            clearBotTimeouts();
             tvReadySet.clear();
 
             const q = activeQuestions[tvCurrentQ];
@@ -1112,7 +1354,13 @@
             const leaderboard = buildLeaderboardData();
             const resultsMap = {};
             leaderboard.forEach(item => {
-                resultsMap[item.id] = { correct: item.lastCorrect, points: item.lastPoints, total: item.score, rank: item.rank };
+                resultsMap[item.id] = {
+                    correct: item.lastCorrect,
+                    points: item.lastPoints,
+                    total: item.score,
+                    rank: item.rank,
+                    tokens: item.sabotageTokens
+                };
             });
             const isLast = tvCurrentQ >= activeQuestions.length - 1;
 
@@ -1120,6 +1368,8 @@
                 type: 'QUESTION_END',
                 results: resultsMap,
                 leaderboard,
+                sabotageEnabled: tvSabotageEnabled,
+                canSabotageNext: tvSabotageEnabled && !isLast && (tvCurrentQ + 1 < activeQuestions.length - 3 || activeQuestions.length <= 3),
                 correctIndex: q.correct,
                 correctLabel: `${LETTERS[q.correct]}: ${q.options[q.correct]}`,
                 isLast
@@ -1127,11 +1377,12 @@
 
             if (!isLast) {
                 Object.values(tvPlayers).filter(p => p.isBot).forEach(bot => {
-                    setTimeout(() => {
+                    const tId = setTimeout(() => {
                         if ((tvPhase === 'results' || tvPhase === 'leaderboard') && !isLast) {
                             markPlayerReady(bot.id);
                         }
                     }, 1500 + Math.random() * 2000);
+                    botTimeouts.push(tId);
                 });
             }
 
@@ -1173,8 +1424,8 @@
                                     : '<span class="px-2 py-0.5 rounded-full bg-white/10 text-slate-400 text-[10px] font-bold uppercase">⏳ Čeká…</span>')
                                 : ''}
                             </div>
-                            <div class="text-xs ${p.lastCorrect ? 'text-emerald-400' : 'text-slate-400'}">
-                                ${p.lastCorrect ? `+${p.lastPoints} bodů` : '0 bodů'}
+                            <div class="text-xs ${p.lastCorrect ? 'text-emerald-400' : (p.lastPoints < 0 ? 'text-rose-400' : 'text-slate-400')}">
+                                ${p.lastPoints > 0 ? `+${p.lastPoints} bodů` : `${p.lastPoints} bodů`}
                             </div>
                         </div>
                     </div>
@@ -1250,16 +1501,23 @@
 
         function nextQuestion() {
             clearAutoTimers();
+            clearBotTimeouts();
             tvCurrentQ++;
             startQuestion(tvCurrentQ);
         }
         function resetGame() {
-            clearAutoTimers();
+            clearAllGameTimers();
             tvReadySet.clear();
+            queuedSabotagesForNextQ = [];
+            activeSabotagesThisQ = [];
             activeQuestions = [];
-            Object.values(tvPlayers).forEach(p => { p.score = 0; p.lastAnswer = null; });
+            Object.values(tvPlayers).forEach(p => {
+                p.score = 0;
+                p.lastAnswer = null;
+                p.sabotageTokens = INITIAL_SABOTAGE_TOKENS;
+            });
             setupTvLobby();
-            broadcastFromTv({ type: 'GAME_RESET' });
+            broadcastFromTv({ type: 'GAME_RESET', sabotageEnabled: tvSabotageEnabled });
         }
 
         /* Editor + export JSON */
@@ -1290,6 +1548,7 @@
             localStorage.setItem('tvkviz_questions_cache', JSON.stringify(questions));
             ['ed-cat','ed-text','ed-opt0','ed-opt1','ed-opt2','ed-opt3','ed-fact'].forEach(id => document.getElementById(id).value = '');
             renderEditorList();
+            syncQuestionCounters();
             showToast('Otázka přidána!', '✅');
         }
         function deleteQuestion(index) {
@@ -1297,6 +1556,7 @@
             questions.splice(index, 1);
             localStorage.setItem('tvkviz_questions_cache', JSON.stringify(questions));
             renderEditorList();
+            syncQuestionCounters();
         }
         function downloadQuestionsJson() {
             const blob = new Blob([JSON.stringify(questions, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -1307,10 +1567,100 @@
         }
 
         /* ==========================================
-           HRÁČ (MOBIL • REŽIJNÍ POHLED NA ŠÍŘKU)
+           HRÁČ (MOBIL • RECONNECT • SABOTÁŽE)
         =========================================== */
         let pId = null, pName = "", pAvatar = AVATARS[0], pAnswered = false, pJoinedAck = false, pReadySent = false;
         let pLastLeaderboard = [], pCurrentQuestionData = null, pDirectorMode = true, pIsFinal = false;
+        let pSabotageEnabled = true, pSabotageTokens = INITIAL_SABOTAGE_TOKENS, pSelectedSabotageKind = 'fog', pSabotageSentThisRound = false;
+        let pCurrentDebuffs = { fog: false, rush: false, minus: false };
+
+        function getOrCreatePlayerId(roomCode) {
+            const key = `tvkviz_player_id_${roomCode}`;
+            try {
+                let saved = localStorage.getItem(key);
+                if (!saved) {
+                    saved = 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+                    localStorage.setItem(key, saved);
+                }
+                return saved;
+            } catch (e) {
+                return 'p_' + Date.now() + '_' + Math.floor(Math.random() * 99999);
+            }
+        }
+
+        function syncPlayerSabotageUi() {
+            const hdrTokens = document.getElementById('p-header-tokens');
+            const lobbyNote = document.getElementById('p-lobby-sabotage-note');
+            const panel = document.getElementById('p-sabotage-panel');
+            const tokEl = document.getElementById('p-sabotage-tokens');
+
+            if (hdrTokens) {
+                hdrTokens.classList.toggle('hidden', !pSabotageEnabled);
+                hdrTokens.textContent = `💣 ${pSabotageTokens}`;
+            }
+            if (lobbyNote) {
+                lobbyNote.textContent = pSabotageEnabled
+                    ? `💣 Sabotáže zapnuty (${pSabotageTokens} žetony)`
+                    : '🛡️ Hra bez sabotáží';
+            }
+            if (tokEl) tokEl.textContent = pSabotageTokens;
+            if (panel) panel.classList.toggle('hidden', !pSabotageEnabled || pIsFinal);
+        }
+
+        function selectSabotageKind(kind, btn) {
+            pSelectedSabotageKind = kind;
+            document.querySelectorAll('.sab-kind-btn').forEach(b => {
+                b.className = 'sab-kind-btn px-2 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold';
+            });
+            if (btn) btn.className = 'sab-kind-btn px-2 py-1.5 rounded-xl bg-rose-500/35 border border-rose-400 text-[11px] font-bold';
+        }
+
+        function renderSabotageTargets(canSabotageNext) {
+            const wrap = document.getElementById('p-sabotage-targets');
+            const msgEl = document.getElementById('p-sabotage-msg');
+            if (!wrap || !msgEl) return;
+
+            if (!pSabotageEnabled || pIsFinal) {
+                wrap.innerHTML = '';
+                msgEl.textContent = '';
+                return;
+            }
+            if (!canSabotageNext) {
+                wrap.innerHTML = '';
+                msgEl.textContent = 'Ve finálových otázkách už sabotovat nejde.';
+                return;
+            }
+            if (pSabotageSentThisRound) {
+                wrap.innerHTML = '';
+                msgEl.textContent = 'Sabotáž pro toto kolo už je odeslána.';
+                return;
+            }
+            if (pSabotageTokens <= 0) {
+                wrap.innerHTML = '';
+                msgEl.textContent = 'Docházely ti žetony sabotáží.';
+                return;
+            }
+
+            const targets = pLastLeaderboard.filter(p => p.id !== pId);
+            wrap.innerHTML = targets.map(t => `
+                <button type="button" onclick="sendSabotage('${t.id}', '${t.name}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-xs font-bold flex items-center gap-1">
+                    <span>${t.avatar}</span>
+                    <span>${t.name}</span>
+                </button>
+            `).join('');
+            msgEl.textContent = 'Klikni na hráče, kterému chceš zavařit.';
+        }
+
+        function sendSabotage(targetId, targetName) {
+            if (!pSabotageEnabled || pSabotageSentThisRound || pSabotageTokens <= 0) return;
+            sendFromPlayer({
+                type: 'SABOTAGE_USE',
+                fromId: pId,
+                targetId,
+                kind: pSelectedSabotageKind
+            });
+            document.getElementById('p-sabotage-msg').textContent = `Odesílám na ${targetName}…`;
+        }
 
         function togglePlayerDirectorMode() {
             pDirectorMode = !pDirectorMode;
@@ -1329,10 +1679,11 @@
 
         function renderPlayerOptionsGrid(options) {
             const grid = document.getElementById('p-options-grid');
+            const fogClass = pCurrentDebuffs.fog ? 'fog-blur' : '';
             grid.innerHTML = options.map((opt, i) => `
                 <button onclick="submitPlayerAnswer(${i})" class="ans-btn h-full rounded-2xl bg-gradient-to-br ${OPTION_COLORS[i]} border-b-4 ${OPTION_BORDERS[i]} shadow-lg flex items-center justify-between gap-3 px-4 py-3.5 text-left ${i === 2 ? 'text-studio-950' : 'text-white'}">
                     <span class="w-11 h-11 rounded-xl bg-black/20 flex items-center justify-center font-black text-2xl shrink-0">${LETTERS[i]}</span>
-                    <span class="${pDirectorMode ? 'font-extrabold text-sm sm:text-base leading-snug flex-1' : 'hidden'}">${opt}</span>
+                    <span class="${pDirectorMode ? `font-extrabold text-sm sm:text-base leading-snug flex-1 ${fogClass}` : 'hidden'}">${opt}</span>
                     <span class="text-xl font-black opacity-85 shrink-0">${SYMBOLS[i]}</span>
                 </button>
             `).join('');
@@ -1360,27 +1711,39 @@
             const roomVal = document.getElementById('p-input-room').value.trim().toUpperCase();
             const nameVal = document.getElementById('p-input-name').value.trim();
             if (!roomVal || !nameVal) { showToast('Vyplň kód i přezdívku!', '⚠️'); return; }
-            currentRoom = roomVal; pName = nameVal;
+
+            cleanupPeer();
+            currentRoom = roomVal;
+            pName = nameVal;
             localStorage.setItem('tvkviz_player_name', nameVal);
-            pId = 'p_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+            pId = getOrCreatePlayerId(currentRoom);
             pJoinedAck = false;
 
             initLocalChannel(currentRoom);
             sendLocal({ type: 'PLAYER_JOIN', playerId: pId, name: pName, avatar: pAvatar });
 
             try {
-                peer = new Peer();
+                peer = new Peer(undefined, PEER_CONFIG);
                 peer.on('open', () => {
                     clientConn = peer.connect(`tvkviz-${currentRoom.toLowerCase()}`, { reliable: true });
-                    clientConn.on('open', () => clientConn.send({ type: 'PLAYER_JOIN', playerId: pId, name: pName, avatar: pAvatar }));
+                    clientConn.on('open', () => clientConn.send(wrapPacket({ type: 'PLAYER_JOIN', playerId: pId, name: pName, avatar: pAvatar })));
                     clientConn.on('data', (data) => routeIncomingMessage(data, 'webrtc'));
                 });
-                peer.on('error', () => enterPlayerLobby('Lokální režim'));
-            } catch (e) { enterPlayerLobby('Lokální režim'); }
+                peer.on('error', () => {
+                    if (!pJoinedAck) enterPlayerLobby('Lokální režim');
+                });
+            } catch (e) {
+                if (!pJoinedAck) enterPlayerLobby('Lokální režim');
+            }
 
-            setTimeout(() => { if (!pJoinedAck) enterPlayerLobby('WebRTC / Lokální'); }, 1200);
+            playerJoinTimeout = setTimeout(() => {
+                if (!pJoinedAck && document.getElementById('p-phase-lobby').classList.contains('hidden')) {
+                    enterPlayerLobby('WebRTC / Lokální');
+                }
+            }, 1200);
         }
         function enterPlayerLobby(modeLabel) {
+            clearTimeout(playerJoinTimeout);
             document.getElementById('p-header-avatar').textContent = pAvatar;
             document.getElementById('p-header-name').textContent = pName;
             document.getElementById('p-header-info').classList.remove('hidden');
@@ -1388,6 +1751,7 @@
             document.getElementById('p-lobby-avatar').textContent = pAvatar;
             document.getElementById('p-lobby-name').textContent = pName;
             document.getElementById('p-conn-mode').textContent = modeLabel;
+            syncPlayerSabotageUi();
             sfxJoin(); vibrate(40); setPlayerPhase('lobby');
         }
         function submitPlayerAnswer(optionIndex) {
@@ -1436,14 +1800,68 @@
             btn.className = 'w-full py-4 rounded-2xl bg-emerald-900/60 border border-emerald-400/50 text-emerald-200 font-black text-base cursor-default';
         }
         function handlePlayerMessage(msg, transport) {
+            if (msg.type === 'SABOTAGE_MODE') {
+                pSabotageEnabled = !!msg.enabled;
+                syncPlayerSabotageUi();
+            }
+            if (msg.type === 'SABOTAGE_ACK' && msg.fromId === pId) {
+                pSabotageTokens = msg.tokens ?? pSabotageTokens;
+                pSabotageSentThisRound = true;
+                syncPlayerSabotageUi();
+                renderSabotageTargets(true);
+                document.getElementById('p-sabotage-msg').textContent = `Sabotáž odeslána na ${msg.targetName}!`;
+            }
             if (msg.type === 'JOIN_ACK' && msg.playerId === pId && !pJoinedAck) {
-                pJoinedAck = true; enterPlayerLobby(transport === 'webrtc' ? 'WebRTC' : 'Lokální test');
+                pJoinedAck = true;
+                pSabotageEnabled = msg.sabotageEnabled !== undefined ? !!msg.sabotageEnabled : pSabotageEnabled;
+                enterPlayerLobby(transport === 'webrtc' ? 'WebRTC' : 'Lokální test');
+            }
+            if (msg.type === 'SYNC_STATE' && msg.playerId === pId) {
+                pJoinedAck = true;
+                pSabotageEnabled = !!msg.sabotageEnabled;
+                pSabotageTokens = msg.tokens ?? INITIAL_SABOTAGE_TOKENS;
+                document.getElementById('p-header-avatar').textContent = pAvatar;
+                document.getElementById('p-header-name').textContent = pName;
+                document.getElementById('p-header-score').textContent = msg.score ?? 0;
+                document.getElementById('p-header-info').classList.remove('hidden');
+                document.getElementById('p-header-info').classList.add('flex');
+                syncPlayerSabotageUi();
+
+                if (msg.phase === 'lobby') {
+                    setPlayerPhase('lobby');
+                } else if (msg.phase === 'question' && msg.question) {
+                    pCurrentQuestionData = msg.question;
+                    pCurrentDebuffs = msg.debuffs || { fog: false, rush: false, minus: false };
+                    pAnswered = !!msg.answered;
+                    document.getElementById('p-q-number').textContent = `Otázka ${msg.qIndex + 1} / ${msg.total}`;
+                    document.getElementById('p-q-category').textContent = msg.question.category || 'Kvíz';
+                    document.getElementById('p-q-text').textContent = msg.question.text || '';
+                    document.getElementById('p-timer').textContent = `${msg.timeLeft} s`;
+                    renderPlayerOptionsGrid(msg.question.options || []);
+                    setPlayerPhase(pAnswered ? 'locked' : 'question');
+                } else if (msg.phase === 'results' || msg.phase === 'leaderboard') {
+                    pIsFinal = !!msg.isLast;
+                    pLastLeaderboard = Array.isArray(msg.leaderboard) ? msg.leaderboard : [];
+                    const me = pLastLeaderboard.find(x => x.id === pId);
+                    document.getElementById('p-fb-rank').textContent = me ? me.rank : '-';
+                    document.getElementById('p-fb-total').textContent = me ? me.score : (msg.score ?? 0);
+                    document.getElementById('p-fb-correct-answer').textContent = (pDirectorMode && msg.correctLabel) ? `Správně: ${msg.correctLabel}` : '';
+                    renderPlayerLeaderboard(msg.readyIds || []);
+                    renderSabotageTargets(pSabotageEnabled && !pIsFinal);
+                    setPlayerPhase('feedback');
+                }
             }
             if (msg.type === 'QUESTION_START') {
+                if (msg.targetPlayerId && msg.targetPlayerId !== pId) return;
                 pAnswered = false;
                 pReadySent = false;
+                pSabotageSentThisRound = false;
                 pIsFinal = false;
                 pCurrentQuestionData = msg;
+                pCurrentDebuffs = msg.debuffs || { fog: false, rush: false, minus: false };
+                if (msg.sabotageEnabled !== undefined) pSabotageEnabled = !!msg.sabotageEnabled;
+                if (msg.tokens !== undefined) pSabotageTokens = msg.tokens;
+                syncPlayerSabotageUi();
                 vibrate([40, 30, 40]);
 
                 document.getElementById('p-q-number').textContent = `Otázka ${msg.qIndex + 1} / ${msg.total}`;
@@ -1451,6 +1869,18 @@
                 document.getElementById('p-q-text').textContent = msg.text || '';
                 document.getElementById('p-timer').textContent = `${msg.duration} s`;
                 document.getElementById('p-question-card').classList.toggle('hidden', !pDirectorMode);
+
+                const debuffBadge = document.getElementById('p-debuff-badge');
+                const activeLabels = [];
+                if (pCurrentDebuffs.fog) activeLabels.push('🌫️ Mlha');
+                if (pCurrentDebuffs.rush) activeLabels.push('⏱️ 10 s');
+                if (pCurrentDebuffs.minus) activeLabels.push('💀 -250 b.');
+                if (activeLabels.length) {
+                    debuffBadge.textContent = activeLabels.join(' • ');
+                    debuffBadge.classList.remove('hidden');
+                } else {
+                    debuffBadge.classList.add('hidden');
+                }
 
                 renderPlayerOptionsGrid(msg.options || []);
                 setPlayerPhase('question');
@@ -1460,6 +1890,11 @@
                 const res = msg.results && msg.results[pId];
                 if (!res) return;
                 pIsFinal = !!msg.isLast;
+                pSabotageSentThisRound = false;
+                if (msg.sabotageEnabled !== undefined) pSabotageEnabled = !!msg.sabotageEnabled;
+                if (res.tokens !== undefined) pSabotageTokens = res.tokens;
+                syncPlayerSabotageUi();
+
                 document.getElementById('p-header-score').textContent = res.total;
                 pLastLeaderboard = Array.isArray(msg.leaderboard) ? msg.leaderboard : [];
 
@@ -1481,7 +1916,7 @@
                     card.className = 'text-center rounded-3xl p-5 shadow-2xl border bg-rose-900/75 border-rose-400';
                     document.getElementById('p-fb-icon').textContent = '😅';
                     document.getElementById('p-fb-title').textContent = 'ŠPATNĚ';
-                    document.getElementById('p-fb-points').textContent = '0 bodů';
+                    document.getElementById('p-fb-points').textContent = `${res.points} bodů`;
                 }
 
                 document.getElementById('p-fb-correct-answer').textContent =
@@ -1492,6 +1927,7 @@
                 document.getElementById('p-fb-lb-title').textContent = pIsFinal ? '🏆 Vítězný žebříček' : '🏆 Aktuální žebříček';
                 document.getElementById('p-fb-leaderboard-wrap').classList.toggle('hidden', !pDirectorMode && !pIsFinal);
                 renderPlayerLeaderboard([]);
+                renderSabotageTargets(!!msg.canSabotageNext);
                 document.getElementById('p-ready-status').textContent = '';
                 document.getElementById('p-ready-countdown').classList.add('hidden');
 
@@ -1516,7 +1952,12 @@
             }
             if (msg.type === 'GAME_RESET') {
                 pCurrentQuestionData = null;
+                pCurrentDebuffs = { fog: false, rush: false, minus: false };
                 pIsFinal = false;
+                pSabotageSentThisRound = false;
+                pSabotageTokens = INITIAL_SABOTAGE_TOKENS;
+                if (msg.sabotageEnabled !== undefined) pSabotageEnabled = !!msg.sabotageEnabled;
+                syncPlayerSabotageUi();
                 document.getElementById('p-header-score').textContent = '0';
                 setPlayerPhase('lobby');
             }
