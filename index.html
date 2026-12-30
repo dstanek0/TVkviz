@@ -80,6 +80,50 @@
         }
         .ans-btn:active { transform: scale(0.95); }
         .bar-fill { transition: height 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* Režie na mobilu na šířku = přes celou TV */
+        @media (orientation: landscape) {
+            #view-player.director-wide {
+                max-width: 100vw !important;
+                width: 100%;
+                border-left: none !important;
+                border-right: none !important;
+            }
+            #view-player.director-wide #p-options-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            #view-player.director-wide #p-phase-feedback {
+                display: grid;
+                grid-template-columns: 1fr 1.2fr;
+                grid-template-rows: auto auto;
+                align-items: stretch;
+            }
+            #view-player.director-wide #p-phase-feedback.hidden {
+                display: none !important;
+            }
+            #view-player.director-wide #p-fb-card {
+                grid-column: 1 / 2;
+                grid-row: 1 / 2;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            #view-player.director-wide #p-ready-wrap {
+                grid-column: 1 / 2;
+                grid-row: 2 / 3;
+                align-self: end;
+            }
+            #view-player.director-wide #p-fb-leaderboard-wrap {
+                grid-column: 2 / 3;
+                grid-row: 1 / 3;
+                display: flex;
+                flex-direction: column;
+            }
+            #view-player.director-wide #p-fb-leaderboard {
+                max-height: 60vh;
+            }
+        }
+
         ::-webkit-scrollbar { width: 7px; }
         ::-webkit-scrollbar-track { background: #060714; }
         ::-webkit-scrollbar-thumb { background: #4338ca; border-radius: 4px; }
@@ -141,7 +185,7 @@
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-3xl mb-5 shadow-lg group-hover:scale-110 transition-transform">📱</div>
                     <h2 class="text-2xl font-extrabold mb-2 text-white group-hover:text-studio-cyan transition-colors">Mobilní ovladač (Hráč)</h2>
                     <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Režijní přehled otázky i odpovědí A/B/C/D přímo v mobilu, živý žebříček po každém kole a tlačítko „Připraven“.
+                        Režijní přehled otázky i odpovědí A/B/C/D přímo v mobilu (na šířku přes celou TV), živý žebříček a tlačítko „Připraven“.
                     </p>
                 </div>
                 <span class="inline-flex items-center gap-2 text-studio-cyan font-bold text-sm">Připojit se jako hráč →</span>
@@ -282,7 +326,7 @@
                 </div>
             </div>
 
-            <!-- VÝSLEDKY OTÁZKY (AUTOMATICKÝ PŘECHOD NA ŽEBŘÍČEK) -->
+            <!-- VÝSLEDKY OTÁZKY -->
             <div id="tv-phase-results" class="hidden w-full animate-bounce-in">
                 <div class="text-center mb-6">
                     <div class="text-sm font-bold text-emerald-400 uppercase tracking-widest mb-1">Správná odpověď</div>
@@ -381,14 +425,17 @@
         </div>
     </div>
 
-    <!-- 2. MOBILNÍ OVLADAČ (REŽIJNÍ POHLED) -->
-    <div id="view-player" class="hidden min-h-screen flex flex-col max-w-md mx-auto bg-studio-950/40 sm:border-x sm:border-white/10 shadow-2xl">
-        <header class="px-4 py-3 border-b border-white/10 bg-studio-950/85 backdrop-blur-md flex items-center justify-between gap-2">
+    <!-- 2. MOBILNÍ OVLADAČ (REŽIJNÍ POHLED • NA ŠÍŘKU PŘES CELOU TV) -->
+    <div id="view-player" class="hidden director-wide min-h-screen flex flex-col max-w-md mx-auto bg-studio-950/40 sm:border-x sm:border-white/10 shadow-2xl">
+        <header class="px-4 py-3 border-b border-white/10 bg-studio-950/85 backdrop-blur-md flex items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-2">
                 <button onclick="goHome()" class="p-1.5 rounded-lg bg-white/10 text-xs">🏠</button>
                 <span class="font-black text-sm tracking-wide text-studio-gold">VELKÝ KVÍZ</span>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                <button onclick="toggleFullscreen()" title="Celá obrazovka (TV)" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[11px] font-bold">
+                    ⛶
+                </button>
                 <button onclick="cycleFontScale()" title="Změnit velikost písma" class="font-scale-btn px-2 py-1 rounded-full bg-white/10 border border-white/15 text-white text-[11px] font-black">
                     A
                 </button>
@@ -403,8 +450,8 @@
             </div>
         </header>
 
-        <main class="flex-1 flex flex-col p-4 justify-center">
-            <div id="p-phase-join" class="studio-glass rounded-3xl p-6 animate-slide-up">
+        <main class="flex-1 flex flex-col p-3 sm:p-5 justify-center w-full">
+            <div id="p-phase-join" class="studio-glass rounded-3xl p-6 animate-slide-up max-w-md w-full mx-auto">
                 <h2 class="text-2xl font-black text-center mb-1">Připojit se do hry</h2>
                 <p class="text-slate-400 text-xs text-center mb-5">Zadej kód místnosti a svou přezdívku</p>
 
@@ -428,7 +475,7 @@
                 </div>
             </div>
 
-            <div id="p-phase-lobby" class="hidden text-center studio-glass rounded-3xl p-8 animate-bounce-in">
+            <div id="p-phase-lobby" class="hidden text-center studio-glass rounded-3xl p-8 animate-bounce-in max-w-lg w-full mx-auto">
                 <div class="text-6xl mb-4" id="p-lobby-avatar">😎</div>
                 <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold mb-3">
                     ● Připojeno k TV (<span id="p-conn-mode">WebRTC</span>)
@@ -437,45 +484,47 @@
                 <p class="text-slate-300 text-sm mb-6">Sleduj TV obrazovku a čekej na start hry…</p>
             </div>
 
-            <div id="p-phase-question" class="hidden flex-1 flex flex-col justify-between py-2 gap-3">
-                <div class="flex items-center justify-between">
-                    <span id="p-q-number" class="text-xs font-bold uppercase tracking-wider text-slate-300">Otázka 1</span>
-                    <div id="p-timer" class="px-3.5 py-1 rounded-full bg-studio-gold text-studio-950 font-black text-sm">20 s</div>
+            <div id="p-phase-question" class="hidden flex-1 flex flex-col justify-between py-1 gap-3 w-full">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <span id="p-q-number" class="px-3 py-1 rounded-full bg-violet-600/40 border border-violet-400/50 text-xs font-extrabold uppercase tracking-wider text-violet-100">Otázka 1</span>
+                        <span id="p-q-category" class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-studio-cyan uppercase tracking-wider">Kategorie</span>
+                    </div>
+                    <div id="p-timer" class="px-4 py-1.5 rounded-full bg-studio-gold text-studio-950 font-black text-base tabular-nums shadow-lg">20 s</div>
                 </div>
 
-                <div id="p-question-card" class="studio-glass rounded-2xl p-4 border border-white/15">
-                    <div id="p-q-category" class="text-[11px] font-bold uppercase tracking-wider text-studio-cyan mb-1">Kategorie</div>
-                    <h3 id="p-q-text" class="text-base sm:text-lg font-extrabold leading-snug text-white">Načítám otázku…</h3>
+                <div id="p-question-card" class="studio-glass rounded-2xl p-4 sm:p-6 border border-white/15 text-center">
+                    <h3 id="p-q-text" class="text-lg sm:text-2xl font-black leading-snug text-white">Načítám otázku…</h3>
                 </div>
 
-                <div id="p-options-grid" class="grid grid-cols-1 gap-2.5 flex-1"></div>
+                <div id="p-options-grid" class="grid grid-cols-1 gap-3 flex-1 items-stretch"></div>
             </div>
 
-            <div id="p-phase-locked" class="hidden text-center studio-glass rounded-3xl p-8 animate-bounce-in">
+            <div id="p-phase-locked" class="hidden text-center studio-glass rounded-3xl p-8 animate-bounce-in max-w-lg w-full mx-auto">
                 <div class="text-5xl mb-4">🔒</div>
                 <h2 class="text-2xl font-black mb-2">Odpověď odeslána!</h2>
                 <p class="text-slate-300 text-sm">Zvolil jsi <strong id="p-locked-letter" class="text-studio-gold text-lg">A</strong>.</p>
-                <p id="p-locked-option-text" class="text-slate-200 text-xs mt-1 font-semibold"></p>
+                <p id="p-locked-option-text" class="text-slate-200 text-base mt-2 font-bold"></p>
                 <p class="text-slate-400 text-xs mt-4">Čekám na vyhodnocení kola…</p>
             </div>
 
             <!-- VÝSLEDEK + AKTUÁLNÍ ŽEBŘÍČEK + TLAČÍTKO PŘIPRAVEN -->
-            <div id="p-phase-feedback" class="hidden flex flex-col gap-4 animate-bounce-in">
+            <div id="p-phase-feedback" class="hidden flex flex-col gap-4 animate-bounce-in w-full">
                 <div id="p-fb-card" class="text-center rounded-3xl p-5 shadow-2xl border">
                     <div id="p-fb-icon" class="text-5xl mb-1">🎉</div>
                     <h2 id="p-fb-title" class="text-2xl font-black">SPRÁVNĚ!</h2>
                     <div id="p-fb-points" class="text-lg font-extrabold text-studio-gold">+840 bodů</div>
-                    <div id="p-fb-correct-answer" class="text-xs font-bold text-emerald-200 mt-1"></div>
-                    <div class="text-xs text-slate-200 mt-1">
+                    <div id="p-fb-correct-answer" class="text-sm font-bold text-emerald-200 mt-1.5"></div>
+                    <div class="text-xs text-slate-200 mt-1.5">
                         Jsi na <strong id="p-fb-rank">1</strong>. místě • celkem <strong id="p-fb-total">0</strong> b.
                     </div>
                 </div>
 
-                <!-- Žebříček na mobilu -->
+                <!-- Žebříček na mobilu / TV -->
                 <div id="p-fb-leaderboard-wrap" class="studio-glass rounded-3xl p-4">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-bold uppercase tracking-wider text-studio-gold">🏆 Aktuální žebříček</span>
-                        <span id="p-ready-status" class="text-[11px] font-bold text-slate-300"></span>
+                        <span id="p-ready-status" class="text-xs font-bold text-slate-300"></span>
                     </div>
                     <div id="p-fb-leaderboard" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
                 </div>
@@ -495,6 +544,16 @@
         const ROUND_DURATION = 20;
         const AUTO_LB_DELAY_SEC = 5;
         const NEXT_Q_COUNTDOWN_SEC = 3;
+
+        /* Celá obrazovka (TV režim) */
+        function toggleFullscreen() {
+            const el = document.documentElement;
+            if (!document.fullscreenElement) {
+                (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
+            } else {
+                (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document);
+            }
+        }
 
         /* Velikost písma (A / A+ / A++) */
         const FONT_SCALES = [
@@ -1206,7 +1265,7 @@
         }
 
         /* ==========================================
-           HRÁČ (MOBIL • REŽIJNÍ POHLED)
+           HRÁČ (MOBIL • REŽIJNÍ POHLED NA ŠÍŘKU)
         =========================================== */
         let pId = null, pName = "", pAvatar = AVATARS[0], pAnswered = false, pJoinedAck = false, pReadySent = false;
         let pLastLeaderboard = [], pCurrentQuestionData = null, pDirectorMode = true;
@@ -1214,11 +1273,13 @@
         function togglePlayerDirectorMode() {
             pDirectorMode = !pDirectorMode;
             const btn = document.getElementById('btn-p-director-toggle');
+            const view = document.getElementById('view-player');
             btn.textContent = pDirectorMode ? '🎬 Režie: ZAP' : '🙈 Režie: VYP';
             btn.className = pDirectorMode
                 ? 'px-2.5 py-1 rounded-full bg-violet-500/25 border border-violet-400/50 text-violet-100 text-[11px] font-bold'
                 : 'px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-slate-300 text-[11px] font-bold';
 
+            view.classList.toggle('director-wide', pDirectorMode);
             document.getElementById('p-question-card').classList.toggle('hidden', !pDirectorMode);
             document.getElementById('p-fb-leaderboard-wrap').classList.toggle('hidden', !pDirectorMode);
             if (pCurrentQuestionData) renderPlayerOptionsGrid(pCurrentQuestionData.options || []);
@@ -1227,7 +1288,7 @@
         function renderPlayerOptionsGrid(options) {
             const grid = document.getElementById('p-options-grid');
             grid.innerHTML = options.map((opt, i) => `
-                <button onclick="submitPlayerAnswer(${i})" class="ans-btn rounded-2xl bg-gradient-to-br ${OPTION_COLORS[i]} border-b-4 ${OPTION_BORDERS[i]} shadow-lg flex items-center justify-between gap-3 px-4 py-3.5 text-left ${i === 2 ? 'text-studio-950' : 'text-white'}">
+                <button onclick="submitPlayerAnswer(${i})" class="ans-btn h-full rounded-2xl bg-gradient-to-br ${OPTION_COLORS[i]} border-b-4 ${OPTION_BORDERS[i]} shadow-lg flex items-center justify-between gap-3 px-4 py-3.5 text-left ${i === 2 ? 'text-studio-950' : 'text-white'}">
                     <span class="w-11 h-11 rounded-xl bg-black/20 flex items-center justify-center font-black text-2xl shrink-0">${LETTERS[i]}</span>
                     <span class="${pDirectorMode ? 'font-extrabold text-sm sm:text-base leading-snug flex-1' : 'hidden'}">${opt}</span>
                     <span class="text-xl font-black opacity-85 shrink-0">${SYMBOLS[i]}</span>
