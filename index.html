@@ -49,6 +49,13 @@
     </script>
 
     <style>
+        html {
+            font-size: 16px;
+            transition: font-size 0.15s ease;
+        }
+        html[data-font-scale="lg"] { font-size: 19px; }
+        html[data-font-scale="xl"] { font-size: 22px; }
+
         body {
             background: radial-gradient(circle at 50% -10%, #2e1065 0%, #0d112b 45%, #060714 100%);
             min-height: 100vh;
@@ -89,6 +96,12 @@
 
     <!-- 0. ÚVODNÍ OBRAZOVKA -->
     <div id="view-landing" class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-8">
+        <div class="fixed top-4 right-4 z-40">
+            <button onclick="cycleFontScale()" title="Změnit velikost písma" class="font-scale-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-black text-xs sm:text-sm backdrop-blur-md transition">
+                A
+            </button>
+        </div>
+
         <div class="text-center max-w-2xl mx-auto mb-10 animate-slide-up">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/20 border border-violet-400/40 text-violet-200 text-xs sm:text-sm font-bold tracking-wider uppercase mb-5">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -164,6 +177,10 @@
 
                 <button onclick="openQuestionEditor()" class="px-3.5 py-2 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/40 text-violet-100 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0">
                     ✏️ Otázky (<span id="tv-q-count-btn">0</span>)
+                </button>
+
+                <button onclick="cycleFontScale()" title="Změnit velikost písma" class="font-scale-btn px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white font-black text-xs sm:text-sm transition whitespace-nowrap shrink-0">
+                    A
                 </button>
 
                 <button onclick="toggleSound()" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition text-sm">
@@ -371,7 +388,10 @@
                 <button onclick="goHome()" class="p-1.5 rounded-lg bg-white/10 text-xs">🏠</button>
                 <span class="font-black text-sm tracking-wide text-studio-gold">VELKÝ KVÍZ</span>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5">
+                <button onclick="cycleFontScale()" title="Změnit velikost písma" class="font-scale-btn px-2 py-1 rounded-full bg-white/10 border border-white/15 text-white text-[11px] font-black">
+                    A
+                </button>
                 <button id="btn-p-director-toggle" onclick="togglePlayerDirectorMode()" title="Přepnout režijní texty" class="px-2.5 py-1 rounded-full bg-violet-500/25 border border-violet-400/50 text-violet-100 text-[11px] font-bold">
                     🎬 Režie: ZAP
                 </button>
@@ -475,6 +495,29 @@
         const ROUND_DURATION = 20;
         const AUTO_LB_DELAY_SEC = 5;
         const NEXT_Q_COUNTDOWN_SEC = 3;
+
+        /* Velikost písma (A / A+ / A++) */
+        const FONT_SCALES = [
+            { id: 'md', label: 'A', toast: 'Písmo: normální' },
+            { id: 'lg', label: 'A+', toast: 'Písmo: velké' },
+            { id: 'xl', label: 'A++', toast: 'Písmo: extra velké' }
+        ];
+        let fontScaleIdx = 0;
+
+        function applyFontScale(idx, notify = false) {
+            fontScaleIdx = ((idx % FONT_SCALES.length) + FONT_SCALES.length) % FONT_SCALES.length;
+            const scale = FONT_SCALES[fontScaleIdx];
+            document.documentElement.dataset.fontScale = scale.id;
+            document.querySelectorAll('.font-scale-btn').forEach(btn => {
+                btn.textContent = scale.label;
+            });
+            try { localStorage.setItem('tvkviz_font_scale', scale.id); } catch (e) {}
+            if (notify) showToast(scale.toast, '🔤');
+        }
+
+        function cycleFontScale() {
+            applyFontScale(fontScaleIdx + 1, true);
+        }
 
         const FALLBACK_QUESTIONS = [
             {
@@ -725,6 +768,10 @@
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
+            const savedScale = localStorage.getItem('tvkviz_font_scale');
+            const savedIdx = FONT_SCALES.findIndex(s => s.id === savedScale);
+            applyFontScale(savedIdx >= 0 ? savedIdx : 0, false);
+
             await reloadQuestionsFromJson(false);
             const params = new URLSearchParams(window.location.search);
             const roomParam = params.get('room');
