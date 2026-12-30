@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>VELKÝ KVÍZ | Interaktivní TV Show (WebRTC)</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- PeerJS pro přímou WebRTC komunikaci mezi TV a mobily bez vlastního serveru -->
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-    <!-- QRCode.js pro generování QR kódu -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <!-- Font Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
     <script>
@@ -86,7 +82,6 @@
 </head>
 <body class="antialiased selection:bg-studio-gold selection:text-studio-950">
 
-    <!-- Horní notifikační lišta (náhrada za alert) -->
     <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden transition-all duration-300 pointer-events-none">
         <div class="bg-studio-900/95 border border-studio-gold/60 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 font-semibold text-sm sm:text-base whitespace-nowrap">
             <span id="toast-icon">ℹ️</span>
@@ -94,9 +89,7 @@
         </div>
     </div>
 
-    <!-- ==========================================
-         0. ÚVODNÍ OBRAZOVKA (VÝBĚR ROLE)
-    =========================================== -->
+    <!-- 0. ÚVODNÍ OBRAZOVKA -->
     <div id="view-landing" class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-8">
         <div class="text-center max-w-2xl mx-auto mb-10 animate-slide-up">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/20 border border-violet-400/40 text-violet-200 text-xs sm:text-sm font-bold tracking-wider uppercase mb-5">
@@ -107,8 +100,9 @@
                 VELKÝ KVÍZ
             </h1>
             <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                Skutečné propojení přes <strong>QR kód a WebRTC</strong> bez nutnosti vlastního serveru. Spusť TV režii na velké obrazovce a připoj se mobilem jako hráč.
+                Skutečné propojení přes <strong>QR kód a WebRTC</strong> bez nutnosti vlastního serveru. Otázky se načítají z <strong>otazky.json</strong>.
             </p>
+            <div id="landing-q-source" class="mt-3 text-xs text-emerald-300/90 font-semibold">Načítám otázky…</div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl animate-bounce-in">
@@ -117,7 +111,7 @@
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-3xl mb-5 shadow-lg group-hover:scale-110 transition-transform">📺</div>
                     <h2 class="text-2xl font-extrabold mb-2 text-white group-hover:text-studio-gold transition-colors">TV Obrazovka (Režie)</h2>
                     <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Hlavní obrazovka s QR kódem, editor vlastních otázek, odpočet 20 s, zvukové efekty, graf odpovědí a finálový žebříček.
+                        Hlavní obrazovka s QR kódem, editor vlastních otázek, export do JSON, odpočet 20 s, zvukové efekty a graf odpovědí.
                     </p>
                 </div>
                 <span class="inline-flex items-center gap-2 text-studio-gold font-bold text-sm">Spustit TV režii →</span>
@@ -128,23 +122,16 @@
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-3xl mb-5 shadow-lg group-hover:scale-110 transition-transform">📱</div>
                     <h2 class="text-2xl font-extrabold mb-2 text-white group-hover:text-studio-cyan transition-colors">Mobilní ovladač (Hráč)</h2>
                     <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Připoj se kódem z TV obrazovky nebo naskenováním QR kódu. Velká tlačítka A/B/C/D s hmatovou odezvou pro ovládání jednou rukou.
+                        Připoj se kódem z TV obrazovky nebo naskenováním QR kódu. Velká tlačítka A/B/C/D pro ovládání jednou rukou.
                     </p>
                 </div>
                 <span class="inline-flex items-center gap-2 text-studio-cyan font-bold text-sm">Připojit se jako hráč →</span>
             </button>
         </div>
-
-        <p class="mt-10 text-xs text-slate-400 text-center max-w-lg leading-relaxed">
-            💡 Tip: Pro propojení s opravdovými mobily nahraj tento jeden HTML soubor na bezplatný hosting (např. <strong>GitHub Pages</strong>, <strong>Netlify</strong> nebo <strong>Vercel</strong>). Na jednom PC můžeš testovat rovnou i lokálně.
-        </p>
     </div>
 
-    <!-- ==========================================
-         1. REŽIM: TV OBRAZOVKA (PEERJS HOST)
-    =========================================== -->
+    <!-- 1. REŽIM: TV OBRAZOVKA -->
     <div id="view-tv" class="hidden min-h-screen flex flex-col">
-        <!-- Horní lišta -->
         <header class="w-full px-4 sm:px-8 py-4 border-b border-white/10 bg-studio-950/70 backdrop-blur-md flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <button onclick="goHome()" title="Zpět na úvod" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 transition">🏠</button>
@@ -155,7 +142,6 @@
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-                <!-- Stav WebRTC -->
                 <div id="tv-rtc-status" class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs font-bold flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                     <span>Připojuji WebRTC…</span>
@@ -166,8 +152,12 @@
                     <span id="tv-room-code-header" class="font-black text-studio-gold tracking-widest text-base">----</span>
                 </div>
 
+                <button onclick="reloadQuestionsFromJson(true)" class="px-3 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-100 font-bold text-xs sm:text-sm transition">
+                    🔄 Znovu načíst JSON
+                </button>
+
                 <button onclick="openQuestionEditor()" class="px-3.5 py-2 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/40 text-violet-100 font-bold text-xs sm:text-sm transition">
-                    ✏️ Otázky (<span id="tv-q-count-btn">6</span>)
+                    ✏️ Otázky (<span id="tv-q-count-btn">0</span>)
                 </button>
 
                 <button onclick="toggleSound()" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition text-sm">
@@ -176,12 +166,8 @@
             </div>
         </header>
 
-        <!-- Hlavní prostor TV -->
         <main class="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 w-full max-w-6xl mx-auto">
-
-            <!-- FÁZE A: LOBBY -->
             <div id="tv-phase-lobby" class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch animate-slide-up">
-                <!-- QR Kód & Kód místnosti -->
                 <div class="lg:col-span-5 studio-glass rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center justify-between">
                     <div>
                         <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider mb-3">
@@ -202,7 +188,7 @@
 
                     <div class="flex flex-col sm:flex-row gap-2.5 w-full">
                         <button onclick="openPlayerWindow()" class="flex-1 py-2.5 px-3 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs sm:text-sm transition shadow-lg">
-                            📱 Otevřít simulovaný mobil
+                            📱 Simulovaný mobil
                         </button>
                         <button onclick="copyJoinLink()" class="py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition">
                             📋 Kopírovat odkaz
@@ -210,7 +196,6 @@
                     </div>
                 </div>
 
-                <!-- Hráči & Spuštění -->
                 <div class="lg:col-span-7 studio-glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -219,16 +204,16 @@
                                     Připojení hráči
                                     <span id="tv-player-count" class="px-3 py-0.5 rounded-full bg-studio-gold text-studio-950 text-base font-black">0</span>
                                 </h3>
-                                <p class="text-slate-400 text-sm">Připraveno <span id="tv-total-questions">6</span> soutěžních otázek</p>
+                                <p class="text-slate-400 text-sm">
+                                    Připraveno <span id="tv-total-questions">0</span> soutěžních otázek • <span id="tv-q-source-label" class="text-emerald-300">otazky.json</span>
+                                </p>
                             </div>
                             <button onclick="addTestBot()" class="px-4 py-2.5 rounded-2xl bg-indigo-600/80 hover:bg-indigo-500 border border-indigo-400/40 text-white font-bold text-sm transition shadow-lg">
-                                🤖 Přidat testovacího bota
+                                🤖 Přidat bota
                             </button>
                         </div>
 
-                        <div id="tv-players-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-72 overflow-y-auto pr-1">
-                            <!-- Vyplní JS -->
-                        </div>
+                        <div id="tv-players-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-72 overflow-y-auto pr-1"></div>
                     </div>
 
                     <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -242,11 +227,10 @@
                 </div>
             </div>
 
-            <!-- FÁZE B: OTÁZKA -->
             <div id="tv-phase-question" class="hidden w-full animate-slide-up">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
                     <div class="flex items-center gap-3">
-                        <span id="tv-q-badge" class="px-4 py-1.5 rounded-full bg-violet-600/40 border border-violet-400/50 text-violet-100 font-extrabold text-sm">Otázka 1 / 6</span>
+                        <span id="tv-q-badge" class="px-4 py-1.5 rounded-full bg-violet-600/40 border border-violet-400/50 text-violet-100 font-extrabold text-sm">Otázka 1 / 30</span>
                         <span id="tv-q-category" class="px-4 py-1.5 rounded-full bg-white/10 text-slate-200 font-semibold text-sm">Kategorie</span>
                     </div>
 
@@ -277,7 +261,6 @@
                 </div>
             </div>
 
-            <!-- FÁZE C: VYHODNOCENÍ + GRAF -->
             <div id="tv-phase-results" class="hidden w-full animate-bounce-in">
                 <div class="text-center mb-6">
                     <div class="text-sm font-bold text-emerald-400 uppercase tracking-widest mb-1">Správná odpověď</div>
@@ -296,7 +279,6 @@
                 </div>
             </div>
 
-            <!-- FÁZE D: ŽEBŘÍČEK / FINÁLE -->
             <div id="tv-phase-leaderboard" class="hidden w-full max-w-3xl animate-slide-up">
                 <div class="text-center mb-8">
                     <div id="tv-lb-subtitle" class="text-studio-gold font-bold uppercase tracking-widest text-sm mb-2">Průběžné pořadí</div>
@@ -317,25 +299,29 @@
         </main>
     </div>
 
-    <!-- MODAL: EDITOR VLASTNÍCH OTÁZEK -->
+    <!-- MODAL: EDITOR OTÁZEK + EXPORT JSON -->
     <div id="modal-editor" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="studio-glass rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden border border-white/20">
-            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
-                <h3 class="text-xl font-black">✏️ Správa a přidání otázek</h3>
-                <button onclick="closeQuestionEditor()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm">✕</button>
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-2">
+                <h3 class="text-xl font-black">✏️ Správa otázek</h3>
+                <div class="flex items-center gap-2">
+                    <button onclick="downloadQuestionsJson()" class="px-3 py-1.5 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400/40 text-xs font-bold">
+                        ⬇ Stáhnout otazky.json
+                    </button>
+                    <button onclick="closeQuestionEditor()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm">✕</button>
+                </div>
             </div>
 
             <div class="p-6 overflow-y-auto space-y-6 flex-1">
-                <!-- Formulář pro novou otázku -->
                 <div class="bg-studio-950/60 p-4 rounded-2xl border border-white/10 space-y-3">
                     <div class="font-bold text-sm text-studio-gold uppercase">Přidat novou otázku</div>
                     <input id="ed-cat" type="text" placeholder="Kategorie (např. Sport)" class="w-full px-3 py-2 rounded-xl bg-studio-900 border border-white/15 text-sm outline-none focus:border-studio-cyan">
                     <input id="ed-text" type="text" placeholder="Text otázky…" class="w-full px-3 py-2 rounded-xl bg-studio-900 border border-white/15 text-sm outline-none focus:border-studio-cyan">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input id="ed-opt0" type="text" placeholder="Možnost A" class="px-3 py-2 rounded-xl bg-studio-900 border border-white/15 text-sm outline-none focus:border-rose-400">
-                        <input id="ed-opt1" type="text" placeholder="Možnost B" class="px-3 py-2 rounded-xl bg-studio-900 border border-white/15 text-sm outline-none focus:border-blue-400">
-                        <input id="ed-opt2" type="text" placeholder="Možnost C" class="px-3 py-2 rounded-xl bg-studio-900 border border-white/15 text-sm outline-none focus:border-amber-400">
-                        <input id="ed-opt3" type="text" placeholder="Možnost D" class="px-3 py-2 rounded-xl bg-studio-900 border border-white/15 text-sm outline-none focus:border-emerald-400">
+                        <input id="ed-opt0" type="text" placeholder="Možnost A" class="px-3 py-2 rounded-xl bg-studio-900 border border-white/15 text-sm outline-none">
+                        <input id="ed-opt1" type="text" placeholder="Možnost B" class="px-3 py-2 rounded-xl bg-studio-900 border border-white/15 text-sm outline-none">
+                        <input id="ed-opt2" type="text" placeholder="Možnost C" class="px-3 py-2 rounded-xl bg-studio-900 border border-white/15 text-sm outline-none">
+                        <input id="ed-opt3" type="text" placeholder="Možnost D" class="px-3 py-2 rounded-xl bg-studio-900 border border-white/15 text-sm outline-none">
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
                         <label class="text-xs font-bold text-slate-300">Správná:</label>
@@ -352,18 +338,15 @@
                     </button>
                 </div>
 
-                <!-- Seznam aktuálních otázek -->
                 <div>
-                    <div class="font-bold text-sm text-slate-300 uppercase mb-2">Aktuální otázky v kvízu</div>
+                    <div class="font-bold text-sm text-slate-300 uppercase mb-2">Aktuální otázky (<span id="ed-count">0</span>)</div>
                     <div id="ed-list" class="space-y-2"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ==========================================
-         2. REŽIM: MOBILNÍ OVLADAČ (PEERJS CLIENT)
-    =========================================== -->
+    <!-- 2. MOBILNÍ OVLADAČ -->
     <div id="view-player" class="hidden min-h-screen flex flex-col max-w-md mx-auto bg-studio-950/40 sm:border-x sm:border-white/10 shadow-2xl">
         <header class="px-4 py-3 border-b border-white/10 bg-studio-950/85 backdrop-blur-md flex items-center justify-between">
             <div class="flex items-center gap-2">
@@ -378,7 +361,6 @@
         </header>
 
         <main class="flex-1 flex flex-col p-4 justify-center">
-            <!-- P1: PŘIPOJENÍ -->
             <div id="p-phase-join" class="studio-glass rounded-3xl p-6 animate-slide-up">
                 <h2 class="text-2xl font-black text-center mb-1">Připojit se do hry</h2>
                 <p class="text-slate-400 text-xs text-center mb-5">Zadej kód místnosti a svou přezdívku</p>
@@ -388,26 +370,21 @@
                         <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Kód místnosti</label>
                         <input type="text" id="p-input-room" maxlength="6" placeholder="Např. A7K2" class="w-full px-4 py-3 rounded-2xl bg-studio-950/80 border border-white/15 focus:border-studio-cyan outline-none text-center font-black text-2xl tracking-[0.2em] uppercase text-studio-gold">
                     </div>
-
                     <div>
                         <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Tvoje přezdívka</label>
                         <input type="text" id="p-input-name" maxlength="14" placeholder="Např. Petr" class="w-full px-4 py-3 rounded-2xl bg-studio-950/80 border border-white/15 focus:border-studio-cyan outline-none text-center font-bold text-lg text-white">
                     </div>
-
                     <div>
                         <label class="block text-xs font-bold text-slate-300 uppercase mb-2">Vyber si avatara</label>
                         <div class="grid grid-cols-6 gap-2" id="p-avatar-picker"></div>
                     </div>
-
                     <button id="btn-p-join" onclick="joinGameAsPlayer()" class="w-full py-4 mt-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-white font-black text-lg shadow-lg transition transform active:scale-95">
                         Připojit se 🚀
                     </button>
-
                     <div id="p-join-status" class="hidden text-center text-xs text-amber-300 font-semibold"></div>
                 </div>
             </div>
 
-            <!-- P2: LOBBY -->
             <div id="p-phase-lobby" class="hidden text-center studio-glass rounded-3xl p-8 animate-bounce-in">
                 <div class="text-6xl mb-4" id="p-lobby-avatar">😎</div>
                 <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold mb-3">
@@ -415,20 +392,13 @@
                 </div>
                 <h2 id="p-lobby-name" class="text-2xl font-black mb-1">Hráč</h2>
                 <p class="text-slate-300 text-sm mb-6">Sleduj TV obrazovku a čekej na start hry…</p>
-                <div class="flex justify-center gap-2">
-                    <span class="w-3 h-3 rounded-full bg-studio-cyan animate-bounce"></span>
-                    <span class="w-3 h-3 rounded-full bg-studio-gold animate-bounce" style="animation-delay: 0.15s"></span>
-                    <span class="w-3 h-3 rounded-full bg-studio-pink animate-bounce" style="animation-delay: 0.3s"></span>
-                </div>
             </div>
 
-            <!-- P3: OVLADAČ OTÁZKY (A/B/C/D) -->
             <div id="p-phase-question" class="hidden flex-1 flex flex-col justify-between py-2">
                 <div class="flex items-center justify-between mb-3">
                     <span id="p-q-number" class="text-xs font-bold uppercase tracking-wider text-slate-300">Otázka 1</span>
                     <div id="p-timer" class="px-3.5 py-1 rounded-full bg-studio-gold text-studio-950 font-black text-sm">20 s</div>
                 </div>
-
                 <div class="grid grid-cols-1 gap-3 flex-1">
                     <button onclick="submitPlayerAnswer(0)" class="ans-btn rounded-3xl bg-gradient-to-br from-rose-500 to-red-700 border-b-4 border-red-900 shadow-lg flex items-center justify-between px-6 py-4 text-left">
                         <span class="w-14 h-14 rounded-2xl bg-black/20 flex items-center justify-center font-black text-3xl">A</span>
@@ -447,19 +417,14 @@
                         <span class="text-2xl font-black opacity-90">■</span>
                     </button>
                 </div>
-
-                <p class="text-center text-xs text-slate-400 mt-3">Klepni na správné písmeno podle TV obrazovky</p>
             </div>
 
-            <!-- P4: ODESLÁNO -->
             <div id="p-phase-locked" class="hidden text-center studio-glass rounded-3xl p-8 animate-bounce-in">
                 <div class="text-5xl mb-4">🔒</div>
                 <h2 class="text-2xl font-black mb-2">Odpověď odeslána!</h2>
                 <p class="text-slate-300 text-sm">Zvolil jsi <strong id="p-locked-letter" class="text-studio-gold text-lg">A</strong>.</p>
-                <p class="text-slate-400 text-xs mt-4">Čekám na vyhodnocení ostatních hráčů…</p>
             </div>
 
-            <!-- P5: VÝSLEDEK KOLA -->
             <div id="p-phase-feedback" class="hidden text-center rounded-3xl p-8 shadow-2xl animate-bounce-in border">
                 <div id="p-fb-icon" class="text-6xl mb-3">🎉</div>
                 <h2 id="p-fb-title" class="text-3xl font-black mb-2">SPRÁVNĚ!</h2>
@@ -473,60 +438,20 @@
         </main>
     </div>
 
-    <!-- ==========================================
-         JAVASCRIPT: PEERJS, BROADCAST, ZVUK, LOGIKA
-    =========================================== -->
     <script>
-        /* ------------------------------
-           1. KONFIGURACE A OTÁZKY
-        ------------------------------ */
         const ROUND_DURATION = 20;
-        const DEFAULT_QUESTIONS = [
+        const FALLBACK_QUESTIONS = [
             {
                 category: "Geografie",
                 text: "Která řeka protéká největším počtem evropských hlavních měst?",
                 options: ["Rýn", "Dunaj", "Labe", "Vltava"],
                 correct: 1,
-                fact: "Dunaj protéká hned čtyřmi hlavními městy: Vídní, Bratislavou, Budapeští a Bělehradem."
-            },
-            {
-                category: "Věda & Vesmír",
-                text: "Kolik minut přibližně trvá, než světlo ze Slunce dorazí na Zemi?",
-                options: ["2 minuty", "8 minut", "21 minut", "45 minut"],
-                correct: 1,
-                fact: "Sluneční světlo urazí vzdálenost asi 150 milionů km za přibližně 8 minut a 20 sekund."
-            },
-            {
-                category: "Česká historie",
-                text: "V jakém roce byla založena Univerzita Karlova v Praze?",
-                options: ["1298", "1348", "1415", "1620"],
-                correct: 1,
-                fact: "Založil ji císař a český král Karel IV. listinou ze dne 7. dubna 1348."
-            },
-            {
-                category: "Technologie",
-                text: "Který programovací jazyk je původně určen pro oživení webových stránek v prohlížeči?",
-                options: ["Python", "JavaScript", "C++", "SQL"],
-                correct: 1,
-                fact: "JavaScript vytvořil Brendan Eich v roce 1995 za pouhých 10 dní."
-            },
-            {
-                category: "Popkultura & Film",
-                text: "Který film získal jako první v historii Oscara pro Československo?",
-                options: ["Ostře sledované vlaky", "Obchod na korze", "Hoří, má panenko", "Kolja"],
-                correct: 1,
-                fact: "Obchod na korze (1965) režisérů Jána Kadára a Elmara Klose vyhrál Oscara v roce 1966."
-            },
-            {
-                category: "Příroda",
-                text: "Které zvíře má tři srdce a modrou krev?",
-                options: ["Chobotnice", "Kosatka", "Krokodýl", "Pštros"],
-                correct: 0,
-                fact: "Modrou barvu krve chobotnice způsobuje protein hemocyanin s obsahem mědi."
+                fact: "Dunaj protéká Vídní, Bratislavou, Budapeští a Bělehradem."
             }
         ];
 
-        let questions = JSON.parse(localStorage.getItem('tvkviz_questions') || 'null') || [...DEFAULT_QUESTIONS];
+        let questions = [...FALLBACK_QUESTIONS];
+        let questionsSourceLabel = "Záložní sada";
 
         const LETTERS = ["A", "B", "C", "D"];
         const SYMBOLS = ["▲", "◆", "●", "■"];
@@ -535,12 +460,57 @@
         const AVATARS = ["😎", "🚀", "🦊", "🐼", "⚡", "👑", "🔥", "🎯", "🦄", "🤖", "🎸", "🧠"];
         const BOT_NAMES = ["KarelBot", "AničkaAI", "Blesk", "Mozkovna", "Šampion", "Rychlík"];
 
-        /* ------------------------------
-           2. ZVUKY (Web Audio API)
-        ------------------------------ */
-        let audioCtx = null;
-        let soundEnabled = true;
+        function isValidQuestionList(arr) {
+            return Array.isArray(arr) && arr.length > 0 && arr.every(q =>
+                q &&
+                typeof q.text === "string" &&
+                Array.isArray(q.options) &&
+                q.options.length === 4 &&
+                Number.isInteger(q.correct) &&
+                q.correct >= 0 &&
+                q.correct <= 3
+            );
+        }
 
+        async function reloadQuestionsFromJson(notify = false) {
+            try {
+                const res = await fetch(`./otazky.json?v=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                if (!isValidQuestionList(data)) throw new Error("Neplatná struktura JSON");
+
+                questions = data;
+                questionsSourceLabel = "otazky.json";
+                localStorage.setItem("tvkviz_questions_cache", JSON.stringify(data));
+                syncQuestionCounters();
+                if (notify) showToast(`Načteno ${questions.length} otázek z otazky.json`, "✅");
+            } catch (err) {
+                const cached = JSON.parse(localStorage.getItem("tvkviz_questions_cache") || "null");
+                if (isValidQuestionList(cached)) {
+                    questions = cached;
+                    questionsSourceLabel = "Mezipaměť (cache)";
+                } else {
+                    questions = [...FALLBACK_QUESTIONS];
+                    questionsSourceLabel = "Záložní sada";
+                }
+                syncQuestionCounters();
+                if (notify) showToast("otazky.json se nepodařilo načíst, použita záloha.", "⚠️");
+            }
+        }
+
+        function syncQuestionCounters() {
+            const landingEl = document.getElementById("landing-q-source");
+            if (landingEl) landingEl.textContent = `Připraveno ${questions.length} otázek • Zdroj: ${questionsSourceLabel}`;
+            const tvTotal = document.getElementById("tv-total-questions");
+            if (tvTotal) tvTotal.textContent = questions.length;
+            const tvBtn = document.getElementById("tv-q-count-btn");
+            if (tvBtn) tvBtn.textContent = questions.length;
+            const tvSrc = document.getElementById("tv-q-source-label");
+            if (tvSrc) tvSrc.textContent = questionsSourceLabel;
+        }
+
+        /* Zvuky & vibrace */
+        let audioCtx = null, soundEnabled = true;
         function ensureAudio() {
             if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -555,10 +525,8 @@
                 osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
                 gain.gain.setValueAtTime(vol, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + dur);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + dur);
             } catch (e) {}
         }
         const sfxJoin = () => { playTone(523.25, 0.12); setTimeout(() => playTone(659.25, 0.18), 90); };
@@ -572,16 +540,10 @@
             soundEnabled = !soundEnabled;
             document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
         }
-
         function vibrate(pattern = 35) {
-            if ('vibrate' in navigator) {
-                try { navigator.vibrate(pattern); } catch (e) {}
-            }
+            if ('vibrate' in navigator) { try { navigator.vibrate(pattern); } catch (e) {} }
         }
 
-        /* ------------------------------
-           3. NOTIFIKACE (TOAST)
-        ------------------------------ */
         let toastTimer;
         function showToast(msg, icon = "ℹ️") {
             const el = document.getElementById('toast');
@@ -592,23 +554,13 @@
             toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
         }
 
-        /* ------------------------------
-           4. SÍŤOVÁ VRSTVA: PeerJS (WebRTC) + BroadcastChannel Fallback
-        ------------------------------ */
-        let currentRole = null;
-        let currentRoom = "";
-        let bcChannel = null;
-        let peer = null;
-        let hostConnections = {}; // Pro TV: { peerId: DataConnection }
-        let clientConn = null;    // Pro mobil: DataConnection k TV
+        /* Síť */
+        let currentRole = null, currentRoom = "", bcChannel = null, peer = null, hostConnections = {}, clientConn = null;
 
         function generateRoomCode() {
             const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-            let res = "";
-            for (let i = 0; i < 4; i++) res += chars[Math.floor(Math.random() * chars.length)];
-            return res;
+            return Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
         }
-
         function initLocalChannel(roomCode) {
             if (bcChannel) { try { bcChannel.close(); } catch (e) {} }
             const name = `tvkviz_local_${roomCode}`;
@@ -622,75 +574,50 @@
                 }
             };
         }
-
         function sendLocal(payload) {
             const name = `tvkviz_local_${currentRoom}`;
             const packet = { ...payload, _ts: Date.now() + Math.random() };
             if (bcChannel) bcChannel.postMessage(packet);
             try { localStorage.setItem(name, JSON.stringify(packet)); } catch (e) {}
         }
-
         function broadcastFromTv(payload) {
             sendLocal(payload);
-            Object.values(hostConnections).forEach(conn => {
-                if (conn && conn.open) {
-                    try { conn.send(payload); } catch (e) {}
-                }
-            });
+            Object.values(hostConnections).forEach(conn => { if (conn && conn.open) { try { conn.send(payload); } catch (e) {} } });
         }
-
         function sendFromPlayer(payload) {
             sendLocal(payload);
-            if (clientConn && clientConn.open) {
-                try { clientConn.send(payload); } catch (e) {}
-            }
+            if (clientConn && clientConn.open) { try { clientConn.send(payload); } catch (e) {} }
         }
-
         function routeIncomingMessage(data, transport) {
             if (!data || !data.type) return;
             if (currentRole === 'tv') handleTvMessage(data, transport);
             if (currentRole === 'player') handlePlayerMessage(data, transport);
         }
-
         function setTvStatus(text, colorClass) {
             const el = document.getElementById('tv-rtc-status');
             el.className = `px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-2 ${colorClass}`;
             el.innerHTML = `<span class="w-2 h-2 rounded-full bg-current"></span><span>${text}</span>`;
         }
-
         function initTvPeer(roomCode) {
-            const peerId = `tvkviz-${roomCode.toLowerCase()}`;
             try {
-                peer = new Peer(peerId);
-                peer.on('open', () => {
-                    setTvStatus('WebRTC Ready • Čekám na hráče', 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300');
-                });
+                peer = new Peer(`tvkviz-${roomCode.toLowerCase()}`);
+                peer.on('open', () => setTvStatus('WebRTC Ready', 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'));
                 peer.on('connection', (conn) => {
-                    conn.on('open', () => {
-                        hostConnections[conn.peer] = conn;
-                    });
+                    conn.on('open', () => { hostConnections[conn.peer] = conn; });
                     conn.on('data', (data) => routeIncomingMessage(data, 'webrtc'));
                     conn.on('close', () => { delete hostConnections[conn.peer]; });
                 });
-                peer.on('error', () => {
-                    setTvStatus('Lokální režim (offline / bez WebRTC)', 'bg-amber-500/15 border-amber-400/40 text-amber-200');
-                });
+                peer.on('error', () => setTvStatus('Lokální režim', 'bg-amber-500/15 border-amber-400/40 text-amber-200'));
             } catch (e) {
                 setTvStatus('Lokální režim', 'bg-amber-500/15 border-amber-400/40 text-amber-200');
             }
         }
 
-        /* ------------------------------
-           5. NAVIGACE
-        ------------------------------ */
-        function goHome() {
-            window.location.href = window.location.pathname;
-        }
+        function goHome() { window.location.href = window.location.pathname; }
         function showView(id) {
             ['view-landing', 'view-tv', 'view-player'].forEach(v => document.getElementById(v).classList.add('hidden'));
             document.getElementById(id).classList.remove('hidden');
         }
-
         function startRole(role, roomFromUrl = null) {
             currentRole = role;
             if (role === 'tv') {
@@ -705,133 +632,73 @@
             }
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
+            await reloadQuestionsFromJson(false);
             const params = new URLSearchParams(window.location.search);
             const roomParam = params.get('room');
-            if (roomParam) {
-                // Automaticky otevře mobilní ovladač s předvyplněným kódem místnosti
-                startRole('player', roomParam.toUpperCase());
-            }
+            if (roomParam) startRole('player', roomParam.toUpperCase());
         });
 
-        /* ==========================================
-           6. TV OBRAZOVKA (LOGIKA)
-        =========================================== */
-        let tvPlayers = {};
-        let tvCurrentQ = 0;
-        let tvTimer = ROUND_DURATION;
-        let tvTimerInterval = null;
-        let tvPhase = 'lobby';
-        let tvQuestionStart = 0;
+        /* TV logika */
+        let tvPlayers = {}, tvCurrentQ = 0, tvTimer = ROUND_DURATION, tvTimerInterval = null, tvPhase = 'lobby', tvQuestionStart = 0;
 
         function setTvPhase(phase) {
             tvPhase = phase;
-            ['tv-phase-lobby', 'tv-phase-question', 'tv-phase-results', 'tv-phase-leaderboard'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
+            ['tv-phase-lobby', 'tv-phase-question', 'tv-phase-results', 'tv-phase-leaderboard'].forEach(id => document.getElementById(id).classList.add('hidden'));
             document.getElementById(`tv-phase-${phase}`).classList.remove('hidden');
         }
-
-        function getJoinUrl() {
-            return `${window.location.origin}${window.location.pathname}?room=${currentRoom}`;
-        }
+        function getJoinUrl() { return `${window.location.origin}${window.location.pathname}?room=${currentRoom}`; }
 
         function setupTvLobby() {
             document.getElementById('tv-room-code-header').textContent = currentRoom;
             document.getElementById('tv-room-code-big').textContent = currentRoom;
-            document.getElementById('tv-total-questions').textContent = questions.length;
-            document.getElementById('tv-q-count-btn').textContent = questions.length;
-
+            syncQuestionCounters();
             const qrEl = document.getElementById('qrcode');
             qrEl.innerHTML = '';
             try {
-                new QRCode(qrEl, {
-                    text: getJoinUrl(),
-                    width: 184,
-                    height: 184,
-                    colorDark: "#060714",
-                    colorLight: "#ffffff",
-                    correctLevel: QRCode.CorrectLevel.M
-                });
+                new QRCode(qrEl, { text: getJoinUrl(), width: 184, height: 184, colorDark: "#060714", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
             } catch (e) {
                 qrEl.innerHTML = `<div class="text-slate-900 font-black p-4">${currentRoom}</div>`;
             }
-
             renderTvPlayers();
             setTvPhase('lobby');
         }
-
-        function openPlayerWindow() {
-            window.open(getJoinUrl(), '_blank', 'width=410,height=760,menubar=no,toolbar=no,location=no');
-            showToast('Simulovaný mobil otevřen v novém okně!', '📱');
-        }
-
+        function openPlayerWindow() { window.open(getJoinUrl(), '_blank', 'width=410,height=760'); }
         function copyJoinLink() {
-            const temp = document.createElement('textarea');
-            temp.value = getJoinUrl();
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
+            navigator.clipboard?.writeText(getJoinUrl()).catch(() => {});
             showToast('Odkaz pro hráče zkopírován!', '📋');
         }
-
         function addTestBot() {
             const bots = Object.values(tvPlayers).filter(p => p.isBot).length;
             const name = BOT_NAMES[bots % BOT_NAMES.length] + (bots >= BOT_NAMES.length ? bots : '');
             const id = 'bot_' + Date.now() + '_' + Math.floor(Math.random() * 999);
-            const avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
-            tvPlayers[id] = { id, name, avatar, score: 0, isBot: true, transport: 'bot', lastAnswer: null, lastPoints: 0, lastCorrect: false };
-            sfxJoin();
-            renderTvPlayers();
-            showToast(`${avatar} ${name} připojen`, '🤖');
+            tvPlayers[id] = { id, name, avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)], score: 0, isBot: true, transport: 'bot', lastAnswer: null, lastPoints: 0, lastCorrect: false };
+            sfxJoin(); renderTvPlayers();
         }
-
         function renderTvPlayers() {
             const list = Object.values(tvPlayers);
             document.getElementById('tv-player-count').textContent = list.length;
             document.getElementById('btn-start-game').disabled = list.length === 0 || questions.length === 0;
-
             const grid = document.getElementById('tv-players-grid');
-            if (list.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full py-12 text-center border-2 border-dashed border-white/10 rounded-2xl text-slate-400">
-                        <div class="text-4xl mb-2 opacity-60">⏳</div>
-                        <p class="font-semibold">Čekám na připojení hráčů…</p>
-                        <p class="text-xs mt-1">Naskenuj QR kód mobilem nebo přidej testovacího bota.</p>
-                    </div>`;
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center border-2 border-dashed border-white/10 rounded-2xl text-slate-400">Čekám na připojení hráčů…</div>`;
                 return;
             }
             grid.innerHTML = list.map(p => `
-                <div class="bg-studio-950/75 border border-white/10 rounded-2xl p-3 flex items-center gap-3 animate-bounce-in">
+                <div class="bg-studio-950/75 border border-white/10 rounded-2xl p-3 flex items-center gap-3">
                     <span class="text-3xl">${p.avatar}</span>
                     <div class="min-w-0">
-                        <div class="font-bold text-sm truncate text-white">${p.name}</div>
-                        <div class="text-[10px] uppercase tracking-wider font-semibold ${p.isBot ? 'text-indigo-300' : 'text-emerald-400'}">
-                            ${p.isBot ? 'Testovací bot' : (p.transport === 'webrtc' ? 'WebRTC Mobil' : 'Simulovaný mobil')}
-                        </div>
+                        <div class="font-bold text-sm truncate">${p.name}</div>
+                        <div class="text-[10px] uppercase font-semibold ${p.isBot ? 'text-indigo-300' : 'text-emerald-400'}">${p.isBot ? 'Bot' : p.transport}</div>
                     </div>
                 </div>
             `).join('');
         }
-
         function handleTvMessage(msg, transport) {
             if (msg.type === 'PLAYER_JOIN') {
                 if (!tvPlayers[msg.playerId]) {
-                    tvPlayers[msg.playerId] = {
-                        id: msg.playerId,
-                        name: msg.name,
-                        avatar: msg.avatar,
-                        score: 0,
-                        isBot: false,
-                        transport,
-                        lastAnswer: null,
-                        lastPoints: 0,
-                        lastCorrect: false
-                    };
-                    sfxJoin();
-                    renderTvPlayers();
-                    showToast(`${msg.avatar} ${msg.name} vstoupil do hry!`, '✅');
+                    tvPlayers[msg.playerId] = { id: msg.playerId, name: msg.name, avatar: msg.avatar, score: 0, isBot: false, transport, lastAnswer: null, lastPoints: 0, lastCorrect: false };
+                    sfxJoin(); renderTvPlayers();
                 }
                 broadcastFromTv({ type: 'JOIN_ACK', playerId: msg.playerId, transport });
             }
@@ -840,25 +707,16 @@
                 if (p && p.lastAnswer === null) recordAnswer(p, msg.optionIndex);
             }
         }
-
         function startQuiz() {
-            if (questions.length === 0) return;
-            sfxStart();
-            tvCurrentQ = 0;
+            if (!questions.length) return;
+            sfxStart(); tvCurrentQ = 0;
             Object.values(tvPlayers).forEach(p => { p.score = 0; });
             startQuestion(0);
         }
-
         function startQuestion(index) {
             const q = questions[index];
-            tvTimer = ROUND_DURATION;
-            tvQuestionStart = Date.now();
-
-            Object.values(tvPlayers).forEach(p => {
-                p.lastAnswer = null;
-                p.lastPoints = 0;
-                p.lastCorrect = false;
-            });
+            tvTimer = ROUND_DURATION; tvQuestionStart = Date.now();
+            Object.values(tvPlayers).forEach(p => { p.lastAnswer = null; p.lastPoints = 0; p.lastCorrect = false; });
 
             document.getElementById('tv-q-badge').textContent = `Otázka ${index + 1} / ${questions.length}`;
             document.getElementById('tv-q-category').textContent = q.category || 'Kvíz';
@@ -878,15 +736,12 @@
             setTvPhase('question');
             broadcastFromTv({ type: 'QUESTION_START', qIndex: index, total: questions.length, duration: ROUND_DURATION });
 
-            // Simulace odpovědí botů
             Object.values(tvPlayers).filter(p => p.isBot).forEach(bot => {
-                const delay = 1800 + Math.random() * 11000;
                 setTimeout(() => {
                     if (tvPhase === 'question' && bot.lastAnswer === null) {
-                        const pick = Math.random() < 0.65 ? q.correct : Math.floor(Math.random() * 4);
-                        recordAnswer(bot, pick);
+                        recordAnswer(bot, Math.random() < 0.65 ? q.correct : Math.floor(Math.random() * 4));
                     }
-                }, delay);
+                }, 1800 + Math.random() * 11000);
             });
 
             clearInterval(tvTimerInterval);
@@ -896,45 +751,25 @@
                 document.getElementById('tv-timer-bar').style.width = `${(tvTimer / ROUND_DURATION) * 100}%`;
                 if (tvTimer <= 5 && tvTimer > 0) sfxTick();
                 broadcastFromTv({ type: 'TIMER_TICK', timeLeft: tvTimer });
-
-                if (tvTimer <= 0) {
-                    clearInterval(tvTimerInterval);
-                    endQuestion();
-                }
+                if (tvTimer <= 0) { clearInterval(tvTimerInterval); endQuestion(); }
             }, 1000);
         }
-
         function recordAnswer(player, optIndex) {
             const q = questions[tvCurrentQ];
             const elapsed = (Date.now() - tvQuestionStart) / 1000;
             const bonus = Math.max(0, Math.round(((ROUND_DURATION - elapsed) / ROUND_DURATION) * 500));
-
             player.lastAnswer = optIndex;
             if (optIndex === q.correct) {
-                player.lastCorrect = true;
-                player.lastPoints = 500 + bonus;
-                player.score += player.lastPoints;
+                player.lastCorrect = true; player.lastPoints = 500 + bonus; player.score += player.lastPoints;
             } else {
-                player.lastCorrect = false;
-                player.lastPoints = 0;
+                player.lastCorrect = false; player.lastPoints = 0;
             }
-
-            playTone(440, 0.08, 'sine', 0.09);
             const answered = Object.values(tvPlayers).filter(p => p.lastAnswer !== null).length;
             const total = Object.keys(tvPlayers).length;
             document.getElementById('tv-answered-count').textContent = answered;
-
-            if (answered >= total && total > 0) {
-                clearInterval(tvTimerInterval);
-                setTimeout(endQuestion, 550);
-            }
+            if (answered >= total && total > 0) { clearInterval(tvTimerInterval); setTimeout(endQuestion, 550); }
         }
-
-        function forceEndQuestion() {
-            clearInterval(tvTimerInterval);
-            endQuestion();
-        }
-
+        function forceEndQuestion() { clearInterval(tvTimerInterval); endQuestion(); }
         function endQuestion() {
             sfxGong();
             const q = questions[tvCurrentQ];
@@ -944,30 +779,23 @@
 
             document.getElementById('tv-result-correct-text').innerHTML = `<span class="text-emerald-400">${LETTERS[q.correct]}:</span> ${q.options[q.correct]}`;
             document.getElementById('tv-result-fact').textContent = q.fact || '';
-
             document.getElementById('tv-results-chart').innerHTML = counts.map((c, i) => {
                 const h = Math.round((c / max) * 84) + 8;
                 const ok = i === q.correct;
-                return `
-                    <div class="flex flex-col items-center flex-1 max-w-[120px] h-full justify-end">
-                        <div class="text-xl sm:text-2xl font-black mb-2 ${ok ? 'text-emerald-400' : 'text-slate-300'}">${c}</div>
-                        <div class="bar-fill w-full rounded-t-2xl ${BAR_COLORS[i]} ${ok ? 'ring-4 ring-emerald-300 shadow-lg shadow-emerald-500/40' : 'opacity-60'}" style="height: ${h}%;"></div>
-                        <div class="mt-3 font-black text-lg sm:text-xl ${ok ? 'text-emerald-400' : 'text-white'}">${LETTERS[i]} ${ok ? '✓' : ''}</div>
-                    </div>
-                `;
+                return `<div class="flex flex-col items-center flex-1 max-w-[120px] h-full justify-end">
+                    <div class="text-xl font-black mb-2 ${ok ? 'text-emerald-400' : 'text-slate-300'}">${c}</div>
+                    <div class="bar-fill w-full rounded-t-2xl ${BAR_COLORS[i]} ${ok ? 'ring-4 ring-emerald-300' : 'opacity-60'}" style="height:${h}%;"></div>
+                    <div class="mt-3 font-black text-lg ${ok ? 'text-emerald-400' : 'text-white'}">${LETTERS[i]} ${ok ? '✓' : ''}</div>
+                </div>`;
             }).join('');
 
             const sorted = Object.values(tvPlayers).sort((a, b) => b.score - a.score);
             const resultsMap = {};
-            sorted.forEach((p, idx) => {
-                resultsMap[p.id] = { correct: p.lastCorrect, points: p.lastPoints, total: p.score, rank: idx + 1 };
-            });
-
+            sorted.forEach((p, idx) => { resultsMap[p.id] = { correct: p.lastCorrect, points: p.lastPoints, total: p.score, rank: idx + 1 }; });
             broadcastFromTv({ type: 'QUESTION_END', results: resultsMap, correctIndex: q.correct });
             setTimeout(sfxCorrect, 250);
             setTvPhase('results');
         }
-
         function showLeaderboard() {
             const sorted = Object.values(tvPlayers).sort((a, b) => b.score - a.score);
             const isLast = tvCurrentQ >= questions.length - 1;
@@ -975,171 +803,110 @@
             document.getElementById('tv-lb-title').textContent = isLast ? '🏆 Finálový žebříček' : 'Průběžné pořadí';
             document.getElementById('btn-next-question').classList.toggle('hidden', isLast);
             document.getElementById('btn-restart-game').classList.toggle('hidden', !isLast);
-
             const medals = ['🥇', '🥈', '🥉'];
             document.getElementById('tv-lb-list').innerHTML = sorted.map((p, idx) => `
-                <div class="studio-glass rounded-2xl p-4 flex items-center justify-between border ${idx === 0 ? 'border-studio-gold glow-gold' : 'border-white/10'} animate-slide-up" style="animation-delay: ${idx * 0.07}s">
+                <div class="studio-glass rounded-2xl p-4 flex items-center justify-between border ${idx === 0 ? 'border-studio-gold glow-gold' : 'border-white/10'}">
                     <div class="flex items-center gap-4">
                         <div class="w-10 text-center font-black text-2xl">${medals[idx] || (idx + 1) + '.'}</div>
                         <span class="text-3xl">${p.avatar}</span>
-                        <div>
-                            <div class="font-extrabold text-lg text-white">${p.name}</div>
-                            <div class="text-xs font-semibold ${p.lastCorrect ? 'text-emerald-400' : 'text-slate-400'}">
-                                ${p.lastCorrect ? `+${p.lastPoints} bodů` : '0 bodů'}
-                            </div>
-                        </div>
+                        <div><div class="font-extrabold text-lg">${p.name}</div><div class="text-xs ${p.lastCorrect ? 'text-emerald-400' : 'text-slate-400'}">${p.lastCorrect ? `+${p.lastPoints} bodů` : '0 bodů'}</div></div>
                     </div>
-                    <div class="text-2xl sm:text-3xl font-black text-studio-gold">${p.score}</div>
+                    <div class="text-3xl font-black text-studio-gold">${p.score}</div>
                 </div>
             `).join('');
-
             setTvPhase('leaderboard');
         }
-
         function nextQuestion() { tvCurrentQ++; startQuestion(tvCurrentQ); }
+        function resetGame() { Object.values(tvPlayers).forEach(p => { p.score = 0; p.lastAnswer = null; }); setupTvLobby(); broadcastFromTv({ type: 'GAME_RESET' }); }
 
-        function resetGame() {
-            Object.values(tvPlayers).forEach(p => { p.score = 0; p.lastAnswer = null; });
-            setupTvLobby();
-            broadcastFromTv({ type: 'GAME_RESET' });
-        }
-
-        /* ------------------------------
-           7. EDITOR VLASTNÍCH OTÁZEK
-        ------------------------------ */
-        function openQuestionEditor() {
-            renderEditorList();
-            document.getElementById('modal-editor').classList.remove('hidden');
-        }
-        function closeQuestionEditor() {
-            document.getElementById('modal-editor').classList.add('hidden');
-            document.getElementById('tv-total-questions').textContent = questions.length;
-            document.getElementById('tv-q-count-btn').textContent = questions.length;
-        }
+        /* Editor + export JSON */
+        function openQuestionEditor() { renderEditorList(); document.getElementById('modal-editor').classList.remove('hidden'); }
+        function closeQuestionEditor() { document.getElementById('modal-editor').classList.add('hidden'); syncQuestionCounters(); }
         function renderEditorList() {
+            document.getElementById('ed-count').textContent = questions.length;
             document.getElementById('ed-list').innerHTML = questions.map((q, i) => `
                 <div class="bg-studio-950/70 border border-white/10 rounded-xl p-3 flex items-start justify-between gap-3">
                     <div class="min-w-0">
                         <div class="text-[11px] font-bold text-studio-cyan uppercase">${q.category || 'Kvíz'} • Správně: ${LETTERS[q.correct]}</div>
-                        <div class="text-sm font-semibold text-white truncate">${i + 1}. ${q.text}</div>
+                        <div class="text-sm font-semibold truncate">${i + 1}. ${q.text}</div>
                     </div>
-                    <button onclick="deleteQuestion(${i})" class="text-rose-400 hover:text-rose-300 text-xs font-bold px-2 py-1 rounded-lg bg-rose-500/10 shrink-0">Smazat</button>
+                    <button onclick="deleteQuestion(${i})" class="text-rose-400 text-xs font-bold px-2 py-1 rounded-lg bg-rose-500/10">Smazat</button>
                 </div>
             `).join('');
         }
         function addCustomQuestion() {
             const text = document.getElementById('ed-text').value.trim();
-            const opts = [
-                document.getElementById('ed-opt0').value.trim(),
-                document.getElementById('ed-opt1').value.trim(),
-                document.getElementById('ed-opt2').value.trim(),
-                document.getElementById('ed-opt3').value.trim()
-            ];
-            if (!text || opts.some(o => !o)) {
-                showToast('Vyplň text otázky i všechny 4 možnosti!', '⚠️');
-                return;
-            }
+            const opts = [0,1,2,3].map(i => document.getElementById(`ed-opt${i}`).value.trim());
+            if (!text || opts.some(o => !o)) { showToast('Vyplň otázku i všechny 4 možnosti!', '⚠️'); return; }
             questions.push({
                 category: document.getElementById('ed-cat').value.trim() || 'Vlastní',
-                text,
-                options: opts,
+                text, options: opts,
                 correct: parseInt(document.getElementById('ed-correct').value, 10),
                 fact: document.getElementById('ed-fact').value.trim()
             });
-            localStorage.setItem('tvkviz_questions', JSON.stringify(questions));
-            ['ed-cat', 'ed-text', 'ed-opt0', 'ed-opt1', 'ed-opt2', 'ed-opt3', 'ed-fact'].forEach(id => document.getElementById(id).value = '');
+            localStorage.setItem('tvkviz_questions_cache', JSON.stringify(questions));
+            ['ed-cat','ed-text','ed-opt0','ed-opt1','ed-opt2','ed-opt3','ed-fact'].forEach(id => document.getElementById(id).value = '');
             renderEditorList();
             showToast('Otázka přidána!', '✅');
         }
         function deleteQuestion(index) {
-            if (questions.length <= 1) {
-                showToast('V kvízu musí zůstat alespoň 1 otázka!', '⚠️');
-                return;
-            }
+            if (questions.length <= 1) return;
             questions.splice(index, 1);
-            localStorage.setItem('tvkviz_questions', JSON.stringify(questions));
+            localStorage.setItem('tvkviz_questions_cache', JSON.stringify(questions));
             renderEditorList();
         }
-
-        /* ==========================================
-           8. MOBILNÍ OVLADAČ (PEERJS CLIENT)
-        =========================================== */
-        let pId = null;
-        let pName = "";
-        let pAvatar = AVATARS[0];
-        let pAnswered = false;
-        let pJoinedAck = false;
-
-        function setPlayerPhase(phase) {
-            ['p-phase-join', 'p-phase-lobby', 'p-phase-question', 'p-phase-locked', 'p-phase-feedback'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-            document.getElementById(`p-phase-${phase}`).classList.remove('hidden');
+        function downloadQuestionsJson() {
+            const blob = new Blob([JSON.stringify(questions, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'otazky.json'; a.click();
+            URL.revokeObjectURL(url);
         }
 
+        /* Hráč */
+        let pId = null, pName = "", pAvatar = AVATARS[0], pAnswered = false, pJoinedAck = false;
+        function setPlayerPhase(phase) {
+            ['p-phase-join','p-phase-lobby','p-phase-question','p-phase-locked','p-phase-feedback'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            document.getElementById(`p-phase-${phase}`).classList.remove('hidden');
+        }
         function setupPlayerJoin(roomFromUrl) {
             if (roomFromUrl) document.getElementById('p-input-room').value = roomFromUrl;
-            const savedName = localStorage.getItem('tvkviz_player_name');
-            if (savedName) document.getElementById('p-input-name').value = savedName;
-
+            const saved = localStorage.getItem('tvkviz_player_name');
+            if (saved) document.getElementById('p-input-name').value = saved;
             document.getElementById('p-avatar-picker').innerHTML = AVATARS.map((av, i) => `
-                <button type="button" onclick="selectAvatar('${av}', this)" class="avatar-opt text-2xl p-2 rounded-xl border transition ${i === 0 ? 'bg-studio-cyan/30 border-studio-cyan' : 'bg-studio-950/60 border-white/10'}">${av}</button>
+                <button type="button" onclick="selectAvatar('${av}', this)" class="avatar-opt text-2xl p-2 rounded-xl border ${i === 0 ? 'bg-studio-cyan/30 border-studio-cyan' : 'bg-studio-950/60 border-white/10'}">${av}</button>
             `).join('');
             setPlayerPhase('join');
         }
-
         function selectAvatar(av, btn) {
             pAvatar = av;
-            document.querySelectorAll('.avatar-opt').forEach(b => {
-                b.className = 'avatar-opt text-2xl p-2 rounded-xl border transition bg-studio-950/60 border-white/10';
-            });
-            btn.className = 'avatar-opt text-2xl p-2 rounded-xl border transition bg-studio-cyan/30 border-studio-cyan';
+            document.querySelectorAll('.avatar-opt').forEach(b => b.className = 'avatar-opt text-2xl p-2 rounded-xl border bg-studio-950/60 border-white/10');
+            btn.className = 'avatar-opt text-2xl p-2 rounded-xl border bg-studio-cyan/30 border-studio-cyan';
         }
-
         function joinGameAsPlayer() {
             const roomVal = document.getElementById('p-input-room').value.trim().toUpperCase();
             const nameVal = document.getElementById('p-input-name').value.trim();
-            if (!roomVal) { showToast('Zadej kód místnosti z TV!', '⚠️'); return; }
-            if (!nameVal) { showToast('Zadej svou přezdívku!', '⚠️'); return; }
-
-            currentRoom = roomVal;
-            pName = nameVal;
+            if (!roomVal || !nameVal) { showToast('Vyplň kód i přezdívku!', '⚠️'); return; }
+            currentRoom = roomVal; pName = nameVal;
             localStorage.setItem('tvkviz_player_name', nameVal);
             pId = 'p_' + Date.now() + '_' + Math.floor(Math.random() * 999);
             pJoinedAck = false;
 
-            const statusEl = document.getElementById('p-join-status');
-            statusEl.textContent = 'Připojuji se k TV obrazovce…';
-            statusEl.classList.remove('hidden');
-
-            // 1. Lokální fallback
             initLocalChannel(currentRoom);
             sendLocal({ type: 'PLAYER_JOIN', playerId: pId, name: pName, avatar: pAvatar });
 
-            // 2. Skutečné WebRTC připojení přes PeerJS
             try {
                 peer = new Peer();
                 peer.on('open', () => {
                     clientConn = peer.connect(`tvkviz-${currentRoom.toLowerCase()}`, { reliable: true });
-                    clientConn.on('open', () => {
-                        clientConn.send({ type: 'PLAYER_JOIN', playerId: pId, name: pName, avatar: pAvatar });
-                    });
+                    clientConn.on('open', () => clientConn.send({ type: 'PLAYER_JOIN', playerId: pId, name: pName, avatar: pAvatar }));
                     clientConn.on('data', (data) => routeIncomingMessage(data, 'webrtc'));
                 });
-                peer.on('error', () => {
-                    // Pokud selže WebRTC (např. offline), necháme běžet lokální kanál
-                    enterPlayerLobby('Lokální režim');
-                });
-            } catch (e) {
-                enterPlayerLobby('Lokální režim');
-            }
+                peer.on('error', () => enterPlayerLobby('Lokální režim'));
+            } catch (e) { enterPlayerLobby('Lokální režim'); }
 
-            // Záložní přepnutí do lobby, pokud probíhá lokální testování
-            setTimeout(() => {
-                if (!pJoinedAck) enterPlayerLobby('WebRTC / Lokální');
-            }, 1200);
+            setTimeout(() => { if (!pJoinedAck) enterPlayerLobby('WebRTC / Lokální'); }, 1200);
         }
-
         function enterPlayerLobby(modeLabel) {
             document.getElementById('p-header-avatar').textContent = pAvatar;
             document.getElementById('p-header-name').textContent = pName;
@@ -1148,52 +915,39 @@
             document.getElementById('p-lobby-avatar').textContent = pAvatar;
             document.getElementById('p-lobby-name').textContent = pName;
             document.getElementById('p-conn-mode').textContent = modeLabel;
-            sfxJoin();
-            vibrate(40);
-            setPlayerPhase('lobby');
+            sfxJoin(); vibrate(40); setPlayerPhase('lobby');
         }
-
         function submitPlayerAnswer(optionIndex) {
             if (pAnswered) return;
-            pAnswered = true;
-            vibrate(35);
-            playTone(500, 0.08, 'sine', 0.12);
+            pAnswered = true; vibrate(35);
             sendFromPlayer({ type: 'SUBMIT_ANSWER', playerId: pId, optionIndex });
             document.getElementById('p-locked-letter').textContent = `${LETTERS[optionIndex]} (${SYMBOLS[optionIndex]})`;
             setPlayerPhase('locked');
         }
-
         function handlePlayerMessage(msg, transport) {
             if (msg.type === 'JOIN_ACK' && msg.playerId === pId && !pJoinedAck) {
-                pJoinedAck = true;
-                enterPlayerLobby(transport === 'webrtc' ? 'WebRTC' : 'Lokální test');
+                pJoinedAck = true; enterPlayerLobby(transport === 'webrtc' ? 'WebRTC' : 'Lokální test');
             }
             if (msg.type === 'QUESTION_START') {
-                pAnswered = false;
-                vibrate([40, 30, 40]);
+                pAnswered = false; vibrate([40, 30, 40]);
                 document.getElementById('p-q-number').textContent = `Otázka ${msg.qIndex + 1} / ${msg.total}`;
                 document.getElementById('p-timer').textContent = `${msg.duration} s`;
                 setPlayerPhase('question');
             }
-            if (msg.type === 'TIMER_TICK') {
-                document.getElementById('p-timer').textContent = `${msg.timeLeft} s`;
-            }
+            if (msg.type === 'TIMER_TICK') document.getElementById('p-timer').textContent = `${msg.timeLeft} s`;
             if (msg.type === 'QUESTION_END') {
                 const res = msg.results && msg.results[pId];
                 if (!res) return;
                 document.getElementById('p-header-score').textContent = res.total;
-
                 const box = document.getElementById('p-phase-feedback');
                 if (res.correct) {
-                    sfxCorrect();
-                    vibrate([60, 40, 80]);
+                    sfxCorrect(); vibrate([60, 40, 80]);
                     box.className = 'text-center rounded-3xl p-8 shadow-2xl animate-bounce-in border bg-emerald-900/75 border-emerald-400';
                     document.getElementById('p-fb-icon').textContent = '🎉';
                     document.getElementById('p-fb-title').textContent = 'SPRÁVNĚ!';
                     document.getElementById('p-fb-points').textContent = `+${res.points} bodů`;
                 } else {
-                    sfxWrong();
-                    vibrate(150);
+                    sfxWrong(); vibrate(150);
                     box.className = 'text-center rounded-3xl p-8 shadow-2xl animate-bounce-in border bg-rose-900/75 border-rose-400';
                     document.getElementById('p-fb-icon').textContent = '😅';
                     document.getElementById('p-fb-title').textContent = 'ŠPATNĚ';
