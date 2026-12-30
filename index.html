@@ -199,8 +199,11 @@
     <!-- 1. REŽIM: TV OBRAZOVKA -->
     <div id="view-tv" class="hidden min-h-screen flex flex-col">
         <header class="w-full px-4 sm:px-6 py-3 border-b border-white/10 bg-studio-950/70 backdrop-blur-md flex items-center justify-between gap-3 overflow-x-auto">
-            <div class="flex items-center gap-3">
-                <button onclick="goHome()" title="Zpět na úvod" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 transition">🏠</button>
+            <div class="flex items-center gap-3 shrink-0">
+                <button onclick="goHome()" title="Zpět na úvod" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition whitespace-nowrap">
+                    <span>🏠</span>
+                    <span>Domů</span>
+                </button>
                 <div>
                     <div class="text-[11px] font-bold tracking-widest text-studio-gold uppercase">TV Režie • Auto Mode</div>
                     <div class="font-black text-lg leading-none">VELKÝ KVÍZ</div>
@@ -220,14 +223,6 @@
 
                 <button id="btn-tv-sabotage-toggle" onclick="toggleSabotageMode()" title="Přepnout hru se sabotážemi / bez sabotáží" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-100 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0">
                     💣 Sabotáže: ZAP
-                </button>
-
-                <button onclick="reloadQuestionsFromJson(true)" class="px-3 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-100 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0">
-                    🔄 Znovu načíst JSON
-                </button>
-
-                <button onclick="openQuestionEditor()" class="px-3.5 py-2 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/40 text-violet-100 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0">
-                    ✏️ Otázky (<span id="tv-q-count-btn">0</span>)
                 </button>
 
                 <button onclick="toggleFullscreen()" title="Celá obrazovka (TV)" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white font-black text-xs sm:text-sm transition whitespace-nowrap shrink-0">
@@ -299,9 +294,24 @@
                         </div>
 
                         <div id="tv-players-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 min-h-[16rem] max-h-80 overflow-y-auto content-start pr-1"></div>
+
+                        <div class="mt-4 p-3.5 rounded-2xl bg-studio-950/60 border border-white/10 flex flex-wrap items-center justify-between gap-3">
+                            <div class="text-xs text-slate-300">
+                                <span class="font-bold text-white">Správa otázek:</span>
+                                <span class="text-slate-400 ml-1">obnovení souboru nebo úprava sady</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="reloadQuestionsFromJson(true)" class="px-3.5 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-100 font-bold text-xs sm:text-sm transition whitespace-nowrap">
+                                    🔄 Znovu načíst JSON
+                                </button>
+                                <button onclick="openQuestionEditor()" class="px-3.5 py-2 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/40 text-violet-100 font-bold text-xs sm:text-sm transition whitespace-nowrap">
+                                    ✏️ Otázky (<span id="tv-q-count-btn">0</span>)
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="mt-6 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div class="text-xs text-slate-400">
                             ⏱️ 20 s na otázku • Auto žebříček + tlačítko „Připraven“
                         </div>
@@ -454,8 +464,11 @@
     <!-- 2. MOBILNÍ OVLADAČ (REŽIJNÍ POHLED • NA ŠÍŘKU PŘES CELOU TV) -->
     <div id="view-player" class="hidden director-wide min-h-screen flex flex-col max-w-md mx-auto bg-studio-950/40 sm:border-x sm:border-white/10 shadow-2xl">
         <header class="px-4 py-3 border-b border-white/10 bg-studio-950/85 backdrop-blur-md flex items-center justify-between gap-2 shrink-0">
-            <div class="flex items-center gap-2">
-                <button onclick="goHome()" class="p-1.5 rounded-lg bg-white/10 text-xs">🏠</button>
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="goHome()" title="Zpět na úvod" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap">
+                    <span>🏠</span>
+                    <span>Domů</span>
+                </button>
                 <span class="font-black text-sm tracking-wide text-studio-gold">VELKÝ KVÍZ</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap justify-end">
@@ -594,7 +607,7 @@
             if (!document.fullscreenElement) {
                 (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
             } else {
-                (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document);
+                (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(el);
             }
         }
 
