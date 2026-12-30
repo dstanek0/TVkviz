@@ -680,6 +680,54 @@
         /* ==========================================
            TV LOGIKA + AUTO ŽEBŘÍČEK + PŘIPRAVENOST
         =========================================== */
+        let activeQuestions = [];
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function shuffleOptions(q) {
+            const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
+            const mixed = shuffleArray(indexed);
+            return {
+                ...q,
+                options: mixed.map(item => item.text),
+                correct: mixed.findIndex(item => item.isCorrect)
+            };
+        }
+
+        function buildRandomGameQuestions(source, limit = null) {
+            const byCategory = new Map();
+            for (const q of source) {
+                const cat = q.category || "Ostatní";
+                if (!byCategory.has(cat)) byCategory.set(cat, []);
+                byCategory.get(cat).push(q);
+            }
+
+            const shuffledBuckets = shuffleArray(
+                Array.from(byCategory.values()).map(bucket => shuffleArray(bucket))
+            );
+
+            const balanced = [];
+            let added = true;
+            while (added) {
+                added = false;
+                for (const bucket of shuffledBuckets) {
+                    if (bucket.length > 0) {
+                        balanced.push(shuffleOptions(bucket.pop()));
+                        added = true;
+                    }
+                }
+            }
+
+            return limit ? balanced.slice(0, limit) : balanced;
+        }
+
         let tvPlayers = {}, tvCurrentQ = 0, tvTimer = ROUND_DURATION, tvTimerInterval = null, tvPhase = 'lobby', tvQuestionStart = 0;
         let tvAutoLbInterval = null;
         let tvReadySet = new Set();
@@ -763,17 +811,18 @@
             if (!questions.length) return;
             clearAutoTimers();
             sfxStart(); tvCurrentQ = 0;
+            activeQuestions = buildRandomGameQuestions(questions, Math.min(20, questions.length));
             Object.values(tvPlayers).forEach(p => { p.score = 0; });
             startQuestion(0);
         }
         function startQuestion(index) {
             clearAutoTimers();
             tvReadySet.clear();
-            const q = questions[index];
+            const q = activeQuestions[index];
             tvTimer = ROUND_DURATION; tvQuestionStart = Date.now();
             Object.values(tvPlayers).forEach(p => { p.lastAnswer = null; p.lastPoints = 0; p.lastCorrect = false; });
 
-            document.getElementById('tv-q-badge').textContent = `Otázka ${index + 1} / ${questions.length}`;
+            document.getElementById('tv-q-badge').textContent = `Otázka ${index + 1} / ${activeQuestions.length}`;
             document.getElementById('tv-q-category').textContent = q.category || 'Kvíz';
             document.getElementById('tv-q-text').textContent = q.text;
             document.getElementById('tv-answered-count').textContent = '0';
@@ -789,7 +838,7 @@
             `).join('');
 
             setTvPhase('question');
-            broadcastFromTv({ type: 'QUESTION_START', qIndex: index, total: questions.length, duration: ROUND_DURATION });
+            broadcastFromTv({ type: 'QUESTION_START', qIndex: index, total: activeQuestions.length, duration: ROUND_DURATION });
 
             Object.values(tvPlayers).filter(p => p.isBot).forEach(bot => {
                 setTimeout(() => {
@@ -810,7 +859,7 @@
             }, 1000);
         }
         function recordAnswer(player, optIndex) {
-            const q = questions[tvCurrentQ];
+            const q = activeQuestions[tvCurrentQ];
             const elapsed = (Date.now() - tvQuestionStart) / 1000;
             const bonus = Math.max(0, Math.round(((ROUND_DURATION - elapsed) / ROUND_DURATION) * 500));
             player.lastAnswer = optIndex;
@@ -847,7 +896,7 @@
             clearAutoTimers();
             tvReadySet.clear();
 
-            const q = questions[tvCurrentQ];
+            const q = activeQuestions[tvCurrentQ];
             const counts = [0, 0, 0, 0];
             Object.values(tvPlayers).forEach(p => { if (p.lastAnswer !== null) counts[p.lastAnswer]++; });
             const max = Math.max(1, ...counts);
@@ -869,7 +918,7 @@
             leaderboard.forEach(item => {
                 resultsMap[item.id] = { correct: item.lastCorrect, points: item.lastPoints, total: item.score, rank: item.rank };
             });
-            const isLast = tvCurrentQ >= questions.length - 1;
+            const isLast = tvCurrentQ >= activeQuestions.length - 1;
 
             broadcastFromTv({
                 type: 'QUESTION_END',
@@ -908,7 +957,7 @@
 
         function renderTvLeaderboardList() {
             const leaderboard = buildLeaderboardData();
-            const isLast = tvCurrentQ >= questions.length - 1;
+            const isLast = tvCurrentQ >= activeQuestions.length - 1;
             const medals = ['🥇', '🥈', '🥉'];
 
             document.getElementById('tv-lb-list').innerHTML = leaderboard.map((p, idx) => `
@@ -941,7 +990,7 @@
 
         function showLeaderboard() {
             clearInterval(tvAutoLbInterval);
-            const isLast = tvCurrentQ >= questions.length - 1;
+            const isLast = tvCurrentQ >= activeQuestions.length - 1;
             document.getElementById('tv-lb-subtitle').textContent = isLast ? 'Konečné výsledky' : `Po ${tvCurrentQ + 1}. otázce`;
             document.getElementById('tv-lb-title').textContent = isLast ? '🏆 Finálový žebříček' : 'Průběžné pořadí';
             document.getElementById('tv-ready-banner').classList.toggle('hidden', isLast);
@@ -968,7 +1017,7 @@
         }
 
         function checkAllPlayersReady() {
-            const isLast = tvCurrentQ >= questions.length - 1;
+            const isLast = tvCurrentQ >= activeQuestions.length - 1;
             if (isLast) return;
             const total = Object.keys(tvPlayers).length;
             if (total === 0 || tvReadySet.size < total) return;
@@ -1006,6 +1055,7 @@
         function resetGame() {
             clearAutoTimers();
             tvReadySet.clear();
+            activeQuestions = [];
             Object.values(tvPlayers).forEach(p => { p.score = 0; p.lastAnswer = null; });
             setupTvLobby();
             broadcastFromTv({ type: 'GAME_RESET' });
@@ -1217,4 +1267,5 @@
         }
     </script>
 </body>
+
 </html>
