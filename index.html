@@ -80,7 +80,83 @@
         }
         .ans-btn:active { transform: scale(0.95); }
         .bar-fill { transition: height 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-        .fog-blur { filter: blur(8px); user-select: none; }
+
+        /* Překryv mlhy (stírání prstem) */
+        .fog-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            border-radius: 1rem;
+            touch-action: none;
+            cursor: grab;
+            transition: opacity 0.28s ease;
+        }
+        .fog-overlay-label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            font-weight: 900;
+            font-size: 0.85rem;
+            color: #0f172a;
+            text-shadow: 0 1px 4px rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.02em;
+        }
+
+        /* Překryv ledu (rozbíjení klikáním) */
+        .ice-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, rgba(186, 230, 253, 0.88), rgba(56, 189, 248, 0.78), rgba(224, 242, 254, 0.92));
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: inset 0 0 22px rgba(14, 165, 233, 0.55);
+            color: #0c4a6e;
+            font-weight: 900;
+            font-size: 0.9rem;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            transition: opacity 0.2s ease, transform 0.08s ease;
+        }
+        .ice-overlay:active {
+            transform: scale(0.96);
+        }
+        .ice-crack-1 {
+            background-image:
+                linear-gradient(28deg, transparent 48%, rgba(255,255,255,0.95) 49%, rgba(255,255,255,0.95) 51%, transparent 52%),
+                linear-gradient(135deg, rgba(186, 230, 253, 0.82), rgba(56, 189, 248, 0.72), rgba(224, 242, 254, 0.86));
+        }
+        .ice-crack-2 {
+            background-image:
+                linear-gradient(28deg, transparent 48%, rgba(255,255,255,0.95) 49%, rgba(255,255,255,0.95) 51%, transparent 52%),
+                linear-gradient(115deg, transparent 46%, rgba(255,255,255,0.95) 47%, rgba(255,255,255,0.95) 49%, transparent 50%),
+                linear-gradient(135deg, rgba(186, 230, 253, 0.68), rgba(56, 189, 248, 0.58), rgba(224, 242, 254, 0.72));
+        }
+        .ice-crack-3 {
+            background-image:
+                linear-gradient(28deg, transparent 48%, rgba(255,255,255,0.98) 49%, rgba(255,255,255,0.98) 51%, transparent 52%),
+                linear-gradient(115deg, transparent 46%, rgba(255,255,255,0.98) 47%, rgba(255,255,255,0.98) 49%, transparent 50%),
+                linear-gradient(162deg, transparent 44%, rgba(255,255,255,0.98) 45%, rgba(255,255,255,0.98) 47%, transparent 48%),
+                linear-gradient(135deg, rgba(186, 230, 253, 0.45), rgba(56, 189, 248, 0.35), rgba(224, 242, 254, 0.5));
+        }
+        .ice-shake {
+            animation: iceShake 0.16s ease;
+        }
+        @keyframes iceShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
 
         @media (orientation: landscape) {
             #view-player.director-wide {
@@ -166,7 +242,7 @@
             <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-slate-200 mb-3">
                 <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">🏆 Sláva pro vítěze</span>
                 <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">🤡 Posměch pro poslední</span>
-                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">⚡ Volitelné sabotáže</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">⚡ Power Break + Sabotáže</span>
             </div>
             <div id="landing-q-source" class="mt-3 text-xs text-emerald-300/90 font-semibold">Načítám otázky…</div>
         </div>
@@ -177,7 +253,7 @@
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-3xl mb-5 shadow-lg group-hover:scale-110 transition-transform">📺</div>
                     <h2 class="text-2xl font-extrabold mb-2 text-white group-hover:text-studio-gold transition-colors">TV Obrazovka (Režie)</h2>
                     <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Hlavní obrazovka s kódem místnosti, automatickým přechodem na žebříček a odpočtem další otázky po potvrzení všech hráčů.
+                        Hlavní obrazovka s kódem místnosti, volbou délky kvízu (10/20/30), Power Breakem v půlce hry a živým žebříčkem.
                     </p>
                 </div>
                 <span class="inline-flex items-center gap-2 text-studio-gold font-bold text-sm">Spustit TV režii →</span>
@@ -188,7 +264,7 @@
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-3xl mb-5 shadow-lg group-hover:scale-110 transition-transform">📱</div>
                     <h2 class="text-2xl font-extrabold mb-2 text-white group-hover:text-studio-cyan transition-colors">Mobilní ovladač (Hráč)</h2>
                     <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Režijní přehled otázky i odpovědí A/B/C/D přímo v mobilu (na šířku přes celou TV), živý žebříček a tlačítko „Připraven“.
+                        Režijní přehled otázky i odpovědí A/B/C/D přímo v mobilu (na šířku přes celou TV), obchod v Power Breaku a sabotáže.
                     </p>
                 </div>
                 <span class="inline-flex items-center gap-2 text-studio-cyan font-bold text-sm">Připojit se jako hráč →</span>
@@ -199,11 +275,8 @@
     <!-- 1. REŽIM: TV OBRAZOVKA -->
     <div id="view-tv" class="hidden min-h-screen flex flex-col">
         <header class="w-full px-4 sm:px-6 py-3 border-b border-white/10 bg-studio-950/70 backdrop-blur-md flex items-center justify-between gap-3 overflow-x-auto">
-            <div class="flex items-center gap-3 shrink-0">
-                <button onclick="goHome()" title="Zpět na úvod" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition whitespace-nowrap">
-                    <span>🏠</span>
-                    <span>Domů</span>
-                </button>
+            <div class="flex items-center gap-3">
+                <button onclick="goHome()" title="Zpět na úvod" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 transition">🏠</button>
                 <div>
                     <div class="text-[11px] font-bold tracking-widest text-studio-gold uppercase">TV Režie • Auto Mode</div>
                     <div class="font-black text-lg leading-none">VELKÝ KVÍZ</div>
@@ -223,6 +296,14 @@
 
                 <button id="btn-tv-sabotage-toggle" onclick="toggleSabotageMode()" title="Přepnout hru se sabotážemi / bez sabotáží" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-100 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0">
                     💣 Sabotáže: ZAP
+                </button>
+
+                <button onclick="reloadQuestionsFromJson(true)" class="px-3 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-100 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0">
+                    🔄 Znovu načíst JSON
+                </button>
+
+                <button onclick="openQuestionEditor()" class="px-3.5 py-2 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/40 text-violet-100 font-bold text-xs sm:text-sm transition whitespace-nowrap shrink-0">
+                    ✏️ Otázky (<span id="tv-q-count-btn">0</span>)
                 </button>
 
                 <button onclick="toggleFullscreen()" title="Celá obrazovka (TV)" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white font-black text-xs sm:text-sm transition whitespace-nowrap shrink-0">
@@ -251,15 +332,34 @@
                         <p class="text-slate-300 text-sm mb-5">Zadej kód místnosti v mobilním ovladači.</p>
                     </div>
 
-                    <div class="w-full bg-studio-950/75 rounded-2xl p-3.5 border border-white/10 mb-4">
+                    <div class="w-full bg-studio-950/75 rounded-2xl p-3.5 border border-white/10 mb-3">
                         <div class="text-[11px] text-slate-400 uppercase font-semibold">Kód místnosti</div>
                         <div id="tv-room-code-big" class="text-4xl font-black tracking-[0.25em] text-studio-gold">----</div>
+                    </div>
+
+                    <!-- VOLBA DÉLKY KVÍZU -->
+                    <div class="w-full bg-studio-950/55 rounded-2xl p-3 border border-white/10 mb-3 text-left">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="text-xs font-black text-white">Délka kvízu</div>
+                            <div id="tv-quiz-len-note" class="text-[11px] text-studio-gold font-bold">Střední • 20 otázek</div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" data-len="10" onclick="selectQuizLength(10)" class="quiz-len-btn py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-bold text-xs transition">
+                                Krátký<br><span class="text-[10px] opacity-80">10 otázek</span>
+                            </button>
+                            <button type="button" data-len="20" onclick="selectQuizLength(20)" class="quiz-len-btn py-2 rounded-xl bg-studio-gold/25 border border-studio-gold text-studio-gold font-black text-xs transition">
+                                Střední<br><span class="text-[10px] opacity-90">20 otázek</span>
+                            </button>
+                            <button type="button" data-len="30" onclick="selectQuizLength(30)" class="quiz-len-btn py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-bold text-xs transition">
+                                Dlouhý<br><span class="text-[10px] opacity-80">30 otázek</span>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="w-full bg-studio-950/55 rounded-2xl p-3 border border-white/10 mb-4 flex items-center justify-between gap-3">
                         <div class="text-left">
                             <div class="text-xs font-black text-white">Režim škození (Sabotáže)</div>
-                            <div id="tv-sabotage-desc" class="text-[11px] text-slate-400">Každý má 2 žetony (mlha, pres, mínus)</div>
+                            <div id="tv-sabotage-desc" class="text-[11px] text-slate-400">2 žetony (mlha, led, prohození, krádež 800 b.)</div>
                         </div>
                         <button onclick="toggleSabotageMode()" id="tv-lobby-sabotage-btn" class="px-3.5 py-2 rounded-xl bg-rose-500/25 border border-rose-400/50 text-rose-100 font-black text-xs whitespace-nowrap">
                             ZAP
@@ -285,7 +385,7 @@
                                     <span id="tv-player-count" class="px-3 py-0.5 rounded-full bg-studio-gold text-studio-950 text-base font-black">0</span>
                                 </h3>
                                 <p class="text-slate-400 text-sm">
-                                    Připraveno <span id="tv-total-questions">0</span> otázek • <span id="tv-q-source-label" class="text-emerald-300">otazky.json</span>
+                                    V databázi <span id="tv-total-questions">0</span> otázek • <span id="tv-q-source-label" class="text-emerald-300">otazky.json</span>
                                 </p>
                             </div>
                             <button onclick="addTestBot()" class="px-4 py-2.5 rounded-2xl bg-indigo-600/80 hover:bg-indigo-500 border border-indigo-400/40 text-white font-bold text-sm transition shadow-lg">
@@ -294,26 +394,11 @@
                         </div>
 
                         <div id="tv-players-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 min-h-[16rem] max-h-80 overflow-y-auto content-start pr-1"></div>
-
-                        <div class="mt-4 p-3.5 rounded-2xl bg-studio-950/60 border border-white/10 flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-slate-300">
-                                <span class="font-bold text-white">Správa otázek:</span>
-                                <span class="text-slate-400 ml-1">obnovení souboru nebo úprava sady</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <button onclick="reloadQuestionsFromJson(true)" class="px-3.5 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-100 font-bold text-xs sm:text-sm transition whitespace-nowrap">
-                                    🔄 Znovu načíst JSON
-                                </button>
-                                <button onclick="openQuestionEditor()" class="px-3.5 py-2 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-400/40 text-violet-100 font-bold text-xs sm:text-sm transition whitespace-nowrap">
-                                    ✏️ Otázky (<span id="tv-q-count-btn">0</span>)
-                                </button>
-                            </div>
-                        </div>
                     </div>
 
-                    <div class="mt-6 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div class="text-xs text-slate-400">
-                            ⏱️ 20 s na otázku • Auto žebříček + tlačítko „Připraven“
+                            ⏱️ 20 s na otázku • Power Break v půlce hry
                         </div>
                         <button id="btn-start-game" onclick="startQuiz()" disabled class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 disabled:opacity-40 disabled:cursor-not-allowed text-studio-950 font-black text-lg tracking-wide shadow-xl glow-gold transition transform hover:scale-105 whitespace-nowrap shrink-0">
                             SPUSTIT HRU ▶
@@ -326,7 +411,7 @@
             <div id="tv-phase-question" class="hidden w-full animate-slide-up">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
                     <div class="flex items-center gap-3">
-                        <span id="tv-q-badge" class="px-4 py-1.5 rounded-full bg-violet-600/40 border border-violet-400/50 text-violet-100 font-extrabold text-sm">Otázka 1 / 30</span>
+                        <span id="tv-q-badge" class="px-4 py-1.5 rounded-full bg-violet-600/40 border border-violet-400/50 text-violet-100 font-extrabold text-sm">Otázka 1 / 20</span>
                         <span id="tv-q-category" class="px-4 py-1.5 rounded-full bg-white/10 text-slate-200 font-semibold text-sm">Kategorie</span>
                         <span id="tv-sabotage-badge" class="hidden px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 font-bold text-xs">💣 Sabotáže ZAP</span>
                     </div>
@@ -382,6 +467,47 @@
                 </div>
             </div>
 
+            <!-- POWER BREAK (POLOČASOVÝ OBCHOD) -->
+            <div id="tv-phase-powerbreak" class="hidden w-full max-w-4xl animate-bounce-in">
+                <div class="text-center mb-6">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 font-black text-xs uppercase tracking-widest mb-3">
+                        ⚡ Poločas kvízu
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-white mb-2">POWER BREAK</h2>
+                    <p class="text-slate-300 text-sm sm:text-base">Hráči si na mobilech mohou dokoupit žetony sabotáží za nahrané body.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <div class="studio-glass rounded-3xl p-6 border border-rose-400/40 text-center">
+                        <div class="text-4xl mb-2">💣</div>
+                        <div class="text-xl font-black text-white">+1 žeton sabotáže</div>
+                        <div class="text-3xl font-black text-studio-gold mt-1">2 000 b.</div>
+                        <div class="text-xs text-slate-400 mt-1">Max. 1× na hráče</div>
+                    </div>
+                    <div class="studio-glass rounded-3xl p-6 border border-amber-400/50 text-center glow-gold">
+                        <div class="text-4xl mb-2">💣💣</div>
+                        <div class="text-xl font-black text-white">+2 žetony sabotáže</div>
+                        <div class="text-3xl font-black text-studio-gold mt-1">3 000 b.</div>
+                        <div class="text-xs text-slate-400 mt-1">Max. 1× na hráče</div>
+                    </div>
+                </div>
+
+                <div id="tv-pb-ready-banner" class="mb-5 p-4 rounded-2xl bg-emerald-950/60 border border-emerald-400/40 text-center">
+                    <div class="text-sm font-bold text-emerald-300 uppercase tracking-wider">
+                        Připraveni na 2. půli: <span id="tv-pb-ready-count" class="text-white text-lg font-black">0</span> / <span id="tv-pb-ready-total" class="text-white text-lg font-black">0</span>
+                    </div>
+                    <div id="tv-pb-next-countdown" class="hidden mt-2 text-2xl font-black text-studio-gold animate-pulse"></div>
+                </div>
+
+                <div id="tv-pb-players-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
+
+                <div class="flex justify-center">
+                    <button onclick="nextQuestion()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-studio-950 font-black text-base shadow-xl transition">
+                        Pokračovat na 2. poločas ▶
+                    </button>
+                </div>
+            </div>
+
             <!-- ŽEBŘÍČEK + VÍTĚZNÉ PÓDIUM + PŘIPRAVENOST HRÁČŮ -->
             <div id="tv-phase-leaderboard" class="hidden w-full max-w-4xl animate-slide-up">
                 <div class="text-center mb-6">
@@ -403,8 +529,8 @@
                 <div id="tv-lb-list" class="space-y-3 mb-8 max-w-3xl mx-auto"></div>
 
                 <div class="flex flex-wrap justify-center gap-4">
-                    <button id="btn-next-question" onclick="nextQuestion()" class="px-8 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-base transition">
-                        Přeskočit čekání → Další otázka
+                    <button id="btn-next-question" onclick="advanceAfterLeaderboard()" class="px-8 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-base transition">
+                        Přeskočit čekání → Pokračovat
                     </button>
                     <button id="btn-restart-game" onclick="resetGame()" class="hidden px-10 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-studio-950 font-black text-lg shadow-xl transition transform hover:scale-105">
                         Nová hra 🔄
@@ -461,14 +587,11 @@
         </div>
     </div>
 
-    <!-- 2. MOBILNÍ OVLADAČ (REŽIJNÍ POHLED • NA ŠÍŘKU PŘES CELOU TV) -->
+    <!-- 2. MOBILNÍ OVLADAČ -->
     <div id="view-player" class="hidden director-wide min-h-screen flex flex-col max-w-md mx-auto bg-studio-950/40 sm:border-x sm:border-white/10 shadow-2xl">
         <header class="px-4 py-3 border-b border-white/10 bg-studio-950/85 backdrop-blur-md flex items-center justify-between gap-2 shrink-0">
-            <div class="flex items-center gap-2 shrink-0">
-                <button onclick="goHome()" title="Zpět na úvod" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap">
-                    <span>🏠</span>
-                    <span>Domů</span>
-                </button>
+            <div class="flex items-center gap-2">
+                <button onclick="goHome()" class="p-1.5 rounded-lg bg-white/10 text-xs">🏠</button>
                 <span class="font-black text-sm tracking-wide text-studio-gold">VELKÝ KVÍZ</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap justify-end">
@@ -550,6 +673,44 @@
                 <p class="text-slate-400 text-xs mt-4">Čekám na vyhodnocení kola…</p>
             </div>
 
+            <!-- POWER BREAK (MOBIL) -->
+            <div id="p-phase-powerbreak" class="hidden studio-glass rounded-3xl p-5 sm:p-6 animate-bounce-in max-w-lg w-full mx-auto space-y-4">
+                <div class="text-center">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-black uppercase tracking-wider mb-2">
+                        ⚡ Poločasový obchod
+                    </span>
+                    <h2 class="text-2xl font-black text-white">POWER BREAK</h2>
+                    <div class="text-sm text-slate-300 mt-1">
+                        Máš <strong id="p-pb-score" class="text-studio-gold">0</strong> b. • Žetonů: <strong id="p-pb-tokens" class="text-rose-300">0</strong>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3">
+                    <button id="btn-buy-pb1" onclick="buyPowerBreakPack(1)" class="p-4 rounded-2xl bg-rose-500/20 hover:bg-rose-500/35 disabled:opacity-40 disabled:cursor-not-allowed border border-rose-400/50 text-left flex items-center justify-between transition">
+                        <div>
+                            <div class="font-black text-white text-base">💣 +1 žeton sabotáže</div>
+                            <div class="text-xs text-rose-200">Max. 1× na hráče</div>
+                        </div>
+                        <div class="font-black text-studio-gold text-lg">2 000 b.</div>
+                    </button>
+
+                    <button id="btn-buy-pb2" onclick="buyPowerBreakPack(2)" class="p-4 rounded-2xl bg-amber-500/20 hover:bg-amber-500/35 disabled:opacity-40 disabled:cursor-not-allowed border border-amber-400/50 text-left flex items-center justify-between transition">
+                        <div>
+                            <div class="font-black text-white text-base">💣💣 +2 žetony sabotáže</div>
+                            <div class="text-xs text-amber-200">Max. 1× na hráče</div>
+                        </div>
+                        <div class="font-black text-studio-gold text-lg">3 000 b.</div>
+                    </button>
+                </div>
+
+                <div id="p-pb-msg" class="text-center text-xs font-bold text-emerald-300 min-h-[1rem]"></div>
+
+                <button id="btn-p-pb-ready" onclick="sendPlayerReady()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-studio-950 font-black text-lg shadow-xl transition transform active:scale-95">
+                    ✅ Jsem připraven na 2. půli
+                </button>
+                <div id="p-pb-countdown" class="hidden text-center text-sm font-black text-studio-gold animate-pulse"></div>
+            </div>
+
             <!-- VÝSLEDEK + VÍTĚZNÉ PÓDIUM + ŽEBŘÍČEK + SABOTÁŽE + TLAČÍTKO PŘIPRAVEN -->
             <div id="p-phase-feedback" class="hidden flex flex-col gap-4 animate-bounce-in w-full">
                 <div id="p-fb-card" class="text-center rounded-3xl p-5 shadow-2xl border">
@@ -575,10 +736,11 @@
                             <span class="text-rose-300">💣 Pošli sabotáž na další otázku</span>
                             <span class="text-white">Žetony: <span id="p-sabotage-tokens">2</span></span>
                         </div>
-                        <div class="grid grid-cols-3 gap-1.5">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                             <button type="button" onclick="selectSabotageKind('fog', this)" class="sab-kind-btn px-2 py-1.5 rounded-xl bg-rose-500/30 border border-rose-400 text-[11px] font-bold">🌫️ Mlha</button>
-                            <button type="button" onclick="selectSabotageKind('rush', this)" class="sab-kind-btn px-2 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold">⏱️ 10 s</button>
-                            <button type="button" onclick="selectSabotageKind('minus', this)" class="sab-kind-btn px-2 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold">💀 -250</button>
+                            <button type="button" onclick="selectSabotageKind('ice', this)" class="sab-kind-btn px-2 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold">🧊 Led</button>
+                            <button type="button" onclick="selectSabotageKind('shuffle', this)" class="sab-kind-btn px-2 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold">🔀 Prohození</button>
+                            <button type="button" onclick="selectSabotageKind('steal', this)" class="sab-kind-btn px-2 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold">💰 Krádež 800</button>
                         </div>
                         <div id="p-sabotage-targets" class="flex flex-wrap gap-1.5"></div>
                         <div id="p-sabotage-msg" class="text-[11px] text-rose-200 font-semibold"></div>
@@ -597,17 +759,21 @@
 
     <script>
         const ROUND_DURATION = 20;
-        const SABOTAGE_DURATION = 10;
         const AUTO_LB_DELAY_SEC = 5;
         const NEXT_Q_COUNTDOWN_SEC = 3;
         const INITIAL_SABOTAGE_TOKENS = 2;
+
+        const POWER_BREAK_COST_1 = 2000;
+        const POWER_BREAK_COST_2 = 3000;
+        const STEAL_AMOUNT = 800;
+        const ICE_CLICKS_REQUIRED = 5;
 
         function toggleFullscreen() {
             const el = document.documentElement;
             if (!document.fullscreenElement) {
                 (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
             } else {
-                (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(el);
+                (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document);
             }
         }
 
@@ -918,10 +1084,26 @@
         });
 
         /* ==========================================
-           TV LOGIKA + SABOTÁŽE + RECONNECT
+           TV LOGIKA + POWER BREAK + SABOTÁŽE
         =========================================== */
         let activeQuestions = [];
         let tvSabotageEnabled = true;
+        let selectedQuizLength = 20;
+        let tvPowerBreakDone = false;
+
+        function selectQuizLength(len) {
+            selectedQuizLength = len;
+            const labels = { 10: 'Krátký • 10 otázek', 20: 'Střední • 20 otázek', 30: 'Dlouhý • 30 otázek' };
+            const note = document.getElementById('tv-quiz-len-note');
+            if (note) note.textContent = labels[len] || `${len} otázek`;
+
+            document.querySelectorAll('.quiz-len-btn').forEach(btn => {
+                const isSelected = Number(btn.dataset.len) === len;
+                btn.className = isSelected
+                    ? 'quiz-len-btn py-2 rounded-xl bg-studio-gold/25 border border-studio-gold text-studio-gold font-black text-xs transition'
+                    : 'quiz-len-btn py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-bold text-xs transition';
+            });
+        }
 
         function shuffleArray(arr) {
             const copy = [...arr];
@@ -1011,7 +1193,7 @@
             }
             if (desc) {
                 desc.textContent = tvSabotageEnabled
-                    ? 'Každý má 2 žetony (mlha, 10 s, -250 b.)'
+                    ? '2 žetony (mlha, led, prohození, krádež 800 b.)'
                     : 'Čistý kvíz bez škození mezi hráči';
             }
             if (badge) badge.classList.toggle('hidden', !tvSabotageEnabled);
@@ -1027,7 +1209,9 @@
 
         function setTvPhase(phase) {
             tvPhase = phase;
-            ['tv-phase-lobby', 'tv-phase-question', 'tv-phase-results', 'tv-phase-leaderboard'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            ['tv-phase-lobby', 'tv-phase-question', 'tv-phase-results', 'tv-phase-powerbreak', 'tv-phase-leaderboard'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
             document.getElementById(`tv-phase-${phase}`).classList.remove('hidden');
         }
         function getJoinUrl() { return `${window.location.origin}${window.location.pathname}?room=${currentRoom}`; }
@@ -1036,8 +1220,10 @@
             clearAllGameTimers();
             queuedSabotagesForNextQ = [];
             activeSabotagesThisQ = [];
+            tvPowerBreakDone = false;
             document.getElementById('tv-room-code-header').textContent = currentRoom;
             document.getElementById('tv-room-code-big').textContent = currentRoom;
+            selectQuizLength(selectedQuizLength);
             syncSabotageUi();
             syncQuestionCounters();
             renderTvPlayers();
@@ -1056,7 +1242,8 @@
                 id, name, avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)],
                 score: 0, isBot: true, transport: 'bot',
                 lastAnswer: null, lastPoints: 0, lastCorrect: false,
-                sabotageTokens: INITIAL_SABOTAGE_TOKENS
+                sabotageTokens: INITIAL_SABOTAGE_TOKENS,
+                boughtPack1: false, boughtPack2: false
             };
             sfxJoin(); renderTvPlayers();
         }
@@ -1093,6 +1280,8 @@
                 sabotageEnabled: tvSabotageEnabled,
                 tokens: p.sabotageTokens ?? INITIAL_SABOTAGE_TOKENS,
                 score: p.score,
+                boughtPack1: !!p.boughtPack1,
+                boughtPack2: !!p.boughtPack2,
                 qIndex: tvCurrentQ,
                 total: activeQuestions.length,
                 timeLeft: tvTimer,
@@ -1115,7 +1304,8 @@
                         id: msg.playerId, name: msg.name, avatar: msg.avatar,
                         score: 0, isBot: false, transport,
                         lastAnswer: null, lastPoints: 0, lastCorrect: false,
-                        sabotageTokens: INITIAL_SABOTAGE_TOKENS
+                        sabotageTokens: INITIAL_SABOTAGE_TOKENS,
+                        boughtPack1: false, boughtPack2: false
                     };
                     sfxJoin(); renderTvPlayers();
                 } else {
@@ -1134,12 +1324,47 @@
                     recordAnswer(p, msg.optionIndex);
                 }
             }
-            if (msg.type === 'PLAYER_READY' && (tvPhase === 'results' || tvPhase === 'leaderboard')) {
+            if (msg.type === 'PLAYER_READY' && (tvPhase === 'results' || tvPhase === 'leaderboard' || tvPhase === 'powerbreak')) {
                 if (tvPlayers[msg.playerId]) markPlayerReady(msg.playerId);
             }
             if (msg.type === 'SABOTAGE_USE' && tvSabotageEnabled) {
                 handleSabotageUse(msg);
             }
+            if (msg.type === 'POWER_BREAK_BUY' && tvPhase === 'powerbreak' && tvSabotageEnabled) {
+                handlePowerBreakBuy(msg);
+            }
+        }
+
+        function handlePowerBreakBuy(msg) {
+            const p = tvPlayers[msg.playerId];
+            if (!p) return;
+            const pack = Number(msg.pack);
+            if (pack === 1) {
+                if (p.boughtPack1 || p.score < POWER_BREAK_COST_1) return;
+                p.score -= POWER_BREAK_COST_1;
+                p.sabotageTokens = (p.sabotageTokens ?? 0) + 1;
+                p.boughtPack1 = true;
+            } else if (pack === 2) {
+                if (p.boughtPack2 || p.score < POWER_BREAK_COST_2) return;
+                p.score -= POWER_BREAK_COST_2;
+                p.sabotageTokens = (p.sabotageTokens ?? 0) + 2;
+                p.boughtPack2 = true;
+            } else {
+                return;
+            }
+
+            playTone(740, 0.14, 'triangle', 0.16);
+            broadcastFromTv({
+                type: 'POWER_BREAK_BUY_ACK',
+                playerId: p.id,
+                pack,
+                score: p.score,
+                tokens: p.sabotageTokens,
+                boughtPack1: p.boughtPack1,
+                boughtPack2: p.boughtPack2
+            });
+            renderTvPowerBreakPlayers();
+            showToast(`⚡ ${p.name} dokoupil +${pack} žeton(y) sabotáže!`, '💣');
         }
 
         function handleSabotageUse(msg) {
@@ -1147,7 +1372,7 @@
             const target = tvPlayers[msg.targetId];
             if (!from || !target || from.id === target.id) return;
             if ((from.sabotageTokens ?? 0) <= 0) return;
-            if (!['fog', 'rush', 'minus'].includes(msg.kind)) return;
+            if (!['fog', 'ice', 'shuffle', 'steal'].includes(msg.kind)) return;
 
             const isFinalStretch = activeQuestions.length > 0 && tvCurrentQ >= activeQuestions.length - 3;
             if (isFinalStretch) return;
@@ -1173,8 +1398,9 @@
             const list = activeSabotagesThisQ.filter(s => s.targetId === playerId).map(s => s.kind);
             return {
                 fog: list.includes('fog'),
-                rush: list.includes('rush'),
-                minus: list.includes('minus')
+                ice: list.includes('ice'),
+                shuffle: list.includes('shuffle'),
+                steal: list.includes('steal')
             };
         }
 
@@ -1183,11 +1409,14 @@
             clearAllGameTimers();
             queuedSabotagesForNextQ = [];
             activeSabotagesThisQ = [];
+            tvPowerBreakDone = false;
             sfxStart(); tvCurrentQ = 0;
-            activeQuestions = buildRandomGameQuestions(questions, Math.min(20, questions.length));
+            activeQuestions = buildRandomGameQuestions(questions, Math.min(selectedQuizLength, questions.length));
             Object.values(tvPlayers).forEach(p => {
                 p.score = 0;
                 p.sabotageTokens = INITIAL_SABOTAGE_TOKENS;
+                p.boughtPack1 = false;
+                p.boughtPack2 = false;
             });
             startQuestion(0);
         }
@@ -1199,6 +1428,22 @@
 
             activeSabotagesThisQ = tvSabotageEnabled ? [...queuedSabotagesForNextQ] : [];
             queuedSabotagesForNextQ = [];
+
+            // Okamžité provedení krádeže bodů na začátku otázky
+            const stealSummaries = [];
+            if (tvSabotageEnabled) {
+                activeSabotagesThisQ.filter(s => s.kind === 'steal').forEach(s => {
+                    const from = tvPlayers[s.fromId];
+                    const target = tvPlayers[s.targetId];
+                    if (from && target) {
+                        const stolen = Math.min(STEAL_AMOUNT, target.score);
+                        target.score -= stolen;
+                        from.score += stolen;
+                        s.stolenAmount = stolen;
+                        stealSummaries.push({ fromId: from.id, targetId: target.id, fromName: from.name, targetName: target.name, stolen });
+                    }
+                });
+            }
 
             const q = activeQuestions[index];
             tvTimer = ROUND_DURATION; tvQuestionStart = Date.now();
@@ -1215,9 +1460,14 @@
 
             const ticker = document.getElementById('tv-sabotage-ticker');
             if (tvSabotageEnabled && activeSabotagesThisQ.length > 0) {
-                const labels = { fog: '🌫️ Mlha', rush: '⏱️ 10 s', minus: '💀 -250 b.' };
+                const labels = {
+                    fog: () => '🌫️ Mlha',
+                    ice: () => '🧊 Led',
+                    shuffle: () => '🔀 Prohození',
+                    steal: (s) => `💰 Krádež ${s.stolenAmount ?? 0} b.`
+                };
                 ticker.innerHTML = activeSabotagesThisQ.map(s =>
-                    `<span class="px-2.5 py-1 rounded-full bg-rose-500/25 border border-rose-400/40">${s.fromName} → ${s.targetName} (${labels[s.kind]})</span>`
+                    `<span class="px-2.5 py-1 rounded-full bg-rose-500/25 border border-rose-400/40">${s.fromName} → ${s.targetName} (${labels[s.kind](s)})</span>`
                 ).join('');
                 ticker.classList.remove('hidden');
             } else {
@@ -1236,16 +1486,18 @@
             Object.values(tvPlayers).forEach(p => {
                 if (p.isBot) return;
                 const debuffs = getDebuffsForPlayer(p.id);
-                const duration = debuffs.rush ? SABOTAGE_DURATION : ROUND_DURATION;
+                const mySteals = stealSummaries.filter(st => st.fromId === p.id || st.targetId === p.id);
                 broadcastFromTv({
                     type: 'QUESTION_START',
                     targetPlayerId: p.id,
                     qIndex: index,
                     total: activeQuestions.length,
-                    duration,
+                    duration: ROUND_DURATION,
+                    score: p.score,
                     sabotageEnabled: tvSabotageEnabled,
                     tokens: p.sabotageTokens ?? INITIAL_SABOTAGE_TOKENS,
                     debuffs,
+                    stealNotice: mySteals,
                     category: q.category || 'Kvíz',
                     text: q.text,
                     options: q.options
@@ -1274,10 +1526,8 @@
 
         function recordAnswer(player, optIndex) {
             const q = activeQuestions[tvCurrentQ];
-            const debuffs = getDebuffsForPlayer(player.id);
-            const roundSec = debuffs.rush ? SABOTAGE_DURATION : ROUND_DURATION;
-            const elapsed = Math.min(roundSec, (Date.now() - tvQuestionStart) / 1000);
-            const bonus = Math.max(0, Math.round(((roundSec - elapsed) / roundSec) * 500));
+            const elapsed = Math.min(ROUND_DURATION, (Date.now() - tvQuestionStart) / 1000);
+            const bonus = Math.max(0, Math.round(((ROUND_DURATION - elapsed) / ROUND_DURATION) * 500));
             player.lastAnswer = optIndex;
             if (optIndex === q.correct) {
                 player.lastCorrect = true;
@@ -1285,8 +1535,7 @@
                 player.score += player.lastPoints;
             } else {
                 player.lastCorrect = false;
-                player.lastPoints = debuffs.minus ? -250 : 0;
-                player.score = Math.max(0, player.score + player.lastPoints);
+                player.lastPoints = 0;
             }
             const answered = Object.values(tvPlayers).filter(p => p.lastAnswer !== null).length;
             const total = Object.keys(tvPlayers).length;
@@ -1414,6 +1663,75 @@
             }, 1000);
         }
 
+        function shouldTriggerPowerBreak() {
+            if (!tvSabotageEnabled || tvPowerBreakDone) return false;
+            const halfIndex = Math.floor(activeQuestions.length / 2) - 1;
+            return activeQuestions.length >= 4 && tvCurrentQ === halfIndex;
+        }
+
+        function renderTvPowerBreakPlayers() {
+            const list = Object.values(tvPlayers).sort((a, b) => b.score - a.score);
+            document.getElementById('tv-pb-players-list').innerHTML = list.map(p => {
+                const ready = tvReadySet.has(p.id);
+                return `
+                    <div class="studio-glass rounded-2xl p-4 flex items-center justify-between border ${ready ? 'border-emerald-400/50' : 'border-white/10'}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-3xl">${p.avatar}</span>
+                            <div class="min-w-0">
+                                <div class="font-bold truncate flex items-center gap-2">
+                                    ${p.name}
+                                    ${ready ? '<span class="text-emerald-400 text-xs">✅</span>' : ''}
+                                </div>
+                                <div class="text-xs text-slate-400">💣 ${p.sabotageTokens ?? 0} žetonů</div>
+                            </div>
+                        </div>
+                        <div class="font-black text-xl text-studio-gold">${p.score} b.</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('tv-pb-ready-count').textContent = tvReadySet.size;
+            document.getElementById('tv-pb-ready-total').textContent = list.length;
+        }
+
+        function showPowerBreak() {
+            clearAutoTimers();
+            clearBotTimeouts();
+            tvPowerBreakDone = true;
+            tvReadySet.clear();
+            document.getElementById('tv-pb-next-countdown').classList.add('hidden');
+            renderTvPowerBreakPlayers();
+            setTvPhase('powerbreak');
+            sfxFanfare();
+
+            Object.values(tvPlayers).forEach(p => {
+                if (p.isBot) return;
+                broadcastFromTv({
+                    type: 'POWER_BREAK_START',
+                    playerId: p.id,
+                    score: p.score,
+                    tokens: p.sabotageTokens ?? 0,
+                    boughtPack1: !!p.boughtPack1,
+                    boughtPack2: !!p.boughtPack2
+                });
+            });
+
+            Object.values(tvPlayers).filter(p => p.isBot).forEach(bot => {
+                const tId = setTimeout(() => {
+                    if (tvPhase === 'powerbreak') markPlayerReady(bot.id);
+                }, 1400 + Math.random() * 1600);
+                botTimeouts.push(tId);
+            });
+        }
+
+        function advanceAfterLeaderboard() {
+            if (shouldTriggerPowerBreak()) {
+                showPowerBreak();
+            } else {
+                nextQuestion();
+            }
+        }
+
         function renderTvLeaderboardList() {
             const leaderboard = buildLeaderboardData();
             const isLast = tvCurrentQ >= activeQuestions.length - 1;
@@ -1437,7 +1755,7 @@
                                     : '<span class="px-2 py-0.5 rounded-full bg-white/10 text-slate-400 text-[10px] font-bold uppercase">⏳ Čeká…</span>')
                                 : ''}
                             </div>
-                            <div class="text-xs ${p.lastCorrect ? 'text-emerald-400' : (p.lastPoints < 0 ? 'text-rose-400' : 'text-slate-400')}">
+                            <div class="text-xs ${p.lastCorrect ? 'text-emerald-400' : 'text-slate-400'}">
                                 ${p.lastPoints > 0 ? `+${p.lastPoints} bodů` : `${p.lastPoints} bodů`}
                             </div>
                         </div>
@@ -1479,6 +1797,7 @@
             broadcastFromTv({ type: 'READY_UPDATE', readyCount, total, readyIds: Array.from(tvReadySet) });
 
             if (tvPhase === 'leaderboard') renderTvLeaderboardList();
+            if (tvPhase === 'powerbreak') renderTvPowerBreakPlayers();
             checkAllPlayersReady();
         }
 
@@ -1489,12 +1808,37 @@
             if (total === 0 || tvReadySet.size < total) return;
 
             clearInterval(tvAutoLbInterval);
-            if (tvPhase !== 'leaderboard') showLeaderboard();
             clearInterval(tvNextQInterval);
+
+            if (tvPhase === 'powerbreak') {
+                let sec = NEXT_Q_COUNTDOWN_SEC;
+                const cdEl = document.getElementById('tv-pb-next-countdown');
+                cdEl.textContent = `Všichni připraveni! 2. půle startuje za ${sec}…`;
+                cdEl.classList.remove('hidden');
+                broadcastFromTv({ type: 'NEXT_COUNTDOWN', sec });
+                sfxTick();
+
+                tvNextQInterval = setInterval(() => {
+                    sec--;
+                    if (sec > 0) {
+                        cdEl.textContent = `Všichni připraveni! 2. půle startuje za ${sec}…`;
+                        broadcastFromTv({ type: 'NEXT_COUNTDOWN', sec });
+                        sfxTick();
+                    } else {
+                        clearInterval(tvNextQInterval);
+                        nextQuestion();
+                    }
+                }, 1000);
+                return;
+            }
+
+            if (tvPhase !== 'leaderboard') showLeaderboard();
 
             let sec = NEXT_Q_COUNTDOWN_SEC;
             const cdEl = document.getElementById('tv-next-countdown');
-            cdEl.textContent = `Všichni připraveni! Další otázka za ${sec}…`;
+            cdEl.textContent = shouldTriggerPowerBreak()
+                ? `Všichni připraveni! Power Break za ${sec}…`
+                : `Všichni připraveni! Další otázka za ${sec}…`;
             cdEl.classList.remove('hidden');
             broadcastFromTv({ type: 'NEXT_COUNTDOWN', sec });
             sfxTick();
@@ -1502,12 +1846,14 @@
             tvNextQInterval = setInterval(() => {
                 sec--;
                 if (sec > 0) {
-                    cdEl.textContent = `Všichni připraveni! Další otázka za ${sec}…`;
+                    cdEl.textContent = shouldTriggerPowerBreak()
+                        ? `Všichni připraveni! Power Break za ${sec}…`
+                        : `Všichni připraveni! Další otázka za ${sec}…`;
                     broadcastFromTv({ type: 'NEXT_COUNTDOWN', sec });
                     sfxTick();
                 } else {
                     clearInterval(tvNextQInterval);
-                    nextQuestion();
+                    advanceAfterLeaderboard();
                 }
             }, 1000);
         }
@@ -1524,10 +1870,13 @@
             queuedSabotagesForNextQ = [];
             activeSabotagesThisQ = [];
             activeQuestions = [];
+            tvPowerBreakDone = false;
             Object.values(tvPlayers).forEach(p => {
                 p.score = 0;
                 p.lastAnswer = null;
                 p.sabotageTokens = INITIAL_SABOTAGE_TOKENS;
+                p.boughtPack1 = false;
+                p.boughtPack2 = false;
             });
             setupTvLobby();
             broadcastFromTv({ type: 'GAME_RESET', sabotageEnabled: tvSabotageEnabled });
@@ -1580,12 +1929,18 @@
         }
 
         /* ==========================================
-           HRÁČ (MOBIL • RECONNECT • SABOTÁŽE)
+           HRÁČ (MOBIL • POWER BREAK • SABOTÁŽE)
         =========================================== */
         let pId = null, pName = "", pAvatar = AVATARS[0], pAnswered = false, pJoinedAck = false, pReadySent = false;
         let pLastLeaderboard = [], pCurrentQuestionData = null, pDirectorMode = true, pIsFinal = false;
         let pSabotageEnabled = true, pSabotageTokens = INITIAL_SABOTAGE_TOKENS, pSelectedSabotageKind = 'fog', pSabotageSentThisRound = false;
-        let pCurrentDebuffs = { fog: false, rush: false, minus: false };
+        let pCurrentDebuffs = { fog: false, ice: false, shuffle: false, steal: false };
+        let pScore = 0, pBoughtPack1 = false, pBoughtPack2 = false;
+        let pDisplayOrder = [0, 1, 2, 3];
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
 
         function getOrCreatePlayerId(roomCode) {
             const key = `tvkviz_player_id_${roomCode}`;
@@ -1618,6 +1973,31 @@
             }
             if (tokEl) tokEl.textContent = pSabotageTokens;
             if (panel) panel.classList.toggle('hidden', !pSabotageEnabled || pIsFinal);
+        }
+
+        function syncPlayerPowerBreakUi() {
+            document.getElementById('p-pb-score').textContent = pScore;
+            document.getElementById('p-pb-tokens').textContent = pSabotageTokens;
+            document.getElementById('p-header-score').textContent = pScore;
+
+            const b1 = document.getElementById('btn-buy-pb1');
+            const b2 = document.getElementById('btn-buy-pb2');
+            b1.disabled = pBoughtPack1 || pScore < POWER_BREAK_COST_1;
+            b2.disabled = pBoughtPack2 || pScore < POWER_BREAK_COST_2;
+
+            b1.querySelector('.text-xs').textContent = pBoughtPack1
+                ? '✅ Již zakoupeno'
+                : (pScore < POWER_BREAK_COST_1 ? 'Nedostatek bodů' : 'Max. 1× na hráče');
+            b2.querySelector('.text-xs').textContent = pBoughtPack2
+                ? '✅ Již zakoupeno'
+                : (pScore < POWER_BREAK_COST_2 ? 'Nedostatek bodů' : 'Max. 1× na hráče');
+        }
+
+        function buyPowerBreakPack(pack) {
+            if (pack === 1 && (pBoughtPack1 || pScore < POWER_BREAK_COST_1)) return;
+            if (pack === 2 && (pBoughtPack2 || pScore < POWER_BREAK_COST_2)) return;
+            sendFromPlayer({ type: 'POWER_BREAK_BUY', playerId: pId, pack });
+            document.getElementById('p-pb-msg').textContent = 'Zpracovávám nákup…';
         }
 
         function selectSabotageKind(kind, btn) {
@@ -1690,20 +2070,158 @@
             if (pCurrentQuestionData) renderPlayerOptionsGrid(pCurrentQuestionData.options || []);
         }
 
+        function initFogOverlay(wrapEl) {
+            const canvas = document.createElement('canvas');
+            canvas.className = 'w-full h-full rounded-2xl block';
+            const overlay = document.createElement('div');
+            overlay.className = 'fog-overlay';
+
+            const label = document.createElement('div');
+            label.className = 'fog-overlay-label';
+            label.textContent = '🌫️ Setři prstem!';
+
+            overlay.appendChild(canvas);
+            overlay.appendChild(label);
+            wrapEl.appendChild(overlay);
+
+            // Počkáme na reálné rozměry tlačítka
+            requestAnimationFrame(() => {
+                const rect = wrapEl.getBoundingClientRect();
+                const w = Math.max(120, Math.round(rect.width));
+                const h = Math.max(56, Math.round(rect.height));
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+
+                const grad = ctx.createLinearGradient(0, 0, w, h);
+                grad.addColorStop(0, 'rgba(226, 232, 240, 0.96)');
+                grad.addColorStop(0.5, 'rgba(203, 213, 225, 0.95)');
+                grad.addColorStop(1, 'rgba(241, 245, 249, 0.97)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+
+                let wiping = false;
+                let cleared = false;
+                let strokeCount = 0;
+
+                const eraseAt = (clientX, clientY) => {
+                    if (cleared) return;
+                    const cRect = canvas.getBoundingClientRect();
+                    const x = ((clientX - cRect.left) / cRect.width) * w;
+                    const y = ((clientY - cRect.top) / cRect.height) * h;
+
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.beginPath();
+                    ctx.arc(x, y, 28, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    strokeCount++;
+                    if (strokeCount >= 6) {
+                        const data = ctx.getImageData(0, 0, w, h).data;
+                        let transparent = 0;
+                        const step = 16; // vzorkování pro výkon
+                        for (let i = 3; i < data.length; i += 4 * step) {
+                            if (data[i] < 120) transparent++;
+                        }
+                        const ratio = transparent / (data.length / (4 * step));
+                        if (ratio >= 0.48) {
+                            cleared = true;
+                            overlay.style.opacity = '0';
+                            overlay.style.pointerEvents = 'none';
+                            vibrate(25);
+                            setTimeout(() => overlay.remove(), 280);
+                        }
+                    }
+                };
+
+                overlay.addEventListener('pointerdown', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    wiping = true;
+                    overlay.setPointerCapture?.(e.pointerId);
+                    eraseAt(e.clientX, e.clientY);
+                });
+                overlay.addEventListener('pointermove', (e) => {
+                    if (!wiping) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    eraseAt(e.clientX, e.clientY);
+                });
+                overlay.addEventListener('pointerup', () => { wiping = false; });
+                overlay.addEventListener('pointercancel', () => { wiping = false; });
+            });
+        }
+
+        function initIceOverlay(wrapEl) {
+            let hp = ICE_CLICKS_REQUIRED;
+            const overlay = document.createElement('button');
+            overlay.type = 'button';
+            overlay.className = 'ice-overlay';
+            overlay.innerHTML = `<span>🧊 Rozbij led! (${hp}×)</span>`;
+
+            overlay.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                hp--;
+                vibrate(30);
+                playTone(920 + (ICE_CLICKS_REQUIRED - hp) * 140, 0.05, 'triangle', 0.1);
+
+                overlay.classList.remove('ice-shake');
+                void overlay.offsetWidth;
+                overlay.classList.add('ice-shake');
+
+                if (hp <= 0) {
+                    overlay.style.opacity = '0';
+                    overlay.style.pointerEvents = 'none';
+                    overlay.innerHTML = `<span>💥 Rozbito!</span>`;
+                    vibrate([30, 20, 40]);
+                    setTimeout(() => overlay.remove(), 200);
+                } else {
+                    const dmg = ICE_CLICKS_REQUIRED - hp;
+                    overlay.classList.remove('ice-crack-1', 'ice-crack-2', 'ice-crack-3');
+                    if (dmg >= 3) overlay.classList.add('ice-crack-3');
+                    else if (dmg === 2) overlay.classList.add('ice-crack-2');
+                    else if (dmg === 1) overlay.classList.add('ice-crack-1');
+                    overlay.innerHTML = `<span>🧊 Rozbij led! (${hp}×)</span>`;
+                }
+            });
+
+            wrapEl.appendChild(overlay);
+        }
+
         function renderPlayerOptionsGrid(options) {
             const grid = document.getElementById('p-options-grid');
-            const fogClass = pCurrentDebuffs.fog ? 'fog-blur' : '';
-            grid.innerHTML = options.map((opt, i) => `
-                <button onclick="submitPlayerAnswer(${i})" class="ans-btn h-full rounded-2xl bg-gradient-to-br ${OPTION_COLORS[i]} border-b-4 ${OPTION_BORDERS[i]} shadow-lg flex items-center justify-between gap-3 px-4 py-3.5 text-left ${i === 2 ? 'text-studio-950' : 'text-white'}">
-                    <span class="w-11 h-11 rounded-xl bg-black/20 flex items-center justify-center font-black text-2xl shrink-0">${LETTERS[i]}</span>
-                    <span class="${pDirectorMode ? `font-extrabold text-sm sm:text-base leading-snug flex-1 ${fogClass}` : 'hidden'}">${opt}</span>
-                    <span class="text-xl font-black opacity-85 shrink-0">${SYMBOLS[i]}</span>
-                </button>
-            `).join('');
+            grid.innerHTML = '';
+
+            pDisplayOrder.forEach((origIdx, visualPos) => {
+                const opt = options[origIdx] ?? '';
+                const colorIdx = pCurrentDebuffs.shuffle ? visualPos : origIdx;
+
+                const wrap = document.createElement('div');
+                wrap.className = 'relative h-full';
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => submitPlayerAnswer(origIdx);
+                btn.className = `ans-btn w-full h-full rounded-2xl bg-gradient-to-br ${OPTION_COLORS[colorIdx]} border-b-4 ${OPTION_BORDERS[colorIdx]} shadow-lg flex items-center justify-between gap-3 px-4 py-3.5 text-left ${colorIdx === 2 ? 'text-studio-950' : 'text-white'}`;
+                btn.innerHTML = `
+                    <span class="w-11 h-11 rounded-xl bg-black/20 flex items-center justify-center font-black text-2xl shrink-0">${LETTERS[colorIdx]}</span>
+                    <span class="${pDirectorMode ? 'font-extrabold text-sm sm:text-base leading-snug flex-1' : 'hidden'}">${escapeHtml(opt)}</span>
+                    <span class="text-xl font-black opacity-85 shrink-0">${SYMBOLS[colorIdx]}</span>
+                `;
+                wrap.appendChild(btn);
+
+                if (pCurrentDebuffs.fog) initFogOverlay(wrap);
+                if (pCurrentDebuffs.ice) initIceOverlay(wrap);
+
+                grid.appendChild(wrap);
+            });
         }
 
         function setPlayerPhase(phase) {
-            ['p-phase-join','p-phase-lobby','p-phase-question','p-phase-locked','p-phase-feedback'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            ['p-phase-join','p-phase-lobby','p-phase-question','p-phase-locked','p-phase-powerbreak','p-phase-feedback'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
             document.getElementById(`p-phase-${phase}`).classList.remove('hidden');
         }
         function setupPlayerJoin(roomFromUrl) {
@@ -1808,9 +2326,18 @@
             sendFromPlayer({ type: 'PLAYER_READY', playerId: pId });
 
             const btn = document.getElementById('btn-p-ready');
-            btn.disabled = true;
-            btn.textContent = '⏳ Čekám na ostatní hráče…';
-            btn.className = 'w-full py-4 rounded-2xl bg-emerald-900/60 border border-emerald-400/50 text-emerald-200 font-black text-base cursor-default';
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = '⏳ Čekám na ostatní hráče…';
+                btn.className = 'w-full py-4 rounded-2xl bg-emerald-900/60 border border-emerald-400/50 text-emerald-200 font-black text-base cursor-default';
+            }
+
+            const pbBtn = document.getElementById('btn-p-pb-ready');
+            if (pbBtn) {
+                pbBtn.disabled = true;
+                pbBtn.textContent = '⏳ Čekám na ostatní hráče…';
+                pbBtn.className = 'w-full py-4 rounded-2xl bg-emerald-900/60 border border-emerald-400/50 text-emerald-200 font-black text-base cursor-default';
+            }
         }
         function handlePlayerMessage(msg, transport) {
             if (msg.type === 'SABOTAGE_MODE') {
@@ -1824,6 +2351,33 @@
                 renderSabotageTargets(true);
                 document.getElementById('p-sabotage-msg').textContent = `Sabotáž odeslána na ${msg.targetName}!`;
             }
+            if (msg.type === 'POWER_BREAK_START' && msg.playerId === pId) {
+                pReadySent = false;
+                pScore = msg.score ?? pScore;
+                pSabotageTokens = msg.tokens ?? pSabotageTokens;
+                pBoughtPack1 = !!msg.boughtPack1;
+                pBoughtPack2 = !!msg.boughtPack2;
+                syncPlayerSabotageUi();
+                syncPlayerPowerBreakUi();
+                document.getElementById('p-pb-msg').textContent = '';
+                document.getElementById('p-pb-countdown').classList.add('hidden');
+                const pbBtn = document.getElementById('btn-p-pb-ready');
+                pbBtn.disabled = false;
+                pbBtn.textContent = '✅ Jsem připraven na 2. půli';
+                pbBtn.className = 'w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-studio-950 font-black text-lg shadow-xl transition transform active:scale-95';
+                setPlayerPhase('powerbreak');
+                vibrate([50, 40, 50]);
+            }
+            if (msg.type === 'POWER_BREAK_BUY_ACK' && msg.playerId === pId) {
+                pScore = msg.score ?? pScore;
+                pSabotageTokens = msg.tokens ?? pSabotageTokens;
+                pBoughtPack1 = !!msg.boughtPack1;
+                pBoughtPack2 = !!msg.boughtPack2;
+                syncPlayerSabotageUi();
+                syncPlayerPowerBreakUi();
+                sfxCorrect();
+                document.getElementById('p-pb-msg').textContent = `✅ Koupeno +${msg.pack} žeton(y) sabotáže!`;
+            }
             if (msg.type === 'JOIN_ACK' && msg.playerId === pId && !pJoinedAck) {
                 pJoinedAck = true;
                 pSabotageEnabled = msg.sabotageEnabled !== undefined ? !!msg.sabotageEnabled : pSabotageEnabled;
@@ -1833,18 +2387,25 @@
                 pJoinedAck = true;
                 pSabotageEnabled = !!msg.sabotageEnabled;
                 pSabotageTokens = msg.tokens ?? INITIAL_SABOTAGE_TOKENS;
+                pScore = msg.score ?? 0;
+                pBoughtPack1 = !!msg.boughtPack1;
+                pBoughtPack2 = !!msg.boughtPack2;
                 document.getElementById('p-header-avatar').textContent = pAvatar;
                 document.getElementById('p-header-name').textContent = pName;
-                document.getElementById('p-header-score').textContent = msg.score ?? 0;
+                document.getElementById('p-header-score').textContent = pScore;
                 document.getElementById('p-header-info').classList.remove('hidden');
                 document.getElementById('p-header-info').classList.add('flex');
                 syncPlayerSabotageUi();
 
                 if (msg.phase === 'lobby') {
                     setPlayerPhase('lobby');
+                } else if (msg.phase === 'powerbreak') {
+                    syncPlayerPowerBreakUi();
+                    setPlayerPhase('powerbreak');
                 } else if (msg.phase === 'question' && msg.question) {
                     pCurrentQuestionData = msg.question;
-                    pCurrentDebuffs = msg.debuffs || { fog: false, rush: false, minus: false };
+                    pCurrentDebuffs = msg.debuffs || { fog: false, ice: false, shuffle: false, steal: false };
+                    pDisplayOrder = pCurrentDebuffs.shuffle ? shuffleArray([0, 1, 2, 3]) : [0, 1, 2, 3];
                     pAnswered = !!msg.answered;
                     document.getElementById('p-q-number').textContent = `Otázka ${msg.qIndex + 1} / ${msg.total}`;
                     document.getElementById('p-q-category').textContent = msg.question.category || 'Kvíz';
@@ -1857,7 +2418,7 @@
                     pLastLeaderboard = Array.isArray(msg.leaderboard) ? msg.leaderboard : [];
                     const me = pLastLeaderboard.find(x => x.id === pId);
                     document.getElementById('p-fb-rank').textContent = me ? me.rank : '-';
-                    document.getElementById('p-fb-total').textContent = me ? me.score : (msg.score ?? 0);
+                    document.getElementById('p-fb-total').textContent = me ? me.score : pScore;
                     document.getElementById('p-fb-correct-answer').textContent = (pDirectorMode && msg.correctLabel) ? `Správně: ${msg.correctLabel}` : '';
                     renderPlayerLeaderboard(msg.readyIds || []);
                     renderSabotageTargets(pSabotageEnabled && !pIsFinal);
@@ -1871,11 +2432,23 @@
                 pSabotageSentThisRound = false;
                 pIsFinal = false;
                 pCurrentQuestionData = msg;
-                pCurrentDebuffs = msg.debuffs || { fog: false, rush: false, minus: false };
+                if (msg.score !== undefined) {
+                    pScore = msg.score;
+                    document.getElementById('p-header-score').textContent = pScore;
+                }
+                pCurrentDebuffs = msg.debuffs || { fog: false, ice: false, shuffle: false, steal: false };
+                pDisplayOrder = pCurrentDebuffs.shuffle ? shuffleArray([0, 1, 2, 3]) : [0, 1, 2, 3];
                 if (msg.sabotageEnabled !== undefined) pSabotageEnabled = !!msg.sabotageEnabled;
                 if (msg.tokens !== undefined) pSabotageTokens = msg.tokens;
                 syncPlayerSabotageUi();
                 vibrate([40, 30, 40]);
+
+                if (Array.isArray(msg.stealNotice) && msg.stealNotice.length > 0) {
+                    msg.stealNotice.forEach(st => {
+                        if (st.targetId === pId) showToast(`💰 ${st.fromName} ti ukradl ${st.stolen} b.!`, '💸');
+                        if (st.fromId === pId) showToast(`💰 Ukradl jsi ${st.stolen} b. hráči ${st.targetName}!`, '🎉');
+                    });
+                }
 
                 document.getElementById('p-q-number').textContent = `Otázka ${msg.qIndex + 1} / ${msg.total}`;
                 document.getElementById('p-q-category').textContent = msg.category || 'Kvíz';
@@ -1886,8 +2459,9 @@
                 const debuffBadge = document.getElementById('p-debuff-badge');
                 const activeLabels = [];
                 if (pCurrentDebuffs.fog) activeLabels.push('🌫️ Mlha');
-                if (pCurrentDebuffs.rush) activeLabels.push('⏱️ 10 s');
-                if (pCurrentDebuffs.minus) activeLabels.push('💀 -250 b.');
+                if (pCurrentDebuffs.ice) activeLabels.push('🧊 Led');
+                if (pCurrentDebuffs.shuffle) activeLabels.push('🔀 Prohození');
+                if (pCurrentDebuffs.steal) activeLabels.push('💰 Krádež');
                 if (activeLabels.length) {
                     debuffBadge.textContent = activeLabels.join(' • ');
                     debuffBadge.classList.remove('hidden');
@@ -1904,6 +2478,7 @@
                 if (!res) return;
                 pIsFinal = !!msg.isLast;
                 pSabotageSentThisRound = false;
+                pScore = res.total;
                 if (msg.sabotageEnabled !== undefined) pSabotageEnabled = !!msg.sabotageEnabled;
                 if (res.tokens !== undefined) pSabotageTokens = res.tokens;
                 syncPlayerSabotageUi();
@@ -1960,15 +2535,22 @@
             }
             if (msg.type === 'NEXT_COUNTDOWN') {
                 const cdEl = document.getElementById('p-ready-countdown');
-                cdEl.textContent = `Další otázka startuje za ${msg.sec}…`;
+                cdEl.textContent = `Pokračujeme za ${msg.sec}…`;
                 cdEl.classList.remove('hidden');
+
+                const pbCd = document.getElementById('p-pb-countdown');
+                pbCd.textContent = `2. půle startuje za ${msg.sec}…`;
+                pbCd.classList.remove('hidden');
             }
             if (msg.type === 'GAME_RESET') {
                 pCurrentQuestionData = null;
-                pCurrentDebuffs = { fog: false, rush: false, minus: false };
+                pCurrentDebuffs = { fog: false, ice: false, shuffle: false, steal: false };
                 pIsFinal = false;
                 pSabotageSentThisRound = false;
                 pSabotageTokens = INITIAL_SABOTAGE_TOKENS;
+                pScore = 0;
+                pBoughtPack1 = false;
+                pBoughtPack2 = false;
                 if (msg.sabotageEnabled !== undefined) pSabotageEnabled = !!msg.sabotageEnabled;
                 syncPlayerSabotageUi();
                 document.getElementById('p-header-score').textContent = '0';
