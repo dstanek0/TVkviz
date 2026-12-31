@@ -1164,6 +1164,7 @@
         let queuedSabotagesForNextQ = [];
         let activeSabotagesThisQ = [];
         let tvRoundEnded = false;
+        let tvRoundSeq = 0;
         let tvEndQuestionTimeout = null;
 
         function clearBotTimeouts() {
@@ -1230,6 +1231,7 @@
 
         function setupTvLobby() {
             clearAllGameTimers();
+            tvRoundSeq++;
             tvRoundEnded = false;
             queuedSabotagesForNextQ = [];
             activeSabotagesThisQ = [];
@@ -1453,6 +1455,7 @@
             }
 
             clearAllGameTimers();
+            const seq = ++tvRoundSeq;
             tvRoundEnded = false;
             tvReadySet.clear();
 
@@ -1535,7 +1538,7 @@
 
             Object.values(tvPlayers).filter(p => p.isBot).forEach(bot => {
                 const tId = setTimeout(() => {
-                    if (tvPhase === 'question' && !tvRoundEnded && bot.lastAnswer === null) {
+                    if (tvPhase === 'question' && !tvRoundEnded && tvRoundSeq === seq && bot.lastAnswer === null) {
                         recordAnswer(bot, Math.random() < 0.65 ? q.correct : Math.floor(Math.random() * 4));
                     }
                 }, 1800 + Math.random() * 9000);
@@ -1543,7 +1546,7 @@
             });
 
             tvTimerInterval = setInterval(() => {
-                if (tvRoundEnded) return;
+                if (tvRoundEnded || tvRoundSeq !== seq) return;
                 tvTimer--;
                 document.getElementById('tv-timer-circle').textContent = Math.max(0, tvTimer);
                 document.getElementById('tv-timer-bar').style.width = `${Math.max(0, (tvTimer / ROUND_DURATION) * 100)}%`;
@@ -1552,15 +1555,16 @@
                 if (tvTimer <= 0) {
                     clearInterval(tvTimerInterval);
                     tvTimerInterval = null;
-                    endQuestion();
+                    endQuestion(seq);
                 }
             }, 1000);
         }
 
         function recordAnswer(player, optIndex) {
-            if (tvPhase !== 'question' || tvRoundEnded) return;
+            const seq = tvRoundSeq;
+            if (tvPhase !== 'question' || tvRoundEnded || tvRoundSeq !== seq) return;
             const q = activeQuestions[tvCurrentQ];
-            if (!q) return;
+            if (!q || player.lastAnswer !== null) return;
 
             const elapsed = Math.min(ROUND_DURATION, (Date.now() - tvQuestionStart) / 1000);
             const bonus = Math.max(0, Math.round(((ROUND_DURATION - elapsed) / ROUND_DURATION) * 500));
@@ -1581,16 +1585,17 @@
                 tvTimerInterval = null;
                 clearTimeout(tvEndQuestionTimeout);
                 tvEndQuestionTimeout = setTimeout(() => {
-                    if (tvPhase === 'question' && !tvRoundEnded) endQuestion();
+                    if (tvPhase === 'question' && !tvRoundEnded && tvRoundSeq === seq) endQuestion(seq);
                 }, 550);
             }
         }
         function forceEndQuestion() {
             if (tvRoundEnded) return;
+            const seq = tvRoundSeq;
             clearInterval(tvTimerInterval);
             tvTimerInterval = null;
             clearTimeout(tvEndQuestionTimeout);
-            endQuestion();
+            endQuestion(seq);
         }
 
         function buildLeaderboardData() {
@@ -1639,8 +1644,8 @@
             ].join('');
         }
 
-        function endQuestion() {
-            if (tvRoundEnded) return;
+        function endQuestion(expectedSeq = tvRoundSeq) {
+            if (tvRoundEnded || expectedSeq !== tvRoundSeq) return;
             tvRoundEnded = true;
 
             sfxGong();
@@ -1694,7 +1699,7 @@
             if (!isLast) {
                 Object.values(tvPlayers).filter(p => p.isBot).forEach(bot => {
                     const tId = setTimeout(() => {
-                        if ((tvPhase === 'results' || tvPhase === 'leaderboard') && !isLast) {
+                        if ((tvPhase === 'results' || tvPhase === 'leaderboard') && tvRoundSeq === expectedSeq && !isLast) {
                             markPlayerReady(bot.id);
                         }
                     }, 1800 + Math.random() * 1500);
@@ -1708,6 +1713,11 @@
             let sec = AUTO_LB_DELAY_SEC;
             document.getElementById('tv-auto-lb-countdown').textContent = sec;
             tvAutoLbInterval = setInterval(() => {
+                if (tvRoundSeq !== expectedSeq) {
+                    clearInterval(tvAutoLbInterval);
+                    tvAutoLbInterval = null;
+                    return;
+                }
                 sec--;
                 document.getElementById('tv-auto-lb-countdown').textContent = Math.max(0, sec);
                 if (sec <= 0) {
@@ -1750,6 +1760,7 @@
         }
 
         function showPowerBreak() {
+            const seq = tvRoundSeq;
             clearAutoTimers();
             clearBotTimeouts();
             tvPowerBreakDone = true;
@@ -1773,7 +1784,7 @@
 
             Object.values(tvPlayers).filter(p => p.isBot).forEach(bot => {
                 const tId = setTimeout(() => {
-                    if (tvPhase === 'powerbreak') markPlayerReady(bot.id);
+                    if (tvPhase === 'powerbreak' && tvRoundSeq === seq) markPlayerReady(bot.id);
                 }, 1400 + Math.random() * 1600);
                 botTimeouts.push(tId);
             });
@@ -1832,7 +1843,9 @@
 
         function showLeaderboard() {
             clearInterval(tvAutoLbInterval);
+            clearInterval(tvNextQInterval);
             tvAutoLbInterval = null;
+            tvNextQInterval = null;
             const isLast = tvCurrentQ >= activeQuestions.length - 1;
             document.getElementById('tv-lb-subtitle').textContent = isLast ? 'Konečné výsledky' : `Po ${tvCurrentQ + 1}. otázce`;
             document.getElementById('tv-lb-title').textContent = isLast ? '🏆 Vítězný žebříček' : 'Průběžné pořadí';
@@ -1867,11 +1880,11 @@
             if (isLast) return;
             const total = Object.keys(tvPlayers).length;
             if (total === 0 || tvReadySet.size < total) return;
+            if (tvNextQInterval) return;
 
+            const seq = tvRoundSeq;
             clearInterval(tvAutoLbInterval);
-            clearInterval(tvNextQInterval);
             tvAutoLbInterval = null;
-            tvNextQInterval = null;
 
             if (tvPhase === 'powerbreak') {
                 let sec = NEXT_Q_COUNTDOWN_SEC;
@@ -1882,6 +1895,11 @@
                 sfxTick();
 
                 tvNextQInterval = setInterval(() => {
+                    if (tvRoundSeq !== seq) {
+                        clearInterval(tvNextQInterval);
+                        tvNextQInterval = null;
+                        return;
+                    }
                     sec--;
                     if (sec > 0) {
                         cdEl.textContent = `Všichni připraveni! 2. půle startuje za ${sec}…`;
@@ -1908,6 +1926,11 @@
             sfxTick();
 
             tvNextQInterval = setInterval(() => {
+                if (tvRoundSeq !== seq) {
+                    clearInterval(tvNextQInterval);
+                    tvNextQInterval = null;
+                    return;
+                }
                 sec--;
                 if (sec > 0) {
                     cdEl.textContent = shouldTriggerPowerBreak()
@@ -1935,6 +1958,7 @@
         }
         function resetGame() {
             clearAllGameTimers();
+            tvRoundSeq++;
             tvRoundEnded = false;
             tvReadySet.clear();
             queuedSabotagesForNextQ = [];
@@ -2389,26 +2413,32 @@
                 `;
             }).join('');
         }
+        function syncPlayerReadyButtons() {
+            const btn = document.getElementById('btn-p-ready');
+            if (btn) {
+                btn.disabled = pReadySent;
+                btn.textContent = pReadySent ? '⏳ Čekám na ostatní hráče…' : '✅ Jsem připraven na další otázku';
+                btn.className = pReadySent
+                    ? 'w-full py-4 rounded-2xl bg-emerald-900/60 border border-emerald-400/50 text-emerald-200 font-black text-base cursor-default'
+                    : 'w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-studio-950 font-black text-lg shadow-xl transition transform active:scale-95';
+            }
+
+            const pbBtn = document.getElementById('btn-p-pb-ready');
+            if (pbBtn) {
+                pbBtn.disabled = pReadySent;
+                pbBtn.textContent = pReadySent ? '⏳ Čekám na ostatní hráče…' : '✅ Jsem připraven na 2. půli';
+                pbBtn.className = pReadySent
+                    ? 'w-full py-4 rounded-2xl bg-emerald-900/60 border border-emerald-400/50 text-emerald-200 font-black text-base cursor-default'
+                    : 'w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-studio-950 font-black text-lg shadow-xl transition transform active:scale-95';
+            }
+        }
         function sendPlayerReady() {
             if (pReadySent) return;
             pReadySent = true;
             vibrate(40);
             playTone(580, 0.08, 'sine', 0.1);
             sendFromPlayer({ type: 'PLAYER_READY', playerId: pId });
-
-            const btn = document.getElementById('btn-p-ready');
-            if (btn) {
-                btn.disabled = true;
-                btn.textContent = '⏳ Čekám na ostatní hráče…';
-                btn.className = 'w-full py-4 rounded-2xl bg-emerald-900/60 border border-emerald-400/50 text-emerald-200 font-black text-base cursor-default';
-            }
-
-            const pbBtn = document.getElementById('btn-p-pb-ready');
-            if (pbBtn) {
-                pbBtn.disabled = true;
-                pbBtn.textContent = '⏳ Čekám na ostatní hráče…';
-                pbBtn.className = 'w-full py-4 rounded-2xl bg-emerald-900/60 border border-emerald-400/50 text-emerald-200 font-black text-base cursor-default';
-            }
+            syncPlayerReadyButtons();
         }
         function handlePlayerMessage(msg, transport) {
             if (msg.type === 'SABOTAGE_MODE') {
@@ -2432,10 +2462,7 @@
                 syncPlayerPowerBreakUi();
                 document.getElementById('p-pb-msg').textContent = '';
                 document.getElementById('p-pb-countdown').classList.add('hidden');
-                const pbBtn = document.getElementById('btn-p-pb-ready');
-                pbBtn.disabled = false;
-                pbBtn.textContent = '✅ Jsem připraven na 2. půli';
-                pbBtn.className = 'w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-studio-950 font-black text-lg shadow-xl transition transform active:scale-95';
+                syncPlayerReadyButtons();
                 setPlayerPhase('powerbreak');
                 vibrate([50, 40, 50]);
             }
@@ -2461,6 +2488,8 @@
                 pScore = msg.score ?? 0;
                 pBoughtPack1 = !!msg.boughtPack1;
                 pBoughtPack2 = !!msg.boughtPack2;
+                const readyIds = Array.isArray(msg.readyIds) ? msg.readyIds : [];
+                pReadySent = readyIds.includes(pId);
                 document.getElementById('p-header-avatar').textContent = pAvatar;
                 document.getElementById('p-header-name').textContent = pName;
                 document.getElementById('p-header-score').textContent = pScore;
@@ -2479,6 +2508,7 @@
                     setPlayerPhase('lobby');
                 } else if (msg.phase === 'powerbreak') {
                     syncPlayerPowerBreakUi();
+                    syncPlayerReadyButtons();
                     setPlayerPhase('powerbreak');
                 } else if (msg.phase === 'question' && msg.question) {
                     pCurrentQuestionData = msg.question;
@@ -2498,7 +2528,9 @@
                     document.getElementById('p-fb-rank').textContent = me ? me.rank : '-';
                     document.getElementById('p-fb-total').textContent = me ? me.score : pScore;
                     document.getElementById('p-fb-correct-answer').textContent = (pDirectorMode && msg.correctLabel) ? `Správně: ${msg.correctLabel}` : '';
-                    renderPlayerLeaderboard(msg.readyIds || []);
+                    document.getElementById('p-ready-wrap').classList.toggle('hidden', pIsFinal);
+                    syncPlayerReadyButtons();
+                    renderPlayerLeaderboard(readyIds);
                     renderSabotageTargets(!!msg.canSabotageNext && !pIsFinal);
                     setPlayerPhase('feedback');
                 }
@@ -2555,6 +2587,7 @@
                 const res = msg.results && msg.results[pId];
                 if (!res) return;
                 pIsFinal = !!msg.isLast;
+                pReadySent = false;
                 pSabotageSentThisRound = false;
                 pScore = res.total;
                 if (msg.sabotageEnabled !== undefined) pSabotageEnabled = !!msg.sabotageEnabled;
@@ -2597,19 +2630,19 @@
                 document.getElementById('p-ready-status').textContent = '';
                 document.getElementById('p-ready-countdown').classList.add('hidden');
 
-                const readyWrap = document.getElementById('p-ready-wrap');
-                readyWrap.classList.toggle('hidden', pIsFinal);
-
-                const btn = document.getElementById('btn-p-ready');
-                btn.disabled = false;
-                btn.textContent = '✅ Jsem připraven na další otázku';
-                btn.className = 'w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-studio-950 font-black text-lg shadow-xl transition transform active:scale-95';
+                document.getElementById('p-ready-wrap').classList.toggle('hidden', pIsFinal);
+                syncPlayerReadyButtons();
 
                 setPlayerPhase('feedback');
             }
             if (msg.type === 'READY_UPDATE') {
                 document.getElementById('p-ready-status').textContent = `Připraveno: ${msg.readyCount}/${msg.total}`;
-                renderPlayerLeaderboard(msg.readyIds || []);
+                const readyIds = Array.isArray(msg.readyIds) ? msg.readyIds : [];
+                if (readyIds.includes(pId) && !pReadySent) {
+                    pReadySent = true;
+                    syncPlayerReadyButtons();
+                }
+                renderPlayerLeaderboard(readyIds);
             }
             if (msg.type === 'NEXT_COUNTDOWN') {
                 const cdEl = document.getElementById('p-ready-countdown');
